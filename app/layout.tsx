@@ -5,5 +5,5 @@ export const metadata: Metadata = {
  description: "Find a practical activity to navigate feedback, meetings, stress, difficult conversations and moments when you need a reset."
 };
 export default function RootLayout({children}: Readonly<{children: React.ReactNode}>) {
- return <html lang="en"><body>{children}</body></html>;
+ return <html lang="en"><body suppressHydrationWarning>{children}</body></html>;
 }
