@@ -51,7 +51,6 @@ export default async function ToolkitPage({params}:Props) {
    </section>
    <Link className="text-link" href="/#tools">← Back to the toolkit</Link>
   </main>
-  <footer><div className="dash-container footer-inner"><span className="dash-brand"><span className="brand-orb"/>unstuck</span><span>Practical support for your workday.</span></div></footer>
   </div>
  </div>;
 }

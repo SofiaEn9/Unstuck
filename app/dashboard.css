@@ -107,3 +107,16 @@ body{background:#faf9f7;color:#202120;font-family:Arial,Helvetica,sans-serif}
 
 html{scroll-padding-top:84px}
 @media(max-width:800px){html{scroll-padding-top:150px}}
+
+.site-footer{border-top:1px solid #dedbd7;background:#faf9f7}
+.footer-content{min-height:80px;display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap;padding-block:16px}
+.footer-content nav{display:flex;gap:20px;flex-wrap:wrap;font-size:14px}
+.footer-content nav a:hover,.legal-page a:hover{text-decoration:underline;text-underline-offset:4px}
+.legal-page{padding-block:32px 56px;max-width:760px}
+.legal-page h1{font-family:Arial,Helvetica,sans-serif;font-size:clamp(36px,5.5vw,60px);font-weight:700;line-height:1.08;letter-spacing:-.055em;margin:24px 0 12px;color:#202120}
+.legal-page .legal-lead{font-size:clamp(18px,2.2vw,23px);line-height:1.45;color:#525c48;margin:0 0 28px}
+.legal-page section{margin-top:26px}
+.legal-page h2{font-family:Arial,Helvetica,sans-serif;font-size:clamp(26px,3.2vw,36px);font-weight:700;line-height:1.2;letter-spacing:-.04em}
+.legal-page p{font-size:16px;line-height:1.6}
+.legal-page p a{text-decoration:underline;text-underline-offset:3px}
+.legal-page code{font-size:.9em;background:#eae8e3;border-radius:4px;padding:2px 5px}
