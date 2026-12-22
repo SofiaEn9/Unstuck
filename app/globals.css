@@ -6,7 +6,7 @@
  --mono:"Source Code Pro Variable",Consolas,monospace;
 }
 *{box-sizing:border-box}
-html{scroll-behavior:smooth;scroll-padding-top:90px}
+html{scroll-behavior:smooth;scroll-padding-top:16px}
 body{margin:0;color:var(--ink);font:400 16px/1.55 var(--body);-webkit-font-smoothing:antialiased}
 button,input{font:inherit}
 button{cursor:pointer;color:inherit}
