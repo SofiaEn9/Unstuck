@@ -130,7 +130,7 @@ input[type=checkbox],input[type=range]{accent-color:var(--primary)}
 .breadcrumbs a{text-decoration:underline;text-underline-offset:3px}
 .toolkit-page .compact-hero{padding-top:32px}
 .detail-layout{display:grid;grid-template-columns:minmax(0,1fr);max-width:850px;margin-inline:auto;gap:24px;align-items:start}
-.content-panel h2,.legal-content h2{font-size:clamp(24px,2.3vw,30px);margin:10px 0}
+.content-panel h2,.legal-content h2,.rhythm-page-panel h2{font-size:clamp(24px,2.3vw,30px);margin:10px 0}
 .content-panel p,.legal-content p,.tip-list p{color:var(--muted)}
 .tip-list{padding:0;list-style:none;display:grid;gap:16px;margin:18px 0 0}
 .tip-list li{border-left:3px solid #b3a9e6;padding-left:15px}
@@ -260,4 +260,21 @@ input[type=checkbox],input[type=range]{accent-color:var(--primary)}
 .saved-phrases article{border-top:1px solid var(--line);padding-top:12px}
 .saved-phrases article>a{font-weight:600;color:var(--primary)}
 .intention-panel .panel-actions{margin-top:10px}
+.tool-directory{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:16px;margin-top:18px}
+.directory-card{display:flex;flex-direction:column;align-items:flex-start;gap:10px;padding:22px;transition:transform .18s,border-color .18s}
+.directory-card:hover{transform:translateY(-3px)}
+.directory-card p{color:var(--muted);font-size:15px}
+.directory-meta{display:flex;align-items:center;justify-content:space-between;gap:8px;width:100%;margin-top:auto;padding-top:12px;color:var(--primary);font-size:14px;font-weight:600}
+.directory-meta span:last-child{display:flex;align-items:center;gap:5px}
+.directory-meta svg{width:16px;height:16px}
+.tools-page>section>h2{margin-bottom:8px}
+.my-kit-page .saved-panel h2{font-size:clamp(24px,2.3vw,30px);font-weight:500}
+.kit-page-action{margin-top:20px;padding-bottom:20px}
+.home-hero{padding:52px 0 40px}
+.home-hero h1{margin:16px auto 10px}
+.home-hero .hero-actions{margin-top:18px}
+.directory-filters{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 10px}
+.recommendation-reason{font-size:14px;margin-bottom:10px}
+.alternative-link{display:inline-block;align-self:flex-start;margin-top:12px}
+#check-in{scroll-margin-top:16px}
 @media(max-width:680px){.comparison{grid-template-columns:1fr}}

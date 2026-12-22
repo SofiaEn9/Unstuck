@@ -22,7 +22,7 @@ function chime(context:AudioContext) {
  oscillator.connect(gain);gain.connect(context.destination);oscillator.start(now);oscillator.stop(now+.85);
  oscillator.onended=()=>{oscillator.disconnect();gain.disconnect();};
 }
-export function FocusStudio({resetMode=false}:{resetMode?:boolean}) {
+export function FocusStudio({resetMode=false,embedded=false}:{resetMode?:boolean;embedded?:boolean}) {
  const initial=resetMode?2:25;
  const [minutes,setMinutes]=useState(initial);
  const [remaining,setRemaining]=useState(initial*60);
@@ -78,11 +78,12 @@ export function FocusStudio({resetMode=false}:{resetMode?:boolean}) {
  function toggleSound(){if(playing){stopSound();setPlaying(false);}else{playSound(sound,volume);setPlaying(true);}}
  function selectSound(i:number){setSound(i);if(playing)playSound(i,volume);}
  const percent=remaining/(minutes*60)*100;
- return <main className="site-width inner-page focus-page">
-  <section className="center-hero compact-hero"><div className="eyebrow-pill"><span className="lime-dot"/>{resetMode?"Quick Reset":"Focus Timer & Ambient Sound"}</div>
+ const Wrapper=embedded?"section":"main";
+ return <Wrapper className={embedded?"focus-page embedded-focus":"site-width inner-page focus-page"} aria-label={embedded?"Focus countdown and ambient sound":undefined}>
+  {!embedded&&<section className="center-hero compact-hero"><div className="eyebrow-pill"><span className="lime-dot"/>{resetMode?"Quick Reset":"Focus Timer & Ambient Sound"}</div>
    <h1>{resetMode?"A quiet moment to reset.":"Settle into one clear block of work."}</h1>
    <p>{resetMode?"Take a two-minute pause, notice your surroundings, and choose your next small step.":"Pair a quiet countdown with gentle ambient soundscapes, designed to hold your attention without harsh alerts or clutter."}</p>
-  </section>
+  </section>}
   <div className="home-workspace focus-grid">
    <section className="surface focus-panel">
     <div className="panel-heading"><div><p className="mono accent">{running?"Focus in progress":finished?"Complete":"Deep Focus · Ready"}</p><h2>{resetMode?"Reset Countdown":"Focus Countdown"}</h2></div>
@@ -109,9 +110,9 @@ export function FocusStudio({resetMode=false}:{resetMode?:boolean}) {
      <button className="action-secondary" onClick={toggleSound}>{playing?"Stop sound":"Play sound"}</button></div>
    </section>
   </div>
-  <section className="library-section"><h2>Bookend your focus block</h2><p className="section-lead">Small rituals before and after a timer keep your attention clear.</p>
+  {!embedded&&<section className="library-section"><h2>Bookend your focus block</h2><p className="section-lead">Small rituals before and after a timer keep your attention clear.</p>
    <div className="two-cards"><Link href="/toolkit/preparing-for-meetings" className="surface mini-card"><span className="lime-arrow"><Icon name="arrow"/></span><h3>Single-Task Intention</h3><p className="mono">Before you start · 30 sec</p><p>Choose one outcome for this block and set unrelated tasks aside.</p></Link>
    <Link href="/toolkit/pause-and-reset" className="surface mini-card"><span className="lime-arrow"><Icon name="arrow"/></span><h3>Gentle Landing</h3><p className="mono">After the bell · 2 min</p><p>Take a comfortable breath and note your next step.</p></Link></div>
-  </section>
- </main>;
+  </section>}
+ </Wrapper>;
 }

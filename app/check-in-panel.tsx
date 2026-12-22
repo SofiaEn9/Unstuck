@@ -4,6 +4,7 @@ import Link from "next/link";
 import { tools } from "./toolkit-data";
 import { Icon, type IconName } from "./icons";
 import { toggleKit, useKit } from "./kit-store";
+import { recommendTool } from "./recommendation";
 
 const headspaces=[
  {label:"Steady & Clear",hint:"Open and ready to move",icon:"compass"},
@@ -29,8 +30,8 @@ export function CheckInPanel({mode="situation",onReadout}:{mode?:"situation"|"he
   setStep(s=>s+1);
  }
  function restart(){setStep(0);setSituation(null);setHead(null);setTime(null);onReadout?.("Not selected yet");}
- const toolIndex=situation??2;
- const result=tools[toolIndex];
+ const minutes=[2,5,10][time??0];
+ const {result,selected,index:toolIndex}=recommendTool(situation??2,head??0,minutes);
  return <section className="surface check-panel" aria-live="polite">
   {step<3?<><div className="step-label mono">Step {step+1} of 3 <span className="step-dots" aria-hidden="true">{[0,1,2].map(i=><i key={i} className={i<=step?"on":""}/>)}</span></div>
    <h2>{title}</h2><p className="question-hint">{kind==="head"?"Pick the state closest to how things feel in this moment.":kind==="situation"?"Choose the moment that best matches what you are navigating.":"Choose a time window that feels manageable."}</p>
@@ -38,9 +39,14 @@ export function CheckInPanel({mode="situation",onReadout}:{mode?:"situation"|"he
     <Icon name={o.icon}/><span><strong>{o.label}</strong>{o.hint&&<small>{o.hint}</small>}</span><Icon name="arrow" className="choice-arrow"/>
    </button>)}</div>
    <div className="panel-bottom"><span>{step===0?"Select an option to begin":"Your answers stay in this session"}</span>{step>0&&<button className="text-button" onClick={()=>setStep(s=>s-1)}>Back</button>}</div>
-  </>:<><div className="step-label mono">Your recommendation</div><h2>{result.activity}</h2><p className="question-hint">{head!==null&&head!==0?"Take this at your own pace. ":""}{time===0&&result.minutes>2?"Start with the first step in your two-minute window.":result.description}</p>
-   <ol className="result-steps">{result.steps.map(s=><li key={s}>{s}</li>)}</ol>
+  </>:<><div className="step-label mono">Your recommendation</div><h2>{result.activity}</h2>
+   <p className="question-hint">{result.description}</p>
+   <p className="muted recommendation-reason">For {selected.title.toLowerCase()} · {headspaces[head??0].label} · {minutes} min available.
+    {result.id!==selected.id?" This related activity fits your headspace and time.":""}</p>
+   {result.minutes>minutes&&<p className="muted">Use your {minutes} minutes for the first step.</p>}
+   <ol className="result-steps">{(result.minutes>minutes?result.steps.slice(0,1):result.steps).map(s=><li key={s}>{s}</li>)}</ol>
    <div className="panel-actions"><Link className="action-primary" href={"/toolkit/"+result.slug}>Open toolkit</Link><button className="action-secondary" onClick={()=>toggleKit("saved",toolIndex)}>{saved.includes(toolIndex)?"Remove from kit":"Save to kit"}</button><button className="text-button" onClick={restart}>Start over</button></div>
+   {result.id!==selected.id&&<Link className="text-button alternative-link" href={"/toolkit/"+selected.slug}>Open {selected.title.toLowerCase()} instead</Link>}
   </>}
  </section>;
 }
