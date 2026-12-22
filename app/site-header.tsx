@@ -3,8 +3,8 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { Icon } from "./icons";
+import { navigationLinks as links } from "./navigation";
 
-const links=[{href:"/",label:"Home"},{href:"/check-in",label:"Check-in"},{href:"/tools",label:"Tools"},{href:"/my-kit",label:"My Kit"},{href:"/daily-rhythm",label:"Daily Rhythm"}];
 export function SiteHeader() {
  const path=usePathname();
  const [open,setOpen]=useState(false);

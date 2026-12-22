@@ -166,9 +166,13 @@ input[type=checkbox],input[type=range]{accent-color:var(--primary)}
 .sound-controls input{min-width:50px;width:100%}
 /* Footer */
 .site-footer{border-top:1px solid var(--line);margin-top:64px}
-.footer-content{min-height:80px;display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;padding-block:16px}
+.footer-content{display:grid;grid-template-columns:minmax(0,1fr) max-content minmax(0,440px);align-items:start;gap:clamp(16px,2vw,32px);padding-block:32px}
 .footer-content .logo-pill{border:0;background:none;padding:0}
-.footer-content nav{display:flex;gap:22px;font-size:13px;color:var(--muted)}
+.footer-content nav{display:flex;gap:8px;font-size:14px;color:var(--muted)}
+.footer-content .footer-explore{flex-direction:column;align-items:flex-start}
+.footer-content .footer-legal{flex-wrap:wrap;gap:18px;margin-top:14px}
+.footer-content h2{font-size:17px;font-weight:600;margin-bottom:8px}
+.footer-brand p,.footer-support p{font-size:14px;color:var(--muted);margin-top:10px;max-width:520px}
 .footer-content nav a:hover{text-decoration:underline;text-underline-offset:3px}
 @media(max-width:900px){
  .site-width{width:92%}
@@ -321,6 +325,8 @@ a.surface:hover{border-color:#aaa1cf;box-shadow:0 12px 32px -15px #3c2f8f40,inse
 .text-button:hover,.saved-phrases article>a:hover{text-decoration:underline;text-underline-offset:3px}
 .footer-content{width:min(1400px,90%);margin-inline:auto}
 @media(max-width:900px){.footer-content{width:92%}}
+@media(max-width:900px){.footer-content{grid-template-columns:minmax(0,.8fr) max-content minmax(0,1.3fr);gap:16px}}
+@media(max-width:600px){.footer-content{grid-template-columns:1fr;padding-block:24px}.footer-support{grid-column:auto}}
 .newsletter-wrap{width:min(1040px,84%);margin:72px auto 0}
 .newsletter{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.4fr);gap:28px;align-items:center;padding:clamp(22px,3vw,38px)}
 .newsletter-intro h2{font-size:clamp(21px,1.9vw,26px);margin:10px 0 6px}
