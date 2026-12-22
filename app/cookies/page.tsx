@@ -18,7 +18,7 @@ export default function Cookies() {
    <p>You can remove saved tools from My Saved Kit. To clear all saved selections, use your browser’s site settings to clear data for the Unstuck site. Clearing site data may also remove other data associated with the site.</p>
   </section>
   <section><h2>Other services</h2>
-   <p>Hosting providers may use their own technologies. External learning resources have their own cookie practices when you visit them. Check the relevant provider’s notices for details.</p>
+   <p>Hosting providers may use their own technologies. Check the relevant provider’s notices for details.</p>
    <p>For more information, read the <Link href="/privacy-policy">Privacy Policy</Link>.</p>
   </section>
  </LegalPage>;

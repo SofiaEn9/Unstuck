@@ -26,13 +26,14 @@ export default async function ToolkitPage({params}:Props) {
     <section className="surface content-panel"><div className="eyebrow-pill"><span className="lime-dot"/>Practical tips</div><h2>Ways to get started</h2>
      <ul className="tip-list">{tool.tips.map(t=><li key={t.title}><h3>{t.title}</h3><p>{t.text}</p></li>)}</ul>
     </section>
+    <section className="surface content-panel"><div className="eyebrow-pill"><span className="lime-dot"/>In practice</div><h2>What this can look like</h2>
+     <p>{tool.scenario}</p><blockquote className="tool-script">{tool.script}</blockquote>
+    </section>
     <section id="exercise" className="surface content-panel"><div className="eyebrow-pill"><span className="lime-dot"/>Try it now</div><h2>{tool.activity}</h2>
      <p className="mono"><Icon name="clock"/> {tool.minutes} min</p><ol className="result-steps">{tool.steps.map(s=><li key={s}>{s}</li>)}</ol>
+     <p className="tool-takeaway"><strong>Key takeaway</strong> {tool.takeaway}</p>
     </section>
    </div>
-   <aside className="surface content-panel resource-panel"><div className="eyebrow-pill"><span className="lime-dot"/>Keep learning</div><h2>Resources</h2>
-    {tool.resources.map(r=><article className="resource" key={r.url}><p className="mono">{r.publisher}</p><h3><a href={r.url}>{r.title} <span aria-hidden="true">↗</span></a></h3><p>{r.description}</p></article>)}
-   </aside>
   </div>
   <section className="library-section"><h2>Other toolkits</h2><div className="two-cards">{tools.filter(t=>t.slug!==slug).map(t=><Link href={"/toolkit/"+t.slug} className="surface mini-card" key={t.slug}><span className="lime-arrow"><Icon name="arrow"/></span><h3>{t.title}</h3><p>{t.description}</p></Link>)}</div></section>
  </main>;

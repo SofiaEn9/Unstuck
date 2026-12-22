@@ -14,9 +14,8 @@ export default function PrivacyPolicy() {
   <section><h2>How information is used</h2>
    <p>The app uses your selections to display relevant activities and keep your saved kit available. The current app does not include account registration, advertising trackers or analytics integrations.</p>
   </section>
-  <section><h2>Hosting and external resources</h2>
+  <section><h2>Hosting</h2>
    <p>When you request a page, the server or hosting provider may process technical information such as your IP address and browser details to deliver and secure the site. Logging and retention depend on the hosting configuration.</p>
-   <p>Toolkit pages link to external learning resources. If you open one, the destination’s own privacy practices apply.</p>
   </section>
   <section><h2>Storage and your choices</h2>
    <p>Browser storage remains until you remove it or your browser clears it. You can remove individual saved tools in My Saved Kit or clear this site’s data in your browser settings to remove the saved kit and checklist.</p>

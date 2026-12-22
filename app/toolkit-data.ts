@@ -10,12 +10,17 @@ export type Tool = {
  steps: string[];
  overview: string;
  tips: {title: string; text: string}[];
- resources: {title: string; publisher: string; description: string; url: string}[];
+ scenario: string;
+ script: string;
+ takeaway: string;
 };
 
 export const tools: Tool[] = [
  {
   id:"feedback", slug:"receiving-feedback", title:"Receiving feedback",
+  scenario:"A colleague says your update was hard to follow. Ask which part needed more context, then use that example to shape your next update.",
+  script:"“Thanks for telling me. Could you share a specific example of where the update was unclear?”",
+  takeaway:"Look for one specific observation you can act on.",
   description:"Take in feedback with clarity and turn it into a useful next step.",
   activity:"The feedback reflection", minutes:5,
   steps:["Write down the feedback as you heard it, using neutral words.","Separate the observation from your interpretation. What is one thing you could clarify?","Choose one small action and decide when to follow up."],
@@ -25,13 +30,12 @@ export const tools: Tool[] = [
    {title:"Ask for an example",text:"Try asking, “Could you walk me through a specific moment?” Look for the behavior and its impact."},
    {title:"Agree on a next step",text:"Summarize what you heard and ask what improvement would look like. Choose an action you can review later."}
   ],
-  resources:[
-   {title:"Understand intent with SBI",publisher:"Center for Creative Leadership",description:"Explore how specific observations and questions can make feedback a two-way conversation.",url:"https://www.ccl.org/articles/leading-effectively-articles/closing-the-gap-between-intent-vs-impact-sbii/"},
-   {title:"Relationship skills at work",publisher:"Center for Creative Leadership",description:"Learn about listening, trust and communicating feedback at work.",url:"https://www.ccl.org/articles/leading-effectively-articles/building-relationship-skills/"}
-  ]
  },
  {
   id:"meeting", slug:"preparing-for-meetings", title:"Preparing for meetings",
+  scenario:"You have a project meeting with several competing priorities. Write down the decision needed and send the two key questions in advance.",
+  script:"“By the end of this meeting, can we agree on the next milestone and who will own it?”",
+  takeaway:"A clear outcome helps you decide what belongs in the meeting.",
   description:"Walk into your next meeting with a clear purpose and a plan.",
   activity:"The meeting brief", minutes:5,
   steps:["Write the outcome you want from the meeting in one sentence.","List the two points or questions that matter most.","Note any decisions needed and share the context with attendees if useful."],
@@ -41,13 +45,12 @@ export const tools: Tool[] = [
    {title:"Share a short agenda",text:"List the key topics, questions and time available. Send any essential background in advance."},
    {title:"Plan the follow-up",text:"Leave time to recap decisions and assign owners and dates to next actions."}
   ],
-  resources:[
-   {title:"Meeting agenda templates",publisher:"Atlassian",description:"Use example agendas for different meeting types and learn how to set outcomes.",url:"https://www.atlassian.com/software/confluence/resources/guides/how-to/meeting-agenda"},
-   {title:"Page-led meetings",publisher:"Atlassian Team Playbook",description:"Explore a structured approach to communicating purpose, context and discussion points.",url:"https://www.atlassian.com/team-playbook/plays/page-led-meeting"}
-  ]
  },
  {
   id:"reset", slug:"pause-and-reset", title:"Pause & reset",
+  scenario:"After a demanding call, take a brief pause before opening the next task. Notice your surroundings and choose one small action to restart.",
+  script:"“I’m going to take two minutes to reset, then I’ll come back to this.”",
+  takeaway:"A comfortable pause can help you choose your next step.",
   description:"Find a moment of calm and return to your work with fresh focus.",
   activity:"The two-minute reset", minutes:2,
   steps:["Set down your task and notice your feet on the floor.","Take a few comfortable, unhurried breaths and look around you.","Choose the smallest useful next step before returning to work."],
@@ -57,13 +60,12 @@ export const tools: Tool[] = [
    {title:"Let breathing stay comfortable",text:"If it feels helpful, breathe gently without forcing a deeper breath. You can focus on sounds or objects instead."},
    {title:"Return with intention",text:"Name one task to do next. If you still need a break, give yourself space to take one when possible."}
   ],
-  resources:[
-   {title:"Breathing exercises for stress",publisher:"NHS",description:"Read a simple guide to comfortable breathing exercises.",url:"https://www.nhs.uk/mental-health/self-help/guides-tools-and-activities/breathing-exercises-for-stress/"},
-   {title:"Doing What Matters in Times of Stress",publisher:"World Health Organization",description:"Explore an illustrated guide and audio exercises on grounding and other coping skills.",url:"https://tdr.who.int/home/our-work/global-engagement/9789240003927"}
-  ]
  },
  {
   id:"stress", slug:"managing-stress", title:"Managing stress",
+  scenario:"Two deadlines land on the same day. List what you can influence and ask your manager to help clarify which deliverable takes priority.",
+  script:"“I have capacity for one of these today. Which should I prioritize, and can we adjust the other deadline?”",
+  takeaway:"Identify one change or source of support you can ask for.",
   description:"Make space for frustration and identify what you can influence.",
   activity:"The control check", minutes:5,
   steps:["Name what is frustrating you in a sentence.","Make two lists: what you can influence and what is outside your control.","Pick one manageable action from the first list. Consider asking for support if needed."],
@@ -73,13 +75,12 @@ export const tools: Tool[] = [
    {title:"Identify what you can influence",text:"Choose one practical action, such as clarifying a deadline or asking which task takes priority."},
    {title:"Bring in support",text:"If stress persists or affects your health, consider speaking with a trusted manager, an employee support service or a healthcare professional."}
   ],
-  resources:[
-   {title:"Doing What Matters in Times of Stress",publisher:"World Health Organization",description:"Find practical self-help exercises for coping with stress.",url:"https://tdr.who.int/home/our-work/global-engagement/9789240003927"},
-   {title:"Supporting workers with work-related stress",publisher:"Acas",description:"Learn how managers can discuss stress and support changes at work.",url:"https://www.acas.org.uk/managing-work-related-stress/supporting-employees-with-work-related-stress"}
-  ]
  },
  {
   id:"conversation", slug:"difficult-conversations", title:"Difficult conversations",
+  scenario:"A teammate repeatedly interrupts you in meetings. Choose a private moment, describe a specific instance and ask how you can both make space to speak.",
+  script:"“In yesterday’s meeting I was interrupted before I finished. Could we agree to let each other finish our points?”",
+  takeaway:"Start with a concrete observation and invite the other person’s perspective.",
   description:"Approach a tricky conversation with empathy, structure and confidence.",
   activity:"The conversation planner", minutes:7,
   steps:["Describe the situation using specific observations.","Write how it affected you and what you need.","Prepare an open question and a practical request, then choose a suitable time to talk."],
@@ -89,9 +90,5 @@ export const tools: Tool[] = [
    {title:"Describe the impact",text:"Start with a specific observation and explain its effect. Avoid guessing the other person’s motives."},
    {title:"Invite their perspective",text:"Ask an open question, listen to the response and agree on a realistic next step together."}
   ],
-  resources:[
-   {title:"Challenging conversations and how to manage them",publisher:"Acas",description:"Read a guide to preparing for and managing sensitive workplace conversations.",url:"https://www.acas.org.uk/sites/default/files/2021-04/challenging-conversations-and-how-to-manage-them.pdf"},
-   {title:"Understand intent with SBI",publisher:"Center for Creative Leadership",description:"Learn how to discuss observable behavior and its impact while inviting another perspective.",url:"https://www.ccl.org/articles/leading-effectively-articles/closing-the-gap-between-intent-vs-impact-sbii/"}
-  ]
  }
 ];
