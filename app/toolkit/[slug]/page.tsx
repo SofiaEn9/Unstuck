@@ -15,13 +15,15 @@ export default async function ToolkitPage({params}:Props) {
  const {slug}=await params;
  const tool=tools.find(t=>t.slug===slug);
  if(!tool) notFound();
- return <>
-  <header className="header"><div className="nav-wrap">
-   <Link className="brand" href="/" aria-label="Unstuck home"><span className="brand-mark"><Icon name="compass"/></span>Unstuck<span className="brand-dot">.</span></Link>
-   <nav aria-label="Main navigation"><Link href="/#toolkit">The toolkit</Link><Link href="/#how-it-works">How it works</Link></nav>
+ return <div className="ambient-bg detail-ambient">
+  <div className="orb orb--one" aria-hidden="true"/><div className="orb orb--two" aria-hidden="true"/>
+  <div className="workspace">
+  <header className="dash-header"><div className="dash-container dash-nav">
+   <Link className="dash-brand" href="/" aria-label="Unstuck home"><span className="brand-orb"/>unstuck</Link>
+   <nav aria-label="Main navigation"><Link href="/#tools">Tools</Link><Link href="/#activities">Activities</Link><Link href="/#my-kit">My Kit</Link></nav>
   </div></header>
-  <main className="detail-page wrap">
-   <nav className="breadcrumbs" aria-label="Breadcrumb"><Link href="/#toolkit">Toolkit</Link><span aria-hidden="true">/</span><span aria-current="page">{tool.title}</span></nav>
+  <main className="detail-page dash-container">
+   <nav className="breadcrumbs" aria-label="Breadcrumb"><Link href="/#tools">Toolkit</Link><span aria-hidden="true">/</span><span aria-current="page">{tool.title}</span></nav>
    <section className="detail-hero">
     <span className={"icon-box tone-"+tools.indexOf(tool)}><Icon name={tool.id}/></span>
     <div className="eyebrow"><span className="eyebrow-line"/> WORKDAY TOOLKIT</div>
@@ -47,8 +49,9 @@ export default async function ToolkitPage({params}:Props) {
    <section className="related"><div className="eyebrow"><span className="eyebrow-line"/> MORE TO EXPLORE</div><h2>Other toolkits</h2>
     <div className="related-grid">{tools.filter(t=>t.slug!==slug).map(t=><Link className="related-link" href={"/toolkit/"+t.slug} key={t.slug}><Icon name={t.id}/><span>{t.title}</span><Icon name="arrow"/></Link>)}</div>
    </section>
-   <Link className="text-link" href="/#toolkit">← Back to the toolkit</Link>
+   <Link className="text-link" href="/#tools">← Back to the toolkit</Link>
   </main>
-  <footer><div className="wrap footer-inner"><span className="footer-brand">Unstuck.</span><span>Practical support for your workday.</span></div></footer>
- </>;
+  <footer><div className="dash-container footer-inner"><span className="dash-brand"><span className="brand-orb"/>unstuck</span><span>Practical support for your workday.</span></div></footer>
+  </div>
+ </div>;
 }
