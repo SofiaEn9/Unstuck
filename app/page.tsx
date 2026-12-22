@@ -1,8 +1,6 @@
 import Link from "next/link";
 import { tools } from "./toolkit-data";
 import { Icon } from "./icons";
-import { CheckInPanel } from "./check-in-panel";
-import { KitPanel } from "./kit-panel";
 
 export default function Home() {
  const featured=tools.filter(t=>["reset","feedback","boundary"].includes(t.id));
@@ -11,9 +9,8 @@ export default function Home() {
    <div className="eyebrow-pill"><span className="lime-dot"/>Calm workday navigation</div>
    <h1>Find your next step.</h1>
    <p>Whatever your workday brings, get a practical tool for the moment in front of you.</p>
-   <div className="hero-actions"><a className="action-primary" href="#check-in">Start a check-in</a><Link className="action-secondary" href="/tools">Explore all tools</Link></div>
+   <div className="hero-actions"><Link className="action-primary" href="/check-in">Start a check-in</Link><Link className="action-secondary" href="/tools">Explore all tools</Link></div>
   </section>
-  <div className="home-workspace" id="check-in"><CheckInPanel/><KitPanel/></div>
   <section className="library-section" id="tools">
    <div className="eyebrow-pill"><span className="lime-dot"/>Practical library</div>
    <h2>Featured toolkits</h2>

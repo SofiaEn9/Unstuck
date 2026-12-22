@@ -18,7 +18,7 @@ export default async function ToolkitPage({params}:Props) {
  if(!tool)notFound();
  const example=practiceExamples[slug];
  return <main className="site-width inner-page toolkit-page">
-  <nav className="breadcrumbs" aria-label="Breadcrumb"><Link href="/#tools">Toolkit</Link><span aria-hidden="true">/</span><span aria-current="page">{tool.title}</span></nav>
+  <nav className="breadcrumbs" aria-label="Breadcrumb"><Link href="/tools">Toolkit</Link><span aria-hidden="true">/</span><span aria-current="page">{tool.title}</span></nav>
   <section className="center-hero compact-hero"><div className="eyebrow-pill"><Icon name={tool.id}/>Workday toolkit</div>
    <h1>{tool.title}</h1><p>{tool.description}</p>
    <div className="hero-actions"><a className="action-primary" href="#exercise">Try the exercise</a><SaveToolButton index={index}/></div>

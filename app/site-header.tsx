@@ -2,7 +2,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 
-const links=[{href:"/check-in",label:"Check-in"},{href:"/tools",label:"Tools"},{href:"/my-kit",label:"My Kit"},{href:"/daily-rhythm",label:"Daily Rhythm"}];
+const links=[{href:"/",label:"Home"},{href:"/check-in",label:"Check-in"},{href:"/tools",label:"Tools"},{href:"/my-kit",label:"My Kit"},{href:"/daily-rhythm",label:"Daily Rhythm"}];
 export function SiteHeader() {
  const path=usePathname();
  return <header className="site-header"><div className="site-width header-inner">
