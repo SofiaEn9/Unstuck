@@ -6,11 +6,12 @@ import "./globals.css";
 import "./dashboard.css";
 import { SiteHeader } from "./site-header";
 import { SiteFooter } from "./site-footer";
+import { AmbientOrbs } from "./ambient-orbs";
 
 export const metadata:Metadata={
  title:"Unstuck | Calm workday navigation",
  description:"Practical tools, check-ins, and gentle focus activities for whatever your workday brings."
 };
 export default function RootLayout({children}:Readonly<{children:React.ReactNode}>) {
- return <html lang="en"><body suppressHydrationWarning><div className="site-shell"><SiteHeader/>{children}<SiteFooter/></div></body></html>;
+ return <html lang="en"><body suppressHydrationWarning><div className="site-shell"><AmbientOrbs/><SiteHeader/>{children}<SiteFooter/></div></body></html>;
 }
