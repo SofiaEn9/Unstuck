@@ -22,13 +22,17 @@ function parse(raw:string):Kit {
  }catch{return empty;}
 }
 export function useKit(){return parse(useSyncExternalStore(subscribe,snapshot,serverSnapshot));}
+function announce(message:string){window.dispatchEvent(new CustomEvent("unstuck-feedback",{detail:message}));}
 export function toggleKit(field:"saved"|"checked"|"scripts",index:number) {
  try {
   const kit=parse(snapshot());
-  kit[field]=kit[field].includes(index)?kit[field].filter(n=>n!==index):[...kit[field],index];
+  const removing=kit[field].includes(index);
+  kit[field]=removing?kit[field].filter(n=>n!==index):[...kit[field],index];
   localStorage.setItem(key,JSON.stringify(kit));
   window.dispatchEvent(new Event(eventName));
- }catch{ /* Storage may be disabled in the browser. */ }
+  if(field!=="checked")announce(`${tools[index].title} ${field==="scripts"?"phrase ":""}${removing?"removed from":"saved to"} your kit.`);
+  return true;
+ }catch{if(field!=="checked")announce("Couldn’t update your kit. Check browser storage settings.");return false;}
 }
 export function saveIntention(intention:string) {
  try {
@@ -36,5 +40,6 @@ export function saveIntention(intention:string) {
   kit.intention=intention.trim().slice(0,200);
   localStorage.setItem(key,JSON.stringify(kit));
   window.dispatchEvent(new Event(eventName));
- }catch{ /* Storage may be disabled. */ }
+  return true;
+ }catch{ return false; }
 }

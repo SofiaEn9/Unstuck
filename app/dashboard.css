@@ -337,7 +337,7 @@ a.surface:hover{border-color:#aaa1cf;box-shadow:0 12px 32px -15px #3c2f8f40,inse
 .newsletter-fields button:disabled{opacity:.65;cursor:wait}
 .newsletter-note,.newsletter-status{font-size:13px;margin-top:10px}
 .newsletter-note a{text-decoration:underline;text-underline-offset:3px}
-.newsletter-status:empty{display:none}
+.newsletter-status:empty{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0);margin:0}
 .newsletter-status.success{
  display:block;padding:12px 16px;border:1px solid #83aa89;border-left:4px solid #477b50;
  border-radius:12px;background:#e7f3e9;color:#285532;font-size:15px;font-weight:600;
@@ -345,4 +345,5 @@ a.surface:hover{border-color:#aaa1cf;box-shadow:0 12px 32px -15px #3c2f8f40,inse
 .newsletter-status.error{color:#a32335}
 @media(max-width:900px){.newsletter{grid-template-columns:1fr}}
 @media(max-width:600px){.newsletter-fields{grid-template-columns:1fr}.newsletter-fields button{justify-self:start}.newsletter-wrap{width:92%;margin-top:40px}}
+.newsletter-note,.section-lead,.muted{color:#414352}
 @media(max-width:680px){.comparison{grid-template-columns:1fr}}

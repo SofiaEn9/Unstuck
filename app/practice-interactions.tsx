@@ -53,11 +53,11 @@ export function DailyIntention() {
  return <section className="surface content-panel intention-panel">
   <div className="eyebrow-pill"><span className="lime-dot"/>Daily intention</div>
   <h2>What matters today?</h2><p>Choose one realistic priority to guide your day.</p>
-  <form onSubmit={e=>{e.preventDefault();saveIntention(draft??intention);setDraft(null);setStatus("Intention updated.");}}>
+  <form onSubmit={e=>{e.preventDefault();const saved=saveIntention(draft??intention);if(saved)setDraft(null);setStatus(saved?"Intention updated.":"Couldn’t save your intention. Check browser storage settings.");}}>
    <label htmlFor="intention">My intention</label>
    <input id="intention" maxLength={200} value={draft??intention} onChange={e=>{setDraft(e.target.value);setStatus("");}} placeholder="For example, finish the project brief"/>
    <div className="panel-actions"><button className="action-primary" type="submit">Save intention</button>
-    {intention&&<button className="action-secondary" type="button" onClick={()=>{saveIntention("");setDraft(null);setStatus("Intention cleared.");}}>Clear</button>}</div>
+    {intention&&<button className="action-secondary" type="button" onClick={()=>{const saved=saveIntention("");if(saved)setDraft(null);setStatus(saved?"Intention cleared.":"Couldn’t clear your intention. Check browser storage settings.");}}>Clear</button>}</div>
    <p role="status" className="muted">{status}</p>
   </form>
  </section>;

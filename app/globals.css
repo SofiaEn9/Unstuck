@@ -15,7 +15,9 @@ button,a,input{-webkit-tap-highlight-color:transparent}
 button,a{transition:opacity .14s ease,transform .14s ease,background-color .18s ease,border-color .18s ease,box-shadow .18s ease,color .18s ease}
 button:active:not(:disabled),a:active{opacity:.75}
 button:active:not(:disabled){transform:scale(.985)}
-button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(--primary);outline-offset:3px}
+:where(button,a,input,textarea,select,summary,[tabindex]):focus-visible{outline:3px solid #30216f;outline-offset:3px}
+.skip-link{position:absolute;top:8px;left:8px;z-index:30;transform:translateY(-150%);padding:10px 16px;border-radius:10px;background:#fff;color:var(--ink);font-weight:600}
+.skip-link:focus{transform:translateY(0)}
 h1,h2,h3,p{margin:0}
 h1,h2,h3{font-family:var(--display);font-weight:500;line-height:1.16;letter-spacing:-.025em}
 h1{font-size:clamp(34px,4.5vw,58px)}

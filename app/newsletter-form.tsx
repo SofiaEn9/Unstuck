@@ -31,7 +31,8 @@ export function NewsletterForm(){
     <button className="action-primary" type="submit" disabled={status==="loading"}>{status==="loading"?"Subscribing…":"Subscribe"}</button>
    </div>
    <p className="newsletter-note">By subscribing, you agree to receive newsletter emails. See our <Link href="/privacy-policy">Privacy Policy</Link>.</p>
-   <p className={"newsletter-status "+status} role={status==="error"?"alert":"status"}>{message}</p>
+   <p className="newsletter-status success" role="status" aria-atomic="true">{status==="success"?message:""}</p>
+   <p className="newsletter-status error" role="alert" aria-atomic="true">{status==="error"?message:""}</p>
   </form>
  </section>;
 }
