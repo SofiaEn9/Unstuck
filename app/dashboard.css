@@ -16,8 +16,8 @@
  border:1px solid var(--line);font-size:14px;font-weight:500;line-height:1.35;
 }
 .logo-pill{justify-self:start;background:transparent;border:0;border-radius:0;padding:0;font:600 20px/1.2 var(--display);letter-spacing:-.035em}
-.brand-orb,.gradient-orb{display:inline-block;flex:none;border-radius:50%;background:conic-gradient(#b8b3ef,#e6d4e8,#f6d2bc,#e5e6b5,#b8b3ef)}
-.brand-orb{width:22px;height:22px}
+.brand-orb{display:inline-block;flex:none;border-radius:50%}
+.brand-orb{width:24px;height:24px;background: url("./icon.svg") center / contain no-repeat}
 .nav-pill{background:transparent;border:0;border-radius:0;padding:0;gap:4px}
 .nav-pill a{padding:7px 16px;border:1px solid transparent;border-radius:999px;white-space:nowrap}
 .nav-pill a:hover,.nav-pill a.selected{background:var(--primary-light);color:var(--ink)}
@@ -119,7 +119,8 @@ input[type=checkbox],input[type=range]{accent-color:var(--primary)}
 .readout-panel h2{font-size:21px}
 .readout-value{margin-top:16px;padding:15px;position:relative;display:grid}
 .readout-value small{color:var(--muted)}
-.gradient-orb{width:38px;height:38px;position:absolute;right:16px;top:16px}
+.readout-mark{width:38px;height:38px;position:absolute;right:16px;top:16px}
+.readout-value{padding-right:64px}
 .pulse-list{list-style:none;padding:0;margin:12px 0 0}
 .pulse-list li{display:flex;gap:8px;align-items:center;font-size:14px}
 .two-cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
