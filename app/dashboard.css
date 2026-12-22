@@ -34,9 +34,10 @@ body{background:#faf9f7;color:#202120;font-family:Arial,Helvetica,sans-serif}
 .mood-list{display:flex;gap:8px;flex-wrap:wrap}
 .mood-chip{font-size:14px;border-radius:22px;padding:8px 13px;min-height:38px}
 .mood-chip.active{border-color:#b99ac8;box-shadow:-2px 2px 5px #a59aee60,2px 0 4px #f1a68d50;background:#fffaf5}
-.dash-columns{display:grid;grid-template-columns:minmax(0,3fr) minmax(220px,1fr);gap:20px;align-items:start;margin-top:24px}
+.dash-columns{display:grid;grid-template-columns:minmax(0,3fr) minmax(220px,1fr);gap:20px;align-items:stretch;margin-top:24px}
 .glass{border:1px solid #d9d6d1;border-radius:12px;background:#fdfbf8ad;box-shadow:0 2px 5px #3936310b}
 .feature-panel,.kit-panel,.recommend-card{padding:20px}
+.feature-panel{display:flex;flex-direction:column;justify-content:center}
 .feature-panel h2,.recommend-card h3{font-size:22px;line-height:1.25;letter-spacing:-.03em;font-weight:700;margin:0 0 8px}
 .feature-panel p,.recommend-card p,.rhythm ol,.saved-list,.more-tools{font-size:16px;line-height:1.55;color:#444642;margin:0}
 .panel-actions{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:16px}
