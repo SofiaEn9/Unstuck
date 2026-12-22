@@ -12,7 +12,7 @@ export default function Cookies() {
    <p>For the saved kit, the app uses local storage. This stays in your browser and is not automatically sent with page requests.</p>
   </section>
   <section><h2>What is stored</h2>
-   <p>The <code>unstuck-kit</code> entry contains the identifiers of your saved tools and the items you have checked in the daily closing checklist. It persists until removed or cleared by your browser.</p>
+   <p>The <code>unstuck-kit</code> entry contains identifiers of saved tools and phrases, checked daily checklist items and your saved intention. It persists until removed or cleared by your browser.</p>
   </section>
   <section><h2>Managing site data</h2>
    <p>You can remove saved tools from My Saved Kit. To clear all saved selections, use your browser’s site settings to clear data for the Unstuck site. Clearing site data may also remove other data associated with the site.</p>

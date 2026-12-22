@@ -3,8 +3,8 @@ import { useSyncExternalStore } from "react";
 import { tools } from "./toolkit-data";
 
 export const checklist=["Write tomorrow’s top priority","Close unused tabs","Take a comfortable breath"];
-type Kit={saved:number[];checked:number[]};
-const empty:Kit={saved:[],checked:[]};
+type Kit={saved:number[];checked:number[];scripts:number[];intention:string};
+const empty:Kit={saved:[],checked:[],scripts:[],intention:""};
 const key="unstuck-kit";
 const eventName="unstuck-kit-change";
 function subscribe(callback:()=>void) {
@@ -18,15 +18,23 @@ function parse(raw:string):Kit {
  try {
   const data=JSON.parse(raw);
   const valid=(value:unknown,max:number):number[]=>Array.isArray(value)?[...new Set(value.filter((n:unknown):n is number=>typeof n==="number"&&Number.isInteger(n)&&n>=0&&n<max))]:[];
-  return {saved:valid(data.saved,tools.length),checked:valid(data.checked,checklist.length)};
+  return {saved:valid(data.saved,tools.length),checked:valid(data.checked,checklist.length),scripts:valid(data.scripts,tools.length),intention:typeof data.intention==="string"?data.intention.slice(0,200):""};
  }catch{return empty;}
 }
 export function useKit(){return parse(useSyncExternalStore(subscribe,snapshot,serverSnapshot));}
-export function toggleKit(field:keyof Kit,index:number) {
+export function toggleKit(field:"saved"|"checked"|"scripts",index:number) {
  try {
   const kit=parse(snapshot());
   kit[field]=kit[field].includes(index)?kit[field].filter(n=>n!==index):[...kit[field],index];
   localStorage.setItem(key,JSON.stringify(kit));
   window.dispatchEvent(new Event(eventName));
  }catch{ /* Storage may be disabled in the browser. */ }
+}
+export function saveIntention(intention:string) {
+ try {
+  const kit=parse(snapshot());
+  kit.intention=intention.trim().slice(0,200);
+  localStorage.setItem(key,JSON.stringify(kit));
+  window.dispatchEvent(new Event(eventName));
+ }catch{ /* Storage may be disabled. */ }
 }

@@ -8,7 +8,8 @@ export default function PrivacyPolicy() {
  return <LegalPage title="Privacy Policy">
   <p className="legal-lead">This notice explains how the Unstuck toolkit handles information when you use the site.</p>
   <section><h2>Information you choose to save</h2>
-   <p>Your saved toolkits and daily checklist selections are stored in your browser’s local storage under the key <code>unstuck-kit</code>. They help restore your kit when you return on the same browser and device.</p>
+   <p>Your saved toolkits, phrases, intention and daily checklist selections are stored in your browser’s local storage under the key <code>unstuck-kit</code>. They help restore your kit when you return on the same browser and device.</p>
+   <p>Exercise reflections stay in the current page session and are cleared when you leave or reset the exercise.</p>
    <p>Selections in the mood picker and recommendation questions are used to show suggestions during your visit. The app does not save those answers to local storage or send them to a database.</p>
   </section>
   <section><h2>How information is used</h2>

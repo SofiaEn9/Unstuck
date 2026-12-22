@@ -1,7 +1,8 @@
 import type { IconName } from "./icons";
+import { additionalTools } from "./additional-tools";
 
 export type Tool = {
- id: Extract<IconName, "feedback" | "meeting" | "reset" | "stress" | "conversation">;
+ id: Extract<IconName, "feedback" | "meeting" | "reset" | "stress" | "conversation" | "boundary" | "priority" | "help" | "confidence" | "recovery">;
  slug: string;
  title: string;
  description: string;
@@ -90,5 +91,6 @@ export const tools: Tool[] = [
    {title:"Describe the impact",text:"Start with a specific observation and explain its effect. Avoid guessing the other person’s motives."},
    {title:"Invite their perspective",text:"Ask an open question, listen to the response and agree on a realistic next step together."}
   ],
- }
+ },
+ ...additionalTools
 ];

@@ -4,6 +4,8 @@ import type { Metadata } from "next";
 import { tools } from "../../toolkit-data";
 import { Icon } from "../../icons";
 import { SaveToolButton } from "../../kit-panel";
+import { GuidedPractice, ScenarioPractice } from "../../practice-interactions";
+import { practiceExamples } from "../../practice-examples";
 
 type Props={params:Promise<{slug:string}>};
 export function generateStaticParams(){return tools.map(({slug})=>({slug}));}
@@ -14,6 +16,7 @@ export async function generateMetadata({params}:Props):Promise<Metadata>{
 export default async function ToolkitPage({params}:Props) {
  const {slug}=await params;const index=tools.findIndex(t=>t.slug===slug);const tool=tools[index];
  if(!tool)notFound();
+ const example=practiceExamples[slug];
  return <main className="site-width inner-page toolkit-page">
   <nav className="breadcrumbs" aria-label="Breadcrumb"><Link href="/#tools">Toolkit</Link><span aria-hidden="true">/</span><span aria-current="page">{tool.title}</span></nav>
   <section className="center-hero compact-hero"><div className="eyebrow-pill"><Icon name={tool.id}/>Workday toolkit</div>
@@ -26,11 +29,9 @@ export default async function ToolkitPage({params}:Props) {
     <section className="surface content-panel"><div className="eyebrow-pill"><span className="lime-dot"/>Practical tips</div><h2>Ways to get started</h2>
      <ul className="tip-list">{tool.tips.map(t=><li key={t.title}><h3>{t.title}</h3><p>{t.text}</p></li>)}</ul>
     </section>
-    <section className="surface content-panel"><div className="eyebrow-pill"><span className="lime-dot"/>In practice</div><h2>What this can look like</h2>
-     <p>{tool.scenario}</p><blockquote className="tool-script">{tool.script}</blockquote>
-    </section>
+    <ScenarioPractice key={slug} scenario={tool.scenario} alternative={example.alternative} before={example.before} script={tool.script} index={index}/>
     <section id="exercise" className="surface content-panel"><div className="eyebrow-pill"><span className="lime-dot"/>Try it now</div><h2>{tool.activity}</h2>
-     <p className="mono"><Icon name="clock"/> {tool.minutes} min</p><ol className="result-steps">{tool.steps.map(s=><li key={s}>{s}</li>)}</ol>
+     <p className="mono"><Icon name="clock"/> {tool.minutes} min</p><GuidedPractice key={slug} steps={tool.steps} reflection={example.reflection}/>
      <p className="tool-takeaway"><strong>Key takeaway</strong> {tool.takeaway}</p>
     </section>
    </div>

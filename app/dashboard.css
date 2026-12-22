@@ -240,3 +240,24 @@ input[type=checkbox],input[type=range]{accent-color:var(--primary)}
 .tool-script{margin:16px 0 0;padding:12px 16px;border-left:3px solid #9eaae2;background:rgba(231,232,250,.45);border-radius:0 12px 12px 0;color:var(--ink)}
 .tool-takeaway{border-top:1px solid var(--line);padding-top:14px}
 .tool-takeaway strong{color:var(--ink);margin-right:6px}
+.scenario-switch,.script-actions{display:flex;align-items:center;flex-wrap:wrap;gap:8px;margin:14px 0}
+.script-actions .muted{font-size:13px}
+.comparison{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:18px}
+.comparison h3{font-size:16px;margin-bottom:6px}
+.comparison .tool-script{margin:0}
+.guided-practice fieldset{border:0;padding:0;margin:16px 0}
+.guided-practice fieldset label{display:flex;align-items:flex-start;gap:10px;margin:10px 0;cursor:pointer}
+.guided-practice input{margin-top:6px;accent-color:var(--primary)}
+.reflection-label,.intention-panel label{display:block;font-weight:600;margin-top:16px}
+.guided-practice textarea,.intention-panel input{
+ width:100%;border:1px solid var(--line);border-radius:12px;background:rgba(255,255,255,.72);
+ padding:10px 12px;color:var(--ink);font:inherit;margin:8px 0;
+}
+.guided-practice textarea{resize:vertical}
+.guided-practice textarea:focus-visible,.intention-panel input:focus-visible{outline:3px solid var(--primary);outline-offset:2px}
+.rhythm-stack,.saved-phrases{display:grid;gap:16px}
+.saved-phrases{margin:16px 0}
+.saved-phrases article{border-top:1px solid var(--line);padding-top:12px}
+.saved-phrases article>a{font-weight:600;color:var(--primary)}
+.intention-panel .panel-actions{margin-top:10px}
+@media(max-width:680px){.comparison{grid-template-columns:1fr}}

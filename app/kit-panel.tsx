@@ -3,12 +3,14 @@ import Link from "next/link";
 import { checklist, toggleKit, useKit } from "./kit-store";
 import { tools } from "./toolkit-data";
 import { Icon } from "./icons";
+import { ScriptActions } from "./practice-interactions";
 
 export function KitPanel() {
- const {saved,checked}=useKit();
+ const {saved,checked,scripts}=useKit();
  return <aside className="surface saved-panel" id="my-kit">
   <div className="panel-heading"><div><h2>My Saved Kit</h2><p className="muted">Your go-to workday anchors</p></div><span className="round-icon"><Icon name="compass"/></span></div>
   {saved.length ? <ul className="saved-tools">{saved.map(i=><li key={i}><Link href={"/toolkit/"+tools[i].slug}><span className="lime-dot"/>{tools[i].activity}</Link><span className="mono">{tools[i].minutes} min</span></li>)}</ul> : <p className="empty-kit">Save a toolkit from its page to keep it here.</p>}
+  {scripts.length>0&&<section className="saved-phrases"><h3>Saved phrases</h3>{scripts.map(i=><article key={i}><Link href={"/toolkit/"+tools[i].slug}>{tools[i].title}</Link><p>{tools[i].script}</p><ScriptActions script={tools[i].script} index={i}/></article>)}</section>}
   <section className="checklist" id="rhythm"><h3>Daily Closing Checklist</h3>
    <ul>{checklist.map((c,i)=><li key={c}><label><input type="checkbox" checked={checked.includes(i)} onChange={()=>toggleKit("checked",i)}/><span>{c}</span></label></li>)}</ul>
   </section>
