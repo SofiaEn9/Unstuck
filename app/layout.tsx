@@ -1,11 +1,16 @@
 import type { Metadata } from "next";
+import "@fontsource-variable/albert-sans";
+import "@fontsource-variable/commissioner";
+import "@fontsource-variable/source-code-pro";
 import "./globals.css";
 import "./dashboard.css";
+import { SiteHeader } from "./site-header";
 import { SiteFooter } from "./site-footer";
-export const metadata: Metadata = {
- title: "Unstuck | A practical toolkit for your workday",
- description: "Find a practical activity to navigate feedback, meetings, stress, difficult conversations and moments when you need a reset."
+
+export const metadata:Metadata={
+ title:"Unstuck | Calm workday navigation",
+ description:"Practical tools, check-ins, and gentle focus activities for whatever your workday brings."
 };
-export default function RootLayout({children}: Readonly<{children: React.ReactNode}>) {
- return <html lang="en"><body suppressHydrationWarning>{children}<SiteFooter/></body></html>;
+export default function RootLayout({children}:Readonly<{children:React.ReactNode}>) {
+ return <html lang="en"><body suppressHydrationWarning><div className="site-shell"><SiteHeader/>{children}<SiteFooter/></div></body></html>;
 }
