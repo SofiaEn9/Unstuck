@@ -15,6 +15,9 @@ export default function PrivacyPolicy() {
   <section><h2>How information is used</h2>
    <p>The app uses your selections to display relevant activities and keep your saved kit available. The current app does not include account registration, advertising trackers or analytics integrations.</p>
   </section>
+  <section><h2>Newsletter subscriptions</h2>
+   <p>When you subscribe, Unstuck stores your first name, email address and subscription time on the server to maintain the newsletter list. For removal requests, contact the operator of the hosted site.</p>
+  </section>
   <section><h2>Hosting</h2>
    <p>When you request a page, the server or hosting provider may process technical information such as your IP address and browser details to deliver and secure the site. Logging and retention depend on the hosting configuration.</p>
   </section>
