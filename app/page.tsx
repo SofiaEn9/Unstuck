@@ -69,32 +69,33 @@ export default function Home() {
     <div className="nav-extras"><span className="project-tag">SheCodes AI Project</span><button className="pill" onClick={()=>{changeMood(2);document.getElementById("activities")?.scrollIntoView({behavior:"smooth"});}}>Quick Reset</button></div>
    </div></header>
    <main className="dash-container dash-main" id="top">
-    <section className="dash-intro"><h1>Get unstuck, minute by minute.</h1><p>Curated tools, micro-activities, and tiny steps to unblock your workday based on how you feel right now.</p></section>
-    <section className="mood-section" aria-labelledby="mood-title"><h2 id="mood-title">How is your workday feeling right now?</h2>
-     <div className="mood-list">{moods.map((m,i)=><button key={m.label} className={"mood-chip"+(mood===i?" active":"")} aria-pressed={mood===i} onClick={()=>changeMood(i)}><span aria-hidden="true">{m.emoji}</span> {m.label}</button>)}</div>
-    </section>
-    <div className="dash-columns">
-     <div className="dash-primary">
+    <section className="home-hero" aria-labelledby="home-title">
+     <div className="dash-intro"><h1 id="home-title">Get unstuck, minute by minute.</h1><p>Curated tools, micro-activities, and tiny steps to unblock your workday based on how you feel right now.</p></div>
+     <div className="mood-section" aria-labelledby="mood-title"><h2 id="mood-title">How is your workday feeling right now?</h2>
+      <div className="mood-list">{moods.map((m,i)=><button key={m.label} className={"mood-chip"+(mood===i?" active":"")} aria-pressed={mood===i} onClick={()=>changeMood(i)}><span aria-hidden="true">{m.emoji}</span> {m.label}</button>)}</div>
+     </div>
+     <div className="dash-columns">
       <section className="feature-panel glass" id="activities" aria-labelledby="feature-title">
        <h2 id="feature-title">{featured.title}</h2><p>{featured.description}</p>
-       <div className="panel-actions"><button className="small-button" onClick={timer}>{timerEnd?"■ Stop timer":("⏱ Start "+featured.minutes+"-min timer")}</button><button className="small-button" onClick={()=>{setVariant(v=>v===0?1:0);setTimerEnd(null);setRemaining(0);setNotice("");}}>⟳ Give me another</button>
-       {timerEnd&&<span className="timer-readout" role="timer">{Math.floor(remaining/60)}:{String(remaining%60).padStart(2,"0")}</span>}</div>
+       <div className="panel-actions"><button className="small-button" onClick={timer}>{timerEnd?"Stop timer":("Start "+featured.minutes+"-min timer")}</button><button className="small-button" onClick={()=>{setVariant(v=>v===0?1:0);setTimerEnd(null);setRemaining(0);setNotice("");}}>Give me another</button>
+        {timerEnd&&<span className="timer-readout" role="timer">{Math.floor(remaining/60)}:{String(remaining%60).padStart(2,"0")}</span>}</div>
+       <p className="dash-notice" role="status">{notice}</p>
       </section>
-      <section className="recommendations" id="tools"><div className="recommend-heading"><h2>Recommended for You Right Now</h2></div>
-       <div className="recommend-grid">{recs.map(r=><article className="recommend-card glass" key={r.title}>
-        <h3>{r.title}</h3><p>{r.description}</p><div className="tags"><span>{r.tag}</span><span>{tools[r.tool].minutes} min</span></div>
-        <Link className="small-button card-action" href={"/toolkit/"+tools[r.tool].slug}>Explore tool ↗</Link>
-       </article>)}</div>
-      </section>
-      <div className="more-tools"><button className="small-button" onClick={startQuiz}>Find my tool →</button><span>Answer 3 quick questions</span></div>
+      <aside className="kit-panel glass" id="my-kit"><h2>My Saved Kit</h2>
+       <h3>Quick actions</h3><button className="small-button" onClick={()=>save(current.tool)}>{saved.includes(current.tool)?"Remove from kit":"Save to kit"}</button>
+       {saved.length>0&&<ul className="saved-list">{saved.map(i=><li key={i}><Link href={"/toolkit/"+tools[i].slug}>{tools[i].title}</Link><button aria-label={"Remove "+tools[i].title} onClick={()=>save(i)}>×</button></li>)}</ul>}
+       <section className="rhythm" id="rhythm"><h3>Daily Closing Checklist</h3><ol>{checklist.map((c,i)=><li key={c}><label><input type="checkbox" checked={checked.includes(i)} onChange={()=>setChecked(p=>p.includes(i)?p.filter(n=>n!==i):[...p,i])}/><span>{c}</span></label></li>)}</ol></section>
+      </aside>
      </div>
-     <aside className="kit-panel glass" id="my-kit"><h2><span aria-hidden="true">♧</span> My Saved Kit</h2>
-      <h3>Quick actions</h3><button className="small-button" onClick={()=>save(current.tool)}>{saved.includes(current.tool)?"★ Remove from kit":"☆ Save to kit"}</button>
-      {saved.length>0&&<ul className="saved-list">{saved.map(i=><li key={i}><Link href={"/toolkit/"+tools[i].slug}>{tools[i].title}</Link><button aria-label={"Remove "+tools[i].title} onClick={()=>save(i)}>×</button></li>)}</ul>}
-      <section className="rhythm" id="rhythm"><h3>Daily Closing Checklist</h3><ol>{checklist.map((c,i)=><li key={c}><label><input type="checkbox" checked={checked.includes(i)} onChange={()=>setChecked(p=>p.includes(i)?p.filter(n=>n!==i):[...p,i])}/><span>{c}</span></label></li>)}</ol></section>
-     </aside>
-    </div>
-    <p className="dash-notice" role="status">{notice}</p>
+    </section>
+    <section className="recommendations" id="tools" aria-labelledby="recommendations-title">
+     <div className="recommend-heading"><h2 id="recommendations-title">Recommended for You Right Now</h2><p>Explore a toolkit for your next step.</p></div>
+     <div className="recommend-grid">{recs.map(r=><article className="recommend-card glass" key={r.title}>
+      <h3>{r.title}</h3><p>{r.description}</p><div className="tags"><span>{r.tag}</span><span>{tools[r.tool].minutes} min</span></div>
+      <Link className="small-button card-action" href={"/toolkit/"+tools[r.tool].slug}>Explore tool <Icon name="arrow"/></Link>
+     </article>)}</div>
+     <div className="more-tools"><button className="small-button" onClick={startQuiz}>Find my tool <Icon name="arrow"/></button><span>Answer 3 quick questions</span></div>
+    </section>
    </main>
   </div>
   <dialog ref={dialog} onCancel={()=>setQuiz(false)} onClose={()=>setQuiz(false)} aria-labelledby="quiz-title"><div className="dialog-content">
