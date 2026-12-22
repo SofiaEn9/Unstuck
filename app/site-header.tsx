@@ -1,13 +1,29 @@
 "use client";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import { useEffect, useRef, useState } from "react";
+import { Icon } from "./icons";
 
 const links=[{href:"/",label:"Home"},{href:"/check-in",label:"Check-in"},{href:"/tools",label:"Tools"},{href:"/my-kit",label:"My Kit"},{href:"/daily-rhythm",label:"Daily Rhythm"}];
 export function SiteHeader() {
  const path=usePathname();
- return <header className="site-header"><div className="site-width header-inner">
-  <Link href="/" className="logo-pill" aria-label="Unstuck home"><span className="brand-orb"/>unstuck</Link>
-  <nav className="nav-pill" aria-label="Main navigation">{links.map(l=><Link key={l.href} href={l.href} className={path===l.href||(l.href==="/tools"&&(path.startsWith("/toolkit/")||path==="/focus"))?"selected":""} aria-current={path===l.href?"page":undefined}>{l.label}</Link>)}</nav>
+ const [open,setOpen]=useState(false);
+ const header=useRef<HTMLElement>(null);
+ const toggle=useRef<HTMLButtonElement>(null);
+ useEffect(()=>{
+  if(!open)return;
+  function onKey(e:KeyboardEvent){if(e.key==="Escape"){setOpen(false);toggle.current?.focus();}}
+  function onPointer(e:PointerEvent){if(e.target instanceof Node&&!header.current?.contains(e.target))setOpen(false);}
+  document.addEventListener("keydown",onKey);
+  document.addEventListener("pointerdown",onPointer);
+  return ()=>{document.removeEventListener("keydown",onKey);document.removeEventListener("pointerdown",onPointer);};
+ },[open]);
+ return <header className="site-header" ref={header}><div className="site-width header-inner">
+  <Link href="/" className="logo-pill" aria-label="Unstuck home" onClick={()=>setOpen(false)}><span className="brand-orb"/>unstuck</Link>
+  <button ref={toggle} className="mobile-menu-toggle" type="button" aria-label={open?"Close navigation menu":"Open navigation menu"} aria-expanded={open} aria-controls="main-navigation" onClick={()=>setOpen(v=>!v)}><Icon name={open?"close":"menu"}/></button>
+  <nav id="main-navigation" className={"nav-pill"+(open?" is-open":"")} aria-label="Main navigation">{links.map(l=><Link key={l.href} href={l.href} onClick={()=>setOpen(false)} className={path===l.href||(l.href==="/tools"&&(path.startsWith("/toolkit/")||path==="/focus"))?"selected":""} aria-current={path===l.href?"page":undefined}>{l.label}</Link>)}
+   <Link className="mobile-reset-link" href="/quick-reset" onClick={()=>setOpen(false)} aria-current={path==="/quick-reset"?"page":undefined}>Quick Reset</Link>
+  </nav>
   <div className="header-action"><Link className="action-primary" href="/quick-reset">Quick Reset</Link></div>
  </div></header>;
 }
