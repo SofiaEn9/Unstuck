@@ -321,7 +321,7 @@ a.surface:hover{border-color:#aaa1cf;box-shadow:0 12px 32px -15px #3c2f8f40,inse
 .text-button:hover,.saved-phrases article>a:hover{text-decoration:underline;text-underline-offset:3px}
 .footer-content{width:min(1400px,90%);margin-inline:auto}
 @media(max-width:900px){.footer-content{width:92%}}
-.newsletter-wrap{margin-top:72px}
+.newsletter-wrap{width:min(1040px,84%);margin:72px auto 0}
 .newsletter{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.4fr);gap:28px;align-items:center;padding:clamp(22px,3vw,38px)}
 .newsletter-intro h2{font-size:clamp(21px,1.9vw,26px);margin:10px 0 6px}
 .newsletter-intro p,.newsletter-note{color:var(--muted)}
@@ -338,5 +338,5 @@ a.surface:hover{border-color:#aaa1cf;box-shadow:0 12px 32px -15px #3c2f8f40,inse
 }
 .newsletter-status.error{color:#a32335}
 @media(max-width:900px){.newsletter{grid-template-columns:1fr}}
-@media(max-width:600px){.newsletter-fields{grid-template-columns:1fr}.newsletter-fields button{justify-self:start}.newsletter-wrap{margin-top:40px}}
+@media(max-width:600px){.newsletter-fields{grid-template-columns:1fr}.newsletter-fields button{justify-self:start}.newsletter-wrap{width:92%;margin-top:40px}}
 @media(max-width:680px){.comparison{grid-template-columns:1fr}}
