@@ -20,7 +20,7 @@ export function SiteHeader() {
  },[open]);
  return <header className="site-header" ref={header}><div className="site-width header-inner">
   <Link href="/" className="logo-pill" aria-label="Unstuck home" onClick={()=>setOpen(false)}><span className="brand-orb"/>unstuck</Link>
-  <button ref={toggle} className="mobile-menu-toggle" type="button" aria-label={open?"Close navigation menu":"Open navigation menu"} aria-expanded={open} aria-controls="main-navigation" onClick={()=>setOpen(v=>!v)}><Icon name={open?"close":"menu"}/></button>
+  <button ref={toggle} className="mobile-menu-toggle" type="button" aria-label={open?"Close navigation menu":"Open navigation menu"} aria-expanded={open} aria-controls="main-navigation" onClick={()=>setOpen(v=>!v)}><Icon key={open?"close":"menu"} className="menu-toggle-icon" name={open?"close":"menu"}/></button>
   <nav id="main-navigation" className={"nav-pill"+(open?" is-open":"")} aria-label="Main navigation">{links.map(l=><Link key={l.href} href={l.href} onClick={()=>setOpen(false)} className={path===l.href||(l.href==="/tools"&&(path.startsWith("/toolkit/")||path==="/focus"))?"selected":""} aria-current={path===l.href?"page":undefined}>{l.label}</Link>)}
    <Link className="mobile-reset-link" href="/quick-reset" onClick={()=>setOpen(false)} aria-current={path==="/quick-reset"?"page":undefined}>Quick Reset</Link>
   </nav>
