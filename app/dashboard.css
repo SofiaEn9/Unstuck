@@ -1,6 +1,6 @@
 /* Shared visual styles for the home and toolkit pages. */
 body{background:#faf9f7;color:#202120;font-family:Arial,Helvetica,sans-serif}
-.ambient-bg{position:relative;overflow:hidden;min-height:100vh;isolation:isolate;background:radial-gradient(ellipse at 72% 35%,#dce8fa88,transparent 23%),radial-gradient(ellipse at 56% 44%,#f4bbb477,transparent 23%),radial-gradient(ellipse at 25% 78%,#d8c8f477,transparent 27%),radial-gradient(ellipse at 64% 86%,#c4d4f888,transparent 23%),#faf9f7}
+.ambient-bg{position:relative;overflow:clip;min-height:100vh;isolation:isolate;background:radial-gradient(ellipse at 72% 35%,#dce8fa88,transparent 23%),radial-gradient(ellipse at 56% 44%,#f4bbb477,transparent 23%),radial-gradient(ellipse at 25% 78%,#d8c8f477,transparent 27%),radial-gradient(ellipse at 64% 86%,#c4d4f888,transparent 23%),#faf9f7}
 .orb{position:absolute;border-radius:9999px;filter:blur(90px);opacity:.35;pointer-events:none;animation:floatOrb 16s ease-in-out infinite;z-index:-1}
 .orb--one{width:340px;height:340px;top:-80px;left:-60px;background:radial-gradient(circle,#a5b4fc,#f0abfc)}
 .orb--two{width:300px;height:300px;bottom:-90px;right:-40px;background:radial-gradient(circle,#67e8f9,#fde68a);animation-delay:-6s}
@@ -10,7 +10,7 @@ body{background:#faf9f7;color:#202120;font-family:Arial,Helvetica,sans-serif}
 @keyframes floatOrb{0%,100%{transform:translate(0,0) scale(1)}50%{transform:translate(24px,-18px) scale(1.06)}}
 .workspace{width:100%;min-height:100vh}
 .dash-container{width:min(960px,calc(100% - 64px));margin-inline:auto}
-.dash-header{border-bottom:1px solid #dedbd7;background:#faf9f54d}
+.dash-header{position:sticky;top:0;z-index:10;border-bottom:1px solid #dedbd7;background:#faf9f2ed;backdrop-filter:blur(12px)}
 .dash-nav{min-height:68px;display:flex;align-items:center;justify-content:space-between;gap:20px}
 .dash-brand{display:inline-flex;align-items:center;gap:9px;font-size:26px;font-weight:700;letter-spacing:-1.2px;color:#141615}
 .brand-orb{width:20px;height:20px;border-radius:50%;background:conic-gradient(#b6b2fa,#f5a8bd,#f9d686,#8fcfe8,#b6b2fa);filter:blur(1.5px);flex:none}
@@ -104,3 +104,6 @@ body{background:#faf9f7;color:#202120;font-family:Arial,Helvetica,sans-serif}
  .orb{filter:blur(55px)}
 }
 @media(prefers-reduced-motion:reduce){.orb{animation:none}}
+
+html{scroll-padding-top:84px}
+@media(max-width:800px){html{scroll-padding-top:150px}}
