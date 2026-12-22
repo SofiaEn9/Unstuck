@@ -36,7 +36,7 @@ export function CheckInPanel({mode="situation",onReadout}:{mode?:"situation"|"he
   {step<3?<><div className="step-label mono">Step {step+1} of 3 <span className="step-dots" aria-hidden="true">{[0,1,2].map(i=><i key={i} className={i<=step?"on":""}/>)}</span></div>
    <h2>{title}</h2><p className="question-hint">{kind==="head"?"Pick the state closest to how things feel in this moment.":kind==="situation"?"Choose the moment that best matches what you are navigating.":"Choose a time window that feels manageable."}</p>
    <div className="choice-grid">{options.map((o,i)=><button className="choice" key={o.label} onClick={()=>choose(i)}>
-    <Icon name={o.icon}/><span><strong>{o.label}</strong>{o.hint&&<small>{o.hint}</small>}</span><Icon name="arrow" className="choice-arrow"/>
+    <span className="round-icon" aria-hidden="true"><Icon name={o.icon}/></span><span><strong>{o.label}</strong>{o.hint&&<small>{o.hint}</small>}</span><Icon name="arrow" className="choice-arrow"/>
    </button>)}</div>
    <div className="panel-bottom"><span>{step===0?"Select an option to begin":"Your answers stay in this session"}</span>{step>0&&<button className="text-button" onClick={()=>setStep(s=>s-1)}>Back</button>}</div>
   </>:<><div className="step-label mono">Your recommendation</div><h2>{result.activity}</h2>

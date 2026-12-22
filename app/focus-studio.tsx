@@ -90,7 +90,7 @@ export function FocusStudio({resetMode=false,embedded=false}:{resetMode?:boolean
      <div className="preset-list">{[15,25,45,2].map(n=><button key={n} className={"chip "+(minutes===n?"selected":"")} aria-pressed={minutes===n} onClick={()=>resetTimer(n)}>{n}m</button>)}</div>
     </div>
     <div className="timer-stage">
-     <div className="timer-ring" style={{background:"conic-gradient(#756acc "+percent+"%, #e2dff1 0)"}}><div className="timer-face">
+     <div className="timer-ring" style={{background:`conic-gradient(transparent ${percent}%, #e2dff1 ${percent}% 100%), conic-gradient(#82a9ed, #b7a3e8 50%, #efac83 100%)`}}><div className="timer-face">
       <span className="timer-value" role="timer">{String(Math.floor(remaining/60)).padStart(2,"0")}:{String(remaining%60).padStart(2,"0")}</span>
       <span className="mono"><i className="lime-dot"/>{intentions[intention]}</span>
      </div></div>
@@ -104,7 +104,7 @@ export function FocusStudio({resetMode=false,embedded=false}:{resetMode?:boolean
    </section>
    <section className="surface sound-panel"><div className="panel-heading"><div><h2>Ambient Sound</h2><p className="muted">Layer gentle room textures</p></div><span className="chip"><i className="lime-dot"/>{playing?"Playing":"Ready"}</span></div>
     <div className="sound-list">{sounds.map((s,i)=><button key={s.type} className={"sound-choice "+(sound===i?"selected":"")} aria-pressed={sound===i} onClick={()=>selectSound(i)}>
-     <Icon name={i===0?"reset":i===1?"stress":i===2?"compass":"meeting"}/><span><strong>{s.name}</strong><small>{s.hint}</small></span>
+     <span className="round-icon" aria-hidden="true"><Icon name={i===0?"reset":i===1?"stress":i===2?"compass":"meeting"}/></span><span><strong>{s.name}</strong><small>{s.hint}</small></span>
     </button>)}</div>
     <div className="sound-controls"><label>Volume <input type="range" min="0" max="100" value={volume} onChange={e=>{const v=Number(e.target.value);setVolume(v);if(volumeNode.current)volumeNode.current.gain.value=v/100*.22;}}/></label>
      <button className="action-secondary" onClick={toggleSound}>{playing?"Stop sound":"Play sound"}</button></div>

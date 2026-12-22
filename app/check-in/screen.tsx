@@ -23,8 +23,8 @@ export function CheckInScreen() {
    </div>
   </div>
   <section className="library-section"><h2>Gentle resets for right now</h2><p className="section-lead">Start directly with a quiet micro-practice.</p>
-   <div className="two-cards"><Link className="surface mini-card" href="/toolkit/pause-and-reset"><Icon name="reset"/><h3>The Two-Minute Reset</h3><p>Notice your surroundings and return to one small next step.</p></Link>
-    <Link className="surface mini-card" href="/quick-reset"><Icon name="clock"/><h3>Quick Reset Timer</h3><p>Take a two-minute pause with an optional gentle sound.</p></Link></div>
+   <div className="two-cards"><Link className="surface mini-card" href="/toolkit/pause-and-reset"><span className="round-icon"><Icon name="reset"/></span><h3>The Two-Minute Reset</h3><p>Notice your surroundings and return to one small next step.</p></Link>
+    <Link className="surface mini-card" href="/quick-reset"><span className="round-icon"><Icon name="clock"/></span><h3>Quick Reset Timer</h3><p>Take a two-minute pause with an optional gentle sound.</p></Link></div>
   </section>
  </main>;
 }
