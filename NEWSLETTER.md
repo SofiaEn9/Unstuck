@@ -29,3 +29,17 @@ new table, preserving email, first_name and subscribed_at, before retiring it.
 
 The form stores subscriptions only. Connect a delivery provider and establish
 unsubscribe handling before sending campaigns.
+
+## Subscriber administration
+
+Open `/admin/newsletter` on localhost with `npm run dev`, or use the Newsletter
+admin link in the footer. No password is required during local development.
+The development script binds to `127.0.0.1`. Keep the server local and avoid
+exposing it through a tunnel or proxy. Subscriber API access is disabled in
+production until authentication and authorization are implemented.
+
+The admin page uses the same server-side Supabase secret key. Apply the admin
+permissions migration in the Supabase SQL Editor if your project already has
+the newsletter table. It grants update and delete to `service_role` while
+keeping browser roles denied. The page supports listing, adding, editing and
+deleting subscribers. Search filters the current page of 50 records.

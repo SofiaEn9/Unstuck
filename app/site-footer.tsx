@@ -16,7 +16,7 @@ export function SiteFooter() {
     <h2 id="footer-support-heading">Support disclaimer</h2>
     <p>Unstuck offers general workplace wellbeing tools. It does not replace medical advice, diagnosis, treatment or psychological support. For personal health concerns, speak with a qualified professional. If you are in immediate danger, contact local emergency services.</p>
     <nav className="footer-legal" aria-label="Legal information">
-     <Link href="/terms">Terms</Link><Link href="/privacy-policy">Privacy</Link>
+     <Link href="/terms">Terms</Link><Link href="/privacy-policy">Privacy</Link><Link href="/admin/newsletter">Newsletter admin</Link>
     </nav>
    </section>
   </div>
