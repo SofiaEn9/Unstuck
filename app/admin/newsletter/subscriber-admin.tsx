@@ -1,7 +1,7 @@
 "use client";
 
-import { useCallback, useEffect, useState, type FormEvent } from "react";
-import type { Subscriber } from "../../admin-subscribers-store";
+import { useCallback, useEffect, useRef, useState, type FormEvent } from "react";
+import type { Subscriber, SubscriberFilters } from "../../admin-subscribers-store";
 
 type Editor = { originalEmail?: string; firstName: string; email: string };
 const endpoint = "/api/admin/subscribers";
@@ -29,32 +29,42 @@ export function SubscriberAdmin() {
  const [editor, setEditor] = useState<Editor | null>(null);
  const [deleting, setDeleting] = useState<Subscriber | null>(null);
  const [search, setSearch] = useState("");
+ const [period, setPeriod] = useState<SubscriberFilters["period"]>("all");
+ const requestId = useRef(0);
 
- const load = useCallback(async (target: number) => {
+ const load = useCallback(async (target: number, filters: SubscriberFilters) => {
+  const id = ++requestId.current;
   setBusy(true); setError("");
   try {
-   const data = await api(`${endpoint}?page=${target}`);
+   const params = new URLSearchParams({ page: String(target), q: filters.query, period: filters.period });
+   const data = await api(`${endpoint}?${params}`);
+   if (id !== requestId.current) return;
    setRows(data.subscribers); setTotal(data.total); setPage(target); setAccess("available");
   } catch (cause) {
+   if (id !== requestId.current) return;
    if (cause instanceof Error && "status" in cause && cause.status === 403) {
     setAccess("unavailable"); setRows([]); setTotal(0); setEditor(null); setDeleting(null);
    } else { setAccess("available"); setError(cause instanceof Error ? cause.message : "Couldn’t load subscribers."); }
-  } finally { setBusy(false); }
+  } finally { if (id === requestId.current) setBusy(false); }
  }, []);
 
  useEffect(() => {
-  let active = true;
-  queueMicrotask(() => { if (active) void load(1); });
-  return () => { active = false; };
- }, [load]);
+  const sequence = requestId;
+  const timer = setTimeout(() => { void load(1, { query: search.trim(), period }); }, 250);
+  return () => { clearTimeout(timer); sequence.current++; };
+ }, [load, search, period]);
+
+ const filters: SubscriberFilters = { query: search.trim(), period };
 
  async function save(event: FormEvent<HTMLFormElement>) {
   event.preventDefault(); if (!editor) return;
   setBusy(true); setError(""); setNotice("");
   try {
    await api(endpoint, editor.originalEmail ? "PATCH" : "POST", editor);
-   setNotice(editor.originalEmail ? "Subscriber updated." : "Subscriber added."); setEditor(null); setSearch("");
-   await load(editor.originalEmail ? page : 1);
+   setNotice(editor.originalEmail ? "Subscriber updated." : "Subscriber added."); setEditor(null);
+   if (editor.originalEmail) await load(page, filters);
+   else if (search || period !== "all") { setSearch(""); setPeriod("all"); }
+   else await load(1, filters);
   } catch (cause) { setError(cause instanceof Error ? cause.message : "Couldn’t save subscriber."); }
   finally { setBusy(false); }
  }
@@ -65,12 +75,12 @@ export function SubscriberAdmin() {
   try {
    await api(endpoint, "DELETE", { originalEmail: deleting.email });
    setDeleting(null); setNotice("Subscriber deleted.");
-   await load(rows.length === 1 && page > 1 ? page - 1 : page);
+   await load(rows.length === 1 && page > 1 ? page - 1 : page, filters);
   } catch (cause) { setError(cause instanceof Error ? cause.message : "Couldn’t delete subscriber."); }
   finally { setBusy(false); }
  }
 
- const visible = rows.filter(row => `${row.first_name} ${row.email}`.toLowerCase().includes(search.trim().toLowerCase()));
+ const visible = rows;
  return <>
   <div className="subscriber-heading"><div><div className="eyebrow-pill"><span className="lime-dot"/>Administration</div><h1>Newsletter subscribers</h1><p className="muted">Manage the people on your newsletter list.</p></div>
   </div>
@@ -83,17 +93,23 @@ export function SubscriberAdmin() {
     <div className="admin-list-heading"><div><h2 id="subscriber-list-title">Subscriber list</h2><p className="muted">{total.toLocaleString()} {total === 1 ? "subscriber" : "subscribers"}</p></div>
      <button className="action-primary" disabled={busy} onClick={() => { setEditor({ firstName: "", email: "" }); setDeleting(null); setError(""); setNotice(""); }}>Add subscriber</button>
     </div>
-    <label className="admin-search">Search this page<input type="search" value={search} onChange={e => setSearch(e.target.value)} placeholder="Name or email" /></label>
+    <div className="admin-filters">
+     <label>Search subscribers<input type="search" maxLength={100} value={search} onChange={e => setSearch(e.target.value)} placeholder="Name or email" /></label>
+     <label>Subscribed<select value={period} onChange={e => setPeriod(e.target.value as SubscriberFilters["period"])}>
+      <option value="all">All time</option><option value="7">Last 7 days</option><option value="30">Last 30 days</option><option value="90">Last 90 days</option>
+     </select></label>
+     <button className="action-secondary" disabled={!search && period === "all"} onClick={() => { setSearch(""); setPeriod("all"); }}>Clear filters</button>
+    </div>
     <div className="admin-table-wrap"><table><thead><tr><th scope="col">First name</th><th scope="col">Email address</th><th scope="col">Subscribed</th><th scope="col">Actions</th></tr></thead>
      <tbody>{visible.map(row => <tr key={row.email}><td>{row.first_name}</td><td>{row.email}</td><td>{displayDate(row.subscribed_at)}</td><td><div className="admin-row-actions">
       <button className="text-button" disabled={busy} onClick={() => { setEditor({ originalEmail: row.email, firstName: row.first_name, email: row.email }); setDeleting(null); setError(""); setNotice(""); }}>Edit</button>
       <button className="text-button admin-delete" disabled={busy} onClick={() => { setDeleting(row); setEditor(null); setError(""); setNotice(""); }}>Delete</button>
      </div></td></tr>)}</tbody></table></div>
-    {!visible.length && <p className="admin-empty">{busy ? "Loading subscribers…" : search ? "No matches on this page." : error ? "Unable to load subscribers." : "No subscribers yet."}</p>}
+    {!visible.length && <p className="admin-empty">{busy ? "Loading subscribers…" : error ? "Unable to load subscribers." : search || period !== "all" ? "No subscribers match these filters." : "No subscribers yet."}</p>}
     <div className="admin-pagination"><span>Page {page} of {Math.max(1, Math.ceil(total / 50))}</span><div className="admin-row-actions">
-     <button className="action-secondary" disabled={busy || page <= 1} onClick={() => { setSearch(""); void load(page - 1); }}>Previous</button>
-     <button className="action-secondary" disabled={busy || page * 50 >= total} onClick={() => { setSearch(""); void load(page + 1); }}>Next</button>
-     <button className="action-secondary" disabled={busy} onClick={() => void load(page)}>Refresh</button>
+     <button className="action-secondary" disabled={busy || page <= 1} onClick={() => void load(page - 1, filters)}>Previous</button>
+     <button className="action-secondary" disabled={busy || page * 50 >= total} onClick={() => void load(page + 1, filters)}>Next</button>
+     <button className="action-secondary" disabled={busy} onClick={() => void load(page, filters)}>Refresh</button>
     </div></div>
    </section>
    {editor && <section className="surface admin-editor" aria-labelledby="editor-title"><h2 id="editor-title">{editor.originalEmail ? "Edit subscriber" : "Add subscriber"}</h2>

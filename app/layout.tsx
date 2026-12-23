@@ -5,6 +5,7 @@ import "@fontsource-variable/source-code-pro";
 import "./globals.css";
 import "./dashboard.css";
 import "./admin-newsletter.css";
+import "./tool-search.css";
 import { SiteHeader } from "./site-header";
 import { SiteFooter } from "./site-footer";
 import { AmbientOrbs } from "./ambient-orbs";

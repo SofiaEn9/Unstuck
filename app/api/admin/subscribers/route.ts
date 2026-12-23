@@ -1,5 +1,5 @@
 import { localAdminAccess, sameOrigin } from "../../../admin-access";
-import { changeSubscriber, listSubscribers, SubscriberStoreError } from "../../../admin-subscribers-store";
+import { changeSubscriber, listSubscribers, SubscriberStoreError, type SubscriberFilters } from "../../../admin-subscribers-store";
 
 const noStore = { "Cache-Control": "no-store" };
 function failure(error: unknown) {
@@ -15,9 +15,13 @@ function emailValue(value: unknown) {
 
 export async function GET(request: Request) {
  if (!localAdminAccess(request)) return denied();
- const page = Number(new URL(request.url).searchParams.get("page") || "1");
+ const params = new URL(request.url).searchParams;
+ const page = Number(params.get("page") || "1");
  if (!Number.isSafeInteger(page) || page < 1 || page > 1000000) return Response.json({ error: "Invalid page." }, { status: 400 });
- try { return Response.json(await listSubscribers(page), { headers: noStore }); } catch (error) { return failure(error); }
+ const query = (params.get("q") ?? "").trim();
+ const period = params.get("period") ?? "all";
+ if (query.length > 100 || /[\x00-\x1f\x7f]/.test(query) || !["all", "7", "30", "90"].includes(period)) return Response.json({ error: "Invalid filters." }, { status: 400 });
+ try { return Response.json(await listSubscribers(page, { query, period: period as SubscriberFilters["period"] }), { headers: noStore }); } catch (error) { return failure(error); }
 }
 
 async function mutate(request: Request, method: "POST" | "PATCH" | "DELETE") {

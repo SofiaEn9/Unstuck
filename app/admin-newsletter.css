@@ -12,6 +12,11 @@
 .subscriber-admin label{display:grid;gap:5px;font-size:14px;font-weight:600}
 .subscriber-admin input{width:100%;min-height:42px;border:1px solid var(--line);border-radius:12px;background:#fff;color:var(--ink);padding:9px 12px;font-weight:400}
 .admin-search{max-width:360px;margin:20px 0 14px}
+.admin-filters{display:flex;align-items:end;flex-wrap:wrap;gap:12px;margin:20px 0 16px}
+.admin-filters label:first-child{flex:1 1 220px}
+.admin-filters label{flex:0 1 190px;min-width:0}
+.admin-filters select{font:inherit;font-weight:400;min-height:42px;width:100%;padding:9px 12px;border:1px solid var(--line);border-radius:12px;background:#fff;color:var(--ink)}
+@media(max-width:600px){.admin-filters label,.admin-filters label:first-child{flex:1 1 100%}.admin-filters button{width:100%}}
 .admin-table-wrap{overflow-x:auto}
 .admin-table-wrap table{width:100%;border-collapse:collapse;text-align:left;font-size:15px}
 .admin-table-wrap th,.admin-table-wrap td{padding:13px 10px;border-bottom:1px solid var(--line);vertical-align:middle}

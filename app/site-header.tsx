@@ -4,6 +4,7 @@ import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { Icon } from "./icons";
 import { navigationLinks as links } from "./navigation";
+import { ToolSearchDialog } from "./tool-search-dialog";
 
 export function SiteHeader() {
  const path=usePathname();
@@ -24,8 +25,7 @@ export function SiteHeader() {
   <Link href="/" className="logo-pill" aria-label="Unstuck home" onClick={()=>setOpen(false)}><span className="brand-orb"/>unstuck</Link>
   <button ref={toggle} className="mobile-menu-toggle" type="button" aria-label={open?"Close navigation menu":"Open navigation menu"} aria-expanded={open} aria-controls="main-navigation" onClick={()=>setOpen(v=>!v)}><Icon key={open?"close":"menu"} className="menu-toggle-icon" name={open?"close":"menu"}/></button>
   <nav id="main-navigation" className={"nav-pill"+(open?" is-open":"")} aria-label="Main navigation">{links.map(l=><Link key={l.href} href={l.href} onClick={()=>setOpen(false)} className={path===l.href||(l.href==="/tools"&&(path.startsWith("/toolkit/")||path==="/focus"))?"selected":""} aria-current={path===l.href?"page":undefined}>{l.label}</Link>)}
-   <Link className="mobile-reset-link" href="/quick-reset" onClick={()=>setOpen(false)} aria-current={path==="/quick-reset"?"page":undefined}>Quick Reset</Link>
   </nav>
-  <div className="header-action"><Link className="action-primary" href="/quick-reset">Quick Reset</Link></div>
+  <div className="header-action"><ToolSearchDialog/><Link className="action-primary" href="/quick-reset">Quick Reset</Link></div>
  </div></header>;
 }

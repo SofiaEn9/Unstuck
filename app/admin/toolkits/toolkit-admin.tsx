@@ -31,6 +31,8 @@ export function ToolkitAdmin() {
  const [notice, setNotice] = useState("");
  const [unavailable, setUnavailable] = useState(false);
  const [search, setSearch] = useState("");
+ const [category, setCategory] = useState("all");
+ const [duration, setDuration] = useState("all");
 
  const load = useCallback(async () => {
   setBusy(true); setError("");
@@ -78,7 +80,14 @@ export function ToolkitAdmin() {
   if (target < 0 || target >= tips.length) return;
   [tips[index], tips[target]] = [tips[target], tips[index]]; setDraft({ ...draft, tips });
  }
- const visible = rows.filter(r => `${r.title} ${r.slug} ${r.category}`.toLowerCase().includes(search.trim().toLowerCase()));
+ const terms = search.trim().toLowerCase().split(/\s+/).filter(Boolean);
+ const visible = rows.filter(row => {
+  const content = [row.title, row.slug, row.category, row.description, row.activity, row.overview,
+   row.scenario, row.script, row.takeaway, ...row.steps, ...row.tips.flatMap(t => [t.title, t.text])].join(" ").toLowerCase();
+  const matchesDuration = duration === "all" || (duration === "short" && row.minutes <= 5)
+   || (duration === "medium" && row.minutes > 5 && row.minutes <= 10) || (duration === "long" && row.minutes > 10);
+  return (category === "all" || row.category === category) && matchesDuration && terms.every(term => content.includes(term));
+ });
  return <>
   <div className="subscriber-heading"><div><div className="eyebrow-pill"><span className="lime-dot"/>Administration</div><h1>Toolkits</h1><p className="muted">Manage the tools and exercises in the public library.</p></div></div>
   {error && <p className="admin-error" role="alert">{error}</p>}
@@ -106,13 +115,18 @@ export function ToolkitAdmin() {
      <fieldset><legend>Practice example</legend>{([ ["before", "Before response"], ["alternative", "Alternative response"], ["reflection", "Reflection question"] ] as const).map(([key, label]) => <label key={key}>{label}<textarea required maxLength={10000} value={draft.example[key]} onChange={e => setDraft({ ...draft, example: { ...draft.example, [key]: e.target.value } })}/></label>)}</fieldset>
      <div className="admin-row-actions"><button className="action-primary" disabled={busy}>{busy ? "Saving…" : "Save toolkit"}</button><button type="button" className="action-secondary" disabled={busy} onClick={() => { setDraft(null); setEditing(null); }}>Cancel</button></div>
     </form>
-   </section> : <section className="surface admin-list"><div className="admin-list-heading"><div><h2>Toolkit library</h2><p className="muted">{rows.length} toolkits</p></div><button className="action-primary" disabled={busy} onClick={() => edit()}>Create toolkit</button></div>
-    <label className="admin-search">Search toolkits<input type="search" value={search} onChange={e => setSearch(e.target.value)} placeholder="Title, slug or category"/></label>
+   </section> : <section className="surface admin-list"><div className="admin-list-heading"><div><h2>Toolkit library</h2><p className="muted" role="status">{visible.length} of {rows.length} toolkits</p></div><button className="action-primary" disabled={busy} onClick={() => edit()}>Create toolkit</button></div>
+    <div className="admin-filters">
+     <label>Search toolkits<input type="search" value={search} onChange={e => setSearch(e.target.value)} placeholder="Title or content"/></label>
+     <label>Category<select value={category} onChange={e => setCategory(e.target.value)}><option value="all">All categories</option>{toolkitCategories.map(c => <option key={c}>{c}</option>)}</select></label>
+     <label>Duration<select value={duration} onChange={e => setDuration(e.target.value)}><option value="all">Any duration</option><option value="short">5 minutes or less</option><option value="medium">6–10 minutes</option><option value="long">Over 10 minutes</option></select></label>
+     <button className="action-secondary" disabled={!search && category === "all" && duration === "all"} onClick={() => { setSearch(""); setCategory("all"); setDuration("all"); }}>Clear filters</button>
+    </div>
     <div className="admin-table-wrap"><table><thead><tr><th>Title</th><th>Category</th><th>Duration</th><th>Actions</th></tr></thead><tbody>{visible.map(row => <tr key={row.id}>
      <td><a className="text-button" href={`/toolkit/${row.slug}`}>{row.title}</a></td><td>{row.category}</td><td>{row.minutes} min</td><td><div className="admin-row-actions">
       <button className="text-button" disabled={busy} onClick={() => edit(row)}>Edit</button><button className="text-button admin-delete" disabled={busy} onClick={() => { setDeleting(row); setError(""); setNotice(""); }}>Delete</button>
      </div></td></tr>)}</tbody></table></div>
-    {!visible.length && <p className="admin-empty">{busy ? "Loading toolkits…" : search ? "No matching toolkits." : error ? "Unable to load toolkits." : "No toolkits yet."}</p>}
+    {!visible.length && <p className="admin-empty">{busy ? "Loading toolkits…" : error ? "Unable to load toolkits." : search || category !== "all" || duration !== "all" ? "No toolkits match these filters." : "No toolkits yet."}</p>}
     <button className="action-secondary" disabled={busy} onClick={() => void load()}>Refresh</button>
    </section>}
    {deleting && <section className="surface admin-editor"><h2>Delete toolkit?</h2><p>This permanently removes {deleting.title} and its steps, tips and practice example.</p><div className="admin-row-actions">

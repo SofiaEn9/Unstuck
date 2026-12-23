@@ -1,6 +1,7 @@
 import "server-only";
 
 export type Subscriber = { email: string; first_name: string; subscribed_at: string };
+export type SubscriberFilters = { query: string; period: "all" | "7" | "30" | "90" };
 export class SubscriberStoreError extends Error {
  constructor(public status: number) { super("Subscriber database request failed."); }
 }
@@ -19,9 +20,16 @@ async function requestTable(method: string, params: Record<string, string> = {},
  return { rows: await response.json() as Subscriber[], range: response.headers.get("content-range") };
 }
 
-export async function listSubscribers(page: number) {
- const { rows, range } = await requestTable("GET", { select: "email,first_name,subscribed_at", order: "subscribed_at.desc,email.asc", limit: "50", offset: String((page - 1) * 50) });
- const total = Number(range?.split("/")[1]);
+export async function listSubscribers(page: number, filters: SubscriberFilters = { query: "", period: "all" }) {
+ const params: Record<string, string> = { select: "email,first_name,subscribed_at", order: "subscribed_at.desc,email.asc", limit: "50", offset: String((page - 1) * 50) };
+ if (filters.query) {
+  // Quote the PostgREST value and escape LIKE wildcards for literal searches.
+  const pattern = JSON.stringify(`%${filters.query.replace(/[\\%_*]/g, "\\$&")}%`);
+  params.or = `(first_name.ilike.${pattern},email.ilike.${pattern})`;
+ }
+ if (filters.period !== "all") params.subscribed_at = `gte.${new Date(Date.now() - Number(filters.period) * 86400000).toISOString()}`;
+ const { rows, range } = await requestTable("GET", params);
+ const total = Number(range?.split("/")[1] ?? NaN);
  return { subscribers: rows, total: Number.isFinite(total) ? total : rows.length };
 }
 

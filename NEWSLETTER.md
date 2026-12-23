@@ -42,4 +42,5 @@ The admin page uses the same server-side Supabase secret key. Apply the admin
 permissions migration in the Supabase SQL Editor if your project already has
 the newsletter table. It grants update and delete to `service_role` while
 keeping browser roles denied. The page supports listing, adding, editing and
-deleting subscribers. Search filters the current page of 50 records.
+deleting subscribers. Search covers all subscribers by name or email, with
+optional subscription-date filters and 50 results per page.
