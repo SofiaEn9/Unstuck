@@ -2,6 +2,7 @@
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { Icon } from "./icons";
+import { useTools } from "./toolkit-context";
 
 const sounds=[
  {name:"Soft Rain",hint:"Filtered, steady noise",type:"rain"},
@@ -23,6 +24,9 @@ function chime(context:AudioContext) {
  oscillator.onended=()=>{oscillator.disconnect();gain.disconnect();};
 }
 export function FocusStudio({resetMode=false,embedded=false}:{resetMode?:boolean;embedded?:boolean}) {
+ const tools=useTools();
+ const meetingTool=tools.find(tool=>tool.id==="meeting");
+ const resetTool=tools.find(tool=>tool.id==="reset");
  const initial=resetMode?2:25;
  const [minutes,setMinutes]=useState(initial);
  const [remaining,setRemaining]=useState(initial*60);
@@ -111,8 +115,8 @@ export function FocusStudio({resetMode=false,embedded=false}:{resetMode?:boolean
    </section>
   </div>
   {!embedded&&<section className="library-section"><h2>Bookend your focus block</h2><p className="section-lead">Small rituals before and after a timer keep your attention clear.</p>
-   <div className="two-cards"><Link href="/toolkit/preparing-for-meetings" className="surface mini-card"><span className="lime-arrow"><Icon name="arrow"/></span><h3>Single-Task Intention</h3><p className="mono">Before you start · 30 sec</p><p>Choose one outcome for this block and set unrelated tasks aside.</p></Link>
-   <Link href="/toolkit/pause-and-reset" className="surface mini-card"><span className="lime-arrow"><Icon name="arrow"/></span><h3>Gentle Landing</h3><p className="mono">After the bell · 2 min</p><p>Take a comfortable breath and note your next step.</p></Link></div>
+   <div className="two-cards">{meetingTool&&<Link href={"/toolkit/"+meetingTool.slug} className="surface mini-card"><span className="lime-arrow"><Icon name="arrow"/></span><h3>{meetingTool.title}</h3><p>{meetingTool.description}</p></Link>}
+   {resetTool&&<Link href={"/toolkit/"+resetTool.slug} className="surface mini-card"><span className="lime-arrow"><Icon name="arrow"/></span><h3>{resetTool.title}</h3><p>{resetTool.description}</p></Link>}</div>
   </section>}
  </Wrapper>;
 }

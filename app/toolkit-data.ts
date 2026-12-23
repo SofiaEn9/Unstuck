@@ -1,8 +1,10 @@
-import type { IconName } from "./icons";
 import { additionalTools } from "./additional-tools";
+import type { ToolkitCategory, ToolkitIcon } from "./toolkit-model";
 
 export type Tool = {
- id: Extract<IconName, "feedback" | "meeting" | "reset" | "stress" | "conversation" | "boundary" | "priority" | "help" | "confidence" | "recovery">;
+ id: string;
+ icon?: ToolkitIcon;
+ category?: ToolkitCategory;
  slug: string;
  title: string;
  description: string;

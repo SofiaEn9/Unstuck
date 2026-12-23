@@ -1,14 +1,14 @@
 import { cache } from "react";
 import { unstable_rethrow } from "next/navigation";
 import type { Tool } from "./toolkit-data";
+import { isToolkitIcon, toolkitCategories, type ToolkitCategory, type ToolkitIcon } from "./toolkit-model";
 
-type ToolkitRow = Omit<Tool, "steps" | "tips"> & { sort_order: number };
+type ToolkitRow = Omit<Tool, "steps" | "tips" | "icon" | "category"> & { sort_order: number; icon_key: ToolkitIcon; category: ToolkitCategory };
 type StepRow = { toolkit_id: string; position: number; text: string };
 type TipRow = StepRow & { title: string };
 export type PracticeExample = { before: string; alternative: string; reflection: string };
 type ExampleRow = { toolkit_id: string; before_text: string; alternative: string; reflection: string };
 
-const supportedIcons = new Set(["feedback", "meeting", "reset", "stress", "conversation", "boundary", "priority", "help", "confidence", "recovery"]);
 class SupabaseConnectionError extends Error {}
 
 async function readTable<T>(table: string): Promise<T[]> {
@@ -39,13 +39,12 @@ async function loadToolkitContent() {
   readTable<TipRow>("toolkit_tips"),
   readTable<ExampleRow>("practice_examples"),
  ]);
- if (!rows.length || rows.some(row => !supportedIcons.has(row.id))) {
-  throw new Error("Toolkit content is empty or contains an unsupported icon.");
- }
  const ordered = <T extends StepRow>(items: T[], id: string) =>
   items.filter(item => item.toolkit_id === id).sort((a,b) => a.position-b.position);
  const tools: Tool[] = rows.sort((a,b) => a.sort_order-b.sort_order).map(row => ({
   id: row.id, slug: row.slug, title: row.title, description: row.description,
+  icon: isToolkitIcon(row.icon_key) ? row.icon_key : "compass",
+  category: toolkitCategories.includes(row.category) ? row.category : "Communication",
   activity: row.activity, minutes: row.minutes, overview: row.overview,
   scenario: row.scenario, script: row.script, takeaway: row.takeaway,
   steps: ordered(steps,row.id).map(step => step.text),

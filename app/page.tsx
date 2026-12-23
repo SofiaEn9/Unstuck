@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { getToolkitContent } from "./toolkit-content";
 import { Icon } from "./icons";
+import { toolIcon } from "./toolkit-model";
 
 export default async function Home() {
  const {tools}=await getToolkitContent();
@@ -17,7 +18,7 @@ export default async function Home() {
    <h2>Featured toolkits</h2>
    <p className="section-lead">A few places to start. Explore the full library for more situations.</p>
    <div className="tool-directory">{featured.map(t=><Link href={"/toolkit/"+t.slug} className="surface directory-card" key={t.slug}>
-    <span className="round-icon"><Icon name={t.id}/></span><h3>{t.title}</h3><p>{t.description}</p>
+    <span className="round-icon"><Icon name={toolIcon(t)}/></span><h3>{t.title}</h3><p>{t.description}</p>
     <span className="directory-meta"><span className="mono">{t.minutes} min</span><span>Explore toolkit <Icon name="arrow"/></span></span>
    </Link>)}</div>
    <p className="kit-page-action"><Link className="action-secondary" href="/tools">View all tools</Link></p>

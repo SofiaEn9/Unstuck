@@ -5,6 +5,7 @@ import { useTools } from "./toolkit-context";
 import { Icon, type IconName } from "./icons";
 import { toggleKit, useKit } from "./kit-store";
 import { recommendTool } from "./recommendation";
+import { toolIcon } from "./toolkit-model";
 
 const headspaces=[
  {label:"Steady & Clear",hint:"Open and ready to move",icon:"compass"},
@@ -13,7 +14,12 @@ const headspaces=[
  {label:"Low & Drained",hint:"Running low, needing gentle pace",icon:"reset"},
  {label:"Restless & Stuck",hint:"Wanting to start, unsure where to begin",icon:"meeting"}
 ] as const;
-export function CheckInPanel({mode="situation",onReadout}:{mode?:"situation"|"headspace";onReadout?:(value:string)=>void}) {
+type CheckInProps = {mode?:"situation"|"headspace";onReadout?:(value:string)=>void};
+export function CheckInPanel(props: CheckInProps) {
+ const tools=useTools();
+ return tools.length ? <CheckInWithTools {...props}/> : <section className="surface check-panel"><h2>No toolkits available</h2><p className="muted">Check back when new toolkits are added.</p></section>;
+}
+function CheckInWithTools({mode="situation",onReadout}:CheckInProps) {
  const tools=useTools();
  const [step,setStep]=useState(0);
  const [situation,setSituation]=useState<number|null>(null);
@@ -29,7 +35,7 @@ export function CheckInPanel({mode="situation",onReadout}:{mode?:"situation"|"he
  const first=mode==="headspace"?"head":"situation";
  const kind=step===0?first:step===1?(first==="head"?"situation":"head"):"time";
  const title=kind==="head"?"What best describes your current headspace?":kind==="situation"?"What is in front of you right now?":"How much time do you have?";
- const options=kind==="head"?headspaces.map(h=>({label:h.label,hint:h.hint,icon:h.icon})):kind==="situation"?tools.map(t=>({label:t.title,hint:"",icon:t.id})):[2,5,10].map(n=>({label:n+" minutes",hint:"",icon:"clock" as IconName}));
+ const options=kind==="head"?headspaces.map(h=>({label:h.label,hint:h.hint,icon:h.icon})):kind==="situation"?tools.map(t=>({label:t.title,hint:"",icon:toolIcon(t)})):[2,5,10].map(n=>({label:n+" minutes",hint:"",icon:"clock" as IconName}));
  function choose(i:number) {
   if(kind==="head"){setHead(i);onReadout?.(headspaces[i].label);}
   else if(kind==="situation")setSituation(i);

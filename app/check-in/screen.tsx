@@ -3,8 +3,10 @@ import { useState } from "react";
 import { CheckInPanel } from "../check-in-panel";
 import { Icon } from "../icons";
 import Link from "next/link";
+import { useTools } from "../toolkit-context";
 
 export function CheckInScreen() {
+ const resetTool=useTools().find(tool=>tool.id==="reset");
  const [readout,setReadout]=useState("Not selected yet");
  const [observed,setObserved]=useState<string[]>([]);
  function update(value:string){setReadout(value);if(value!=="Not selected yet")setObserved(p=>[...p,value]);}
@@ -23,7 +25,7 @@ export function CheckInScreen() {
    </div>
   </div>
   <section className="library-section"><h2>Gentle resets for right now</h2><p className="section-lead">Start directly with a quiet micro-practice.</p>
-   <div className="two-cards"><Link className="surface mini-card" href="/toolkit/pause-and-reset"><span className="round-icon"><Icon name="reset"/></span><h3>The Two-Minute Reset</h3><p>Notice your surroundings and return to one small next step.</p></Link>
+   <div className="two-cards">{resetTool&&<Link className="surface mini-card" href={"/toolkit/"+resetTool.slug}><span className="round-icon"><Icon name="reset"/></span><h3>{resetTool.title}</h3><p>{resetTool.description}</p></Link>}
     <Link className="surface mini-card" href="/quick-reset"><span className="round-icon"><Icon name="clock"/></span><h3>Quick Reset Timer</h3><p>Take a two-minute pause with an optional gentle sound.</p></Link></div>
   </section>
  </main>;
