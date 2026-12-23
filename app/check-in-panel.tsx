@@ -1,7 +1,7 @@
 "use client";
 import { useEffect, useId, useRef, useState } from "react";
 import Link from "next/link";
-import { tools } from "./toolkit-data";
+import { useTools } from "./toolkit-context";
 import { Icon, type IconName } from "./icons";
 import { toggleKit, useKit } from "./kit-store";
 import { recommendTool } from "./recommendation";
@@ -14,6 +14,7 @@ const headspaces=[
  {label:"Restless & Stuck",hint:"Wanting to start, unsure where to begin",icon:"meeting"}
 ] as const;
 export function CheckInPanel({mode="situation",onReadout}:{mode?:"situation"|"headspace";onReadout?:(value:string)=>void}) {
+ const tools=useTools();
  const [step,setStep]=useState(0);
  const [situation,setSituation]=useState<number|null>(null);
  const [head,setHead]=useState<number|null>(null);
@@ -37,7 +38,7 @@ export function CheckInPanel({mode="situation",onReadout}:{mode?:"situation"|"he
  }
  function restart(){setStep(0);setSituation(null);setHead(null);setTime(null);onReadout?.("Not selected yet");}
  const minutes=[2,5,10][time??0];
- const {result,selected,index:toolIndex}=recommendTool(situation??2,head??0,minutes);
+ const {result,selected,index:toolIndex}=recommendTool(tools,situation??2,head??0,minutes);
  return <section className="surface check-panel">
   {step<3?<><div id={stepLabel} className="step-label mono">Step {step+1} of 3 <span className="step-dots" aria-hidden="true">{[0,1,2].map(i=><i key={i} className={i<=step?"on":""}/>)}</span></div>
    <h2 ref={heading} tabIndex={-1} aria-describedby={stepLabel}>{title}</h2><p className="question-hint">{kind==="head"?"Pick the state closest to how things feel in this moment.":kind==="situation"?"Choose the moment that best matches what you are navigating.":"Choose a time window that feels manageable."}</p>
@@ -52,7 +53,7 @@ export function CheckInPanel({mode="situation",onReadout}:{mode?:"situation"|"he
    {result.minutes>minutes&&<p className="muted">Use your {minutes} minutes for the first step.</p>}
    <ol className="result-steps">{(result.minutes>minutes?result.steps.slice(0,1):result.steps).map(s=><li key={s}>{s}</li>)}</ol>
    <div className="panel-actions"><Link className="action-primary" href={"/toolkit/"+result.slug}>Open toolkit</Link><button className="action-secondary" aria-pressed={saved.includes(toolIndex)} onClick={()=>{
-    toggleKit("saved",toolIndex);
+    toggleKit("saved",toolIndex,tools);
    }}>{saved.includes(toolIndex)?"Remove from kit":"Save to kit"}</button><button className="text-button" onClick={restart}>Start over</button></div>
    {result.id!==selected.id&&<Link className="text-button alternative-link" href={"/toolkit/"+selected.slug}>Open {selected.title.toLowerCase()} instead</Link>}
   </>}

@@ -1,7 +1,8 @@
 "use client";
 import { useState } from "react";
 import Link from "next/link";
-import { tools, type Tool } from "./toolkit-data";
+import type { Tool } from "./toolkit-data";
+import { useTools } from "./toolkit-context";
 import { Icon } from "./icons";
 
 const groups=[
@@ -11,6 +12,7 @@ const groups=[
 ] satisfies {label:string;ids:Tool["id"][]}[];
 
 export function ToolDirectory() {
+ const tools=useTools();
  const [category,setCategory]=useState("All tools");
  const group=groups.find(g=>g.label===category);
  const visible=group?tools.filter(t=>(group.ids as Tool["id"][]).includes(t.id)):tools;

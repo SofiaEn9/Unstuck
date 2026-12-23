@@ -1,19 +1,19 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
-import { tools } from "../../toolkit-data";
+import { getToolkitContent } from "../../toolkit-content";
 import { Icon } from "../../icons";
 import { SaveToolButton } from "../../kit-panel";
 import { GuidedPractice, ScenarioPractice } from "../../practice-interactions";
-import { practiceExamples } from "../../practice-examples";
 
 type Props={params:Promise<{slug:string}>};
-export function generateStaticParams(){return tools.map(({slug})=>({slug}));}
 export async function generateMetadata({params}:Props):Promise<Metadata>{
+ const {tools}=await getToolkitContent();
  const {slug}=await params;const tool=tools.find(t=>t.slug===slug);
  return tool?{title:tool.title+" | Unstuck",description:tool.description}:{title:"Toolkit not found | Unstuck"};
 }
 export default async function ToolkitPage({params}:Props) {
+ const {tools,practiceExamples}=await getToolkitContent();
  const {slug}=await params;const index=tools.findIndex(t=>t.slug===slug);const tool=tools[index];
  if(!tool)notFound();
  const example=practiceExamples[slug];

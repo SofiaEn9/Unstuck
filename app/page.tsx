@@ -1,8 +1,9 @@
 import Link from "next/link";
-import { tools } from "./toolkit-data";
+import { getToolkitContent } from "./toolkit-content";
 import { Icon } from "./icons";
 
-export default function Home() {
+export default async function Home() {
+ const {tools}=await getToolkitContent();
  const featured=tools.filter(t=>["reset","feedback","boundary"].includes(t.id));
  return <main className="site-width home-page">
   <section className="center-hero home-hero">

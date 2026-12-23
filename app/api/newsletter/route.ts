@@ -11,7 +11,7 @@ export async function POST(request:Request){
   if(!name||name.length>80||address.length>254||!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(address)){
    return Response.json({error:"Enter your first name and a valid email address."},{status:400});
   }
-  subscribeToNewsletter(name,address);
+  await subscribeToNewsletter(name,address);
   return Response.json({ok:true});
  }catch(error){
   if(error instanceof SyntaxError)return Response.json({error:"Invalid form data."},{status:400});

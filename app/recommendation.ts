@@ -1,4 +1,4 @@
-import { tools, type Tool } from "./toolkit-data";
+import type { Tool } from "./toolkit-data";
 
 type ToolId=Tool["id"];
 const related:Record<ToolId,ToolId[]>={
@@ -15,10 +15,10 @@ const headspaceFit:ToolId[][]=[
  ["priority","help","reset"]
 ];
 
-export function recommendTool(situation:number,head:number,minutes:number) {
- const selected=tools[situation]??tools[2];
+export function recommendTool(tools:Tool[],situation:number,head:number,minutes:number) {
+ const selected=tools[situation]??tools.find(t=>t.id==="reset")??tools[0];
  const preferred=headspaceFit[head]??[];
- const candidates=[selected,...related[selected.id].map(id=>tools.find(t=>t.id===id)!)];
+ const candidates=[selected,...related[selected.id].flatMap(id=>tools.filter(t=>t.id===id))];
  const score=(tool:Tool)=>
   (tool.id===selected.id?6:2)+(preferred.includes(tool.id)?4:0)+(tool.minutes<=minutes?3:0);
  const result=candidates.reduce((best,tool)=>score(tool)>score(best)?tool:best,selected);

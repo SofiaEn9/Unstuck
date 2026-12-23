@@ -1,9 +1,31 @@
-# Newsletter setup
+# Supabase newsletter setup
 
-The shared form validates email format and stores subscriptions in SQLite. It does not send confirmation emails or newsletter campaigns.
+The newsletter form submits to the Next.js server route, which writes to
+`public.newsletter_subscribers` through the Supabase Data API. Duplicate email
+addresses leave the original subscription unchanged. The table has Row Level
+Security enabled and no access for anonymous or authenticated browser clients.
 
-Use Node.js 22.13 or newer with `node:sqlite` available. By default, the database is created at `.data/newsletter.sqlite` in the project directory. This directory is ignored by Git.
+## Connect your project
 
-For deployment, set `NEWSLETTER_DB_PATH` to an absolute path on a persistent, writable volume. Back up and restrict access to that volume. Deployments with ephemeral filesystems or multiple independent instances need a shared database or newsletter provider.
+1. In your Supabase dashboard, open your project and locate the Project URL and
+   a secret API key under Settings > API Keys (create a secret key if needed).
+2. Copy `.env.example` to `.env.local` in the project root. Set
+   `SUPABASE_URL` to the Project URL and `SUPABASE_SECRET_KEY` to the secret key.
+   Keep the key private. Never prefix it with NEXT_PUBLIC_ or commit it.
+3. Open SQL Editor in Supabase, paste the contents of
+   `supabase/migrations/20261223000100_newsletter.sql`, and run it.
+4. Restart `npm run dev`. Submit the newsletter form and check the
+   newsletter_subscribers table in Table Editor.
 
-Connect a newsletter delivery provider before sending campaigns. Handle unsubscribe and deletion requests in that provider or the database.
+For deployment, set the same two variables in the hosting provider's server
+environment. The secret key has elevated project access. Rotate it if exposed.
+
+## Existing data
+
+The previous SQLite file remains at `.data/newsletter.sqlite` (or at the path
+previously configured with NEWSLETTER_DB_PATH). Existing subscriptions are not
+automatically migrated. Back up that file and import its subscribers into the
+new table, preserving email, first_name and subscribed_at, before retiring it.
+
+The form stores subscriptions only. Connect a delivery provider and establish
+unsubscribe handling before sending campaigns.
