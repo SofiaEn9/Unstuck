@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { LegalPage } from "../legal-page";
 
-export const metadata:Metadata={title:"Terms | Unstuck",description:"Terms for using Unstuck’s workday tools."};
+export const metadata:Metadata={title:"Terms of Use | Unstuck",description:"Read the terms for using Unstuck’s workday tools, including guidance on educational activities and saved information."};
 
 export default function Terms(){
  return <LegalPage title="Terms">

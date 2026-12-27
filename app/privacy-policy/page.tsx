@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { LegalPage } from "../legal-page";
 
-export const metadata:Metadata={title:"Privacy Policy | Unstuck",description:"How Unstuck handles information and saved toolkit preferences."};
+export const metadata:Metadata={title:"Privacy Policy | Unstuck",description:"Read how Unstuck handles saved toolkit preferences, check-in selections and newsletter information, and learn about your choices."};
 
 export default function PrivacyPolicy() {
  return <LegalPage title="Privacy Policy">

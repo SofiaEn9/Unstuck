@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { LegalPage } from "../legal-page";
 
-export const metadata:Metadata={title:"Cookies | Unstuck",description:"Learn about cookies and local browser storage used by Unstuck."};
+export const metadata:Metadata={title:"Cookies and Browser Storage | Unstuck",description:"Learn how Unstuck uses browser storage for saved tools and daily selections, and how to manage your site data."};
 
 export default function Cookies() {
  return <LegalPage title="Cookies">

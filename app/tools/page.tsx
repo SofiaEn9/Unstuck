@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { FocusStudio } from "../focus-studio";
 import { ToolDirectory } from "../tool-directory";
 
-export const metadata:Metadata={title:"Tools | Unstuck",description:"Explore practical activities and scripts for your workday."};
+export const metadata:Metadata={title:"Workday Tools and Guided Exercises | Unstuck",description:"Explore practical workday tools for communication, planning, focus and wellbeing, with ready-to-use phrases and short guided exercises."};
 
 export default function ToolsPage(){
  return <main className="site-width inner-page tools-page">

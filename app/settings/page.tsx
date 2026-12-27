@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { ProfileSettings } from "./profile-settings";
 
-export const metadata: Metadata = { title: "Settings | Unstuck" };
+export const metadata: Metadata = { title: "Profile Settings | Unstuck", description: "Manage your Unstuck profile and personal settings for your workday toolkit." };
 
 export default function SettingsPage() {
   return <main className="site-width inner-page">

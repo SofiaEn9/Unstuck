@@ -19,9 +19,9 @@ import { ProfileProvider } from "./settings/profile-context";
 import { getNewsletterSubscription } from "./newsletter-store";
 
 export const metadata: Metadata = {
-  title: "Unstuck | Calm workday navigation",
+  title: "Unstuck | Workday Tools for Focus and Communication",
   description:
-    "Practical tools, check-ins, and gentle focus activities for whatever your workday brings.",
+    "Find practical workday tools for focus, communication and wellbeing. Start a check-in or explore short guided exercises with Unstuck.",
 };
 export default async function RootLayout({
   children,
