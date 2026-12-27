@@ -4,7 +4,7 @@ import Link from "next/link";
 import { useRef, useState } from "react";
 
 export type AccountNavigationProps = {
-  account?: { firstName?: string; email?: string } | null;
+  account?: { firstName?: string; name?: string; email?: string } | null;
   onLogin?: () => void | Promise<void>;
   onLogout?: () => void;
 };
@@ -24,14 +24,24 @@ export function AccountNavigation({ account, onLogin, onLogout }: AccountNavigat
     finally { setBusy(false); }
   }
 
-  if (account) return <details className="account-menu" ref={menu}>
-    <summary className="account-trigger">{account.firstName || "Account"}</summary>
+  if (account) {
+    const displayName = account.name?.trim() || account.firstName?.trim() || "Account";
+    const initials = displayName.split(/\s+/).slice(0, 2).map(part => part[0]?.toUpperCase()).join("");
+    return <details className="account-menu" ref={menu}>
+    <summary className="account-trigger account-avatar-trigger" aria-label={`Open profile menu for ${displayName}`}>
+      <span className="account-avatar" aria-hidden="true">{initials}</span>
+    </summary>
     <div className="account-menu-panel">
-      {account.email && <span className="account-email">{account.email}</span>}
+      <div className="account-profile-details">
+        <span className="account-avatar" aria-hidden="true">{initials}</span>
+        <strong>{displayName}</strong>
+        {account.email && <span className="account-email">{account.email}</span>}
+      </div>
       <Link href="/settings" onClick={() => { if (menu.current) menu.current.open = false; }}>Profile settings</Link>
       <button type="button" disabled={!onLogout} onClick={() => { if (menu.current) menu.current.open = false; onLogout?.(); }}>Log out</button>
     </div>
   </details>;
+  }
 
   return <>
     <button type="button" className="account-trigger" onClick={() => dialog.current?.showModal()}>Log in</button>

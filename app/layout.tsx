@@ -13,12 +13,60 @@ import { NewsletterForm } from "./newsletter-form";
 import { LiveAnnouncements } from "./live-announcements";
 import { getToolkitContent } from "./toolkit-content";
 import { ToolkitProvider } from "./toolkit-context";
+import { createClient } from "../lib/supabase/server";
+import { signInWithGoogle, signOut } from "./auth/actions";
 
-export const metadata:Metadata={
- title:"Unstuck | Calm workday navigation",
- description:"Practical tools, check-ins, and gentle focus activities for whatever your workday brings."
+export const metadata: Metadata = {
+  title: "Unstuck | Calm workday navigation",
+  description:
+    "Practical tools, check-ins, and gentle focus activities for whatever your workday brings.",
 };
-export default async function RootLayout({children}:Readonly<{children:React.ReactNode}>) {
- const {tools}=await getToolkitContent();
- return <html lang="en"><body suppressHydrationWarning><ToolkitProvider tools={tools}><div className="site-shell"><AmbientOrbs/><SiteHeader/><div id="main-content" tabIndex={-1}>{children}</div><div className="site-width newsletter-wrap"><NewsletterForm/></div><SiteFooter/><LiveAnnouncements/></div></ToolkitProvider></body></html>;
+export default async function RootLayout({
+  children,
+}: Readonly<{ children: React.ReactNode }>) {
+  const { tools } = await getToolkitContent();
+  const supabase = await createClient();
+  const {
+    data: { user },
+  } = await supabase.auth.getUser();
+
+  const rawName =
+    user?.user_metadata?.full_name ??
+    user?.user_metadata?.name ??
+    user?.email?.split("@")[0];
+
+  const account = user
+    ? {
+        name: typeof rawName === "string" ? rawName.trim() : undefined,
+        firstName:
+          typeof rawName === "string"
+            ? rawName.trim().split(/\s+/)[0] || "Account"
+            : "Account",
+        email: user.email ?? undefined,
+      }
+    : null;
+  return (
+    <html lang="en">
+      <body suppressHydrationWarning>
+        <ToolkitProvider tools={tools}>
+          <div className="site-shell">
+            <AmbientOrbs />
+            <SiteHeader
+              account={account}
+              onLogin={signInWithGoogle}
+              onLogout={signOut}
+            />
+            <div id="main-content" tabIndex={-1}>
+              {children}
+            </div>
+            <div className="site-width newsletter-wrap">
+              <NewsletterForm />
+            </div>
+            <SiteFooter />
+            <LiveAnnouncements />
+          </div>
+        </ToolkitProvider>
+      </body>
+    </html>
+  );
 }
