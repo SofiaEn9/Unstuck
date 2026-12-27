@@ -328,6 +328,7 @@ a.surface:hover{border-color:#aaa1cf;box-shadow:0 12px 32px -15px #3c2f8f40,inse
 @media(max-width:900px){.footer-content{grid-template-columns:minmax(0,.8fr) max-content minmax(0,1.3fr);gap:16px}}
 @media(max-width:600px){.footer-content{grid-template-columns:1fr;padding-block:24px}.footer-support{grid-column:auto}}
 .newsletter-wrap{width:min(1040px,84%);margin:72px auto 0}
+.newsletter-wrap:empty{display:none}
 .newsletter{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.4fr);gap:28px;align-items:center;padding:clamp(22px,3vw,38px)}
 .newsletter-intro h2{font-size:clamp(21px,1.9vw,26px);margin:10px 0 6px}
 .newsletter-intro p,.newsletter-note{color:var(--muted)}

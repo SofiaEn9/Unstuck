@@ -11,6 +11,7 @@ export function SiteFooter() {
    <nav className="footer-explore" aria-label="Explore">
     <h2>Explore</h2>
     {navigationLinks.filter(link=>link.href!=="/").map(link=><Link key={link.href} href={link.href}>{link.label}</Link>)}
+    <Link href="/settings">Settings</Link>
    </nav>
    <section className="footer-support" aria-labelledby="footer-support-heading">
     <h2 id="footer-support-heading">Support disclaimer</h2>

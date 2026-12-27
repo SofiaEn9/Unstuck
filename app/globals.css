@@ -49,6 +49,51 @@ svg{width:20px;height:20px;flex:none}
 
 .profile-settings { border-color: var(--line); background: var(--surface); }
 .profile-settings input { background: #fff; color: var(--ink); border-color: var(--line); }
+.profile-card-heading, .profile-edit-actions, .profile-subscription {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.profile-card-heading { justify-content: space-between; }
+.profile-card-heading h2 { margin: 0; font-size: 1.3rem; }
+.profile-edit {
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  color: var(--primary);
+  background: var(--surface);
+  cursor: pointer;
+}
+.profile-edit:hover, .profile-cancel:hover { background: var(--primary-light); }
+.profile-name-list { display: grid; gap: 12px; margin: 0; }
+.profile-name-list div { display: grid; gap: 3px; }
+.profile-name-list dt { color: var(--muted); font-size: .85rem; }
+.profile-name-list dd { margin: 0; overflow-wrap: anywhere; }
+.profile-name-form { display: grid; gap: 12px; }
+.profile-cancel {
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  padding: 8px 14px;
+  background: var(--surface);
+  cursor: pointer;
+}
+.profile-settings .profile-subscription {
+  display: flex;
+  align-items: center;
+  border-top: 1px solid var(--line);
+  padding-top: 14px;
+}
+.profile-settings .profile-subscription input {
+  width: 18px;
+  height: 18px;
+  padding: 0;
+  accent-color: var(--primary);
+}
+.profile-subscription small { color: var(--muted); }
+.profile-card [role="status"]:empty { display: none; }
 .account-trigger {
   display: inline-flex;
   align-items: center;
@@ -95,12 +140,24 @@ svg{width:20px;height:20px;flex:none}
   z-index: 20;
   display: grid;
   gap: 4px;
-  min-width: 180px;
+  width: max-content;
+  min-width: min(250px, calc(100vw - 32px));
+  max-width: calc(100vw - 32px);
   padding: 10px;
   border: 1px solid var(--line);
   border-radius: 16px;
   background: #faf9fc;
   box-shadow: 0 12px 30px #3c2f8f24;
+}
+.account-menu[open] .account-menu-panel {
+  animation: account-menu-enter 180ms ease-out both;
+}
+@keyframes account-menu-enter {
+  from { opacity: 0; transform: translateY(-8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .account-menu[open] .account-menu-panel { animation: none; }
 }
 .account-menu-panel a, .account-menu-panel button {
   padding: 8px 10px;

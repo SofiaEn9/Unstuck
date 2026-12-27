@@ -4,5 +4,4 @@ export const navigationLinks=[
  {href:"/tools",label:"Tools"},
  {href:"/my-kit",label:"My Kit"},
  {href:"/daily-rhythm",label:"Daily Rhythm"},
- {href:"/settings",label:"Settings"}
 ];

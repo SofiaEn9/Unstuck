@@ -1,8 +1,10 @@
 "use client";
 import { useState, type FormEvent } from "react";
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 
 export function NewsletterForm(){
+ const pathname=usePathname();
  const [status,setStatus]=useState<"idle"|"loading"|"success"|"error">("idle");
  const [message,setMessage]=useState("");
  async function subscribe(e:FormEvent<HTMLFormElement>){
@@ -19,6 +21,7 @@ export function NewsletterForm(){
    setStatus("error");setMessage(error instanceof TypeError?"Couldn’t connect. Please try again.":error instanceof Error?error.message:"Something went wrong. Please try again.");
   }
  }
+ if(pathname==="/settings")return null;
  return <section className="newsletter surface" aria-labelledby="newsletter-title">
   <div className="newsletter-intro"><div className="eyebrow-pill"><span className="lime-dot"/>Newsletter</div>
    <h2 id="newsletter-title">A little Unstuck in your inbox.</h2>

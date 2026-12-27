@@ -15,6 +15,8 @@ import { getToolkitContent } from "./toolkit-content";
 import { ToolkitProvider } from "./toolkit-context";
 import { createClient } from "../lib/supabase/server";
 import { signInWithGoogle, signOut } from "./auth/actions";
+import { ProfileProvider } from "./settings/profile-context";
+import { getNewsletterSubscription } from "./newsletter-store";
 
 export const metadata: Metadata = {
   title: "Unstuck | Calm workday navigation",
@@ -45,9 +47,11 @@ export default async function RootLayout({
         email: user.email ?? undefined,
       }
     : null;
+  const subscribed = account?.email ? await getNewsletterSubscription(account.email) : null;
   return (
     <html lang="en">
       <body suppressHydrationWarning>
+        <ProfileProvider profile={account ? { ...account, subscribed } : null}>
         <ToolkitProvider tools={tools}>
           <div className="site-shell">
             <AmbientOrbs />
@@ -66,6 +70,7 @@ export default async function RootLayout({
             <LiveAnnouncements />
           </div>
         </ToolkitProvider>
+        </ProfileProvider>
       </body>
     </html>
   );
