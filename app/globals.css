@@ -27,3 +27,79 @@ svg{width:20px;height:20px;flex:none}
 .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;transition-duration:.01ms!important}}
 @media(prefers-reduced-motion:reduce){button:active:not(:disabled){transform:none}}
+.profile-settings {
+  display: grid;
+  gap: 1rem;
+  padding: 1.5rem;
+  border: 1px solid rgba(255, 255, 255, .18);
+  border-radius: 1.5rem;
+  background: rgba(255, 255, 255, .05);
+}
+.profile-settings label { display: grid; gap: .45rem; }
+.profile-settings input {
+  width: 100%;
+  padding: .8rem 1rem;
+  border: 1px solid #82888a;
+  border-radius: .75rem;
+  background: #18292d;
+  color: #fff;
+  font: inherit;
+}
+.profile-settings .action-primary { justify-self: start; }
+
+.profile-settings { border-color: var(--line); background: var(--surface); }
+.profile-settings input { background: #fff; color: var(--ink); border-color: var(--line); }
+.account-trigger {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 38px;
+  padding: 7px 14px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--surface);
+  color: var(--primary);
+  font-weight: 600;
+  white-space: nowrap;
+  cursor: pointer;
+}
+.account-menu { position: relative; }
+.account-menu summary { list-style: none; }
+.account-menu summary::-webkit-details-marker { display: none; }
+.account-menu-panel {
+  position: absolute;
+  top: calc(100% + 8px);
+  right: 0;
+  z-index: 20;
+  display: grid;
+  gap: 4px;
+  min-width: 180px;
+  padding: 10px;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: #faf9fc;
+  box-shadow: 0 12px 30px #3c2f8f24;
+}
+.account-menu-panel a, .account-menu-panel button {
+  padding: 8px 10px;
+  text-align: left;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+}
+.account-menu-panel a:hover, .account-menu-panel button:hover { background: var(--primary-light); }
+.account-email { padding: 4px 10px; color: var(--muted); font-size: .85rem; overflow-wrap: anywhere; }
+.account-dialog {
+  width: min(420px, calc(100% - 32px));
+  padding: 0;
+  border: 1px solid var(--line);
+  border-radius: 24px;
+  background: #faf9fc;
+  color: var(--ink);
+  box-shadow: 0 20px 60px #191c2933;
+}
+.account-dialog::backdrop { background: #191c2970; }
+.account-dialog-content { display: grid; gap: 14px; padding: 28px; }
+.account-close { position: absolute; top: 12px; right: 14px; border: 0; background: transparent; font-size: 24px; }
+.account-note { color: var(--muted); font-size: .875rem; }
+.account-dialog button:disabled, .account-menu-panel button:disabled { opacity: .55; cursor: not-allowed; }
