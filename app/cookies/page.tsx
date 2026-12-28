@@ -4,13 +4,13 @@ import Link from "next/link";
 import { LegalPage } from "../legal-page";
 
 export const metadata: Metadata = pageMetadata({
-  title: "Cookies and Browser Storage",
+  title: "Cookie Policy",
   description: "Learn how Unstuck uses login cookies and browser storage, and how to manage your site data.",
   path: "/cookies",
 });
 
 export default function Cookies() {
- return <LegalPage title="Cookies" path="/cookies">
+ return <LegalPage title="Cookie Policy" path="/cookies">
   <p className="legal-lead">Unstuck uses browser storage to remember your saved toolkit and checklist, and cookies to keep you logged in.</p>
   <section><h2>Cookies and local storage</h2>
    <p>Cookies are small pieces of data a browser can send to a website with requests. The Unstuck application does not set its own advertising or analytics cookies. Visitor statistics from Umami, where used, work without cookies. See <Link href="/privacy-policy#analytics">Visitor statistics</Link> in the Privacy Policy.</p>

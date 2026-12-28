@@ -54,7 +54,7 @@ export default function PrivacyPolicy() {
   </section>
   <section><h2>Storage and your choices</h2>
    <p>Browser storage remains until you remove it or your browser clears it. You can remove individual saved tools on <Link href="/progress#saved">My Progress</Link> or clear this site’s data in your browser settings to remove what is stored there. This does not delete items or progress saved to your account, which you can remove on My Progress.</p>
-   <p>See <Link href="/cookies">Cookies</Link> for details about browser storage and controls.</p>
+   <p>See the <Link href="/cookies">Cookie Policy</Link> for details about browser storage and controls.</p>
   </section>
   <section><h2>Questions about privacy</h2>
    <p>For questions about a hosted deployment, contact the organization or person who operates that deployment.</p>

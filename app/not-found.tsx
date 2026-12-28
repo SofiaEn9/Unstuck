@@ -9,10 +9,10 @@ export const metadata: Metadata = {
 export default function NotFound() {
   return <main className="site-width inner-page">
     <section className="center-hero compact-hero">
-      <div className="eyebrow-pill"><span className="lime-dot"/>Page not found</div>
-      <h1>Let’s get you unstuck.</h1>
-      <p>This page doesn’t exist or may have moved. Try the tool library or a quick check-in.</p>
-      <div className="hero-actions"><Link className="action-primary" href="/tools">Explore all tools</Link><Link className="action-secondary" href="/check-in">Start a check-in</Link></div>
+      <div className="eyebrow-pill"><span className="lime-dot"/>Error 404</div>
+      <h1>Page not found</h1>
+      <p>This page doesn’t exist or may have moved. Let’s get you unstuck: head back home or browse the tools.</p>
+      <div className="hero-actions"><Link className="action-primary" href="/">Back to home</Link><Link className="action-secondary" href="/tools">Explore all tools</Link></div>
     </section>
   </main>;
 }

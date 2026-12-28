@@ -18,7 +18,7 @@ export function SiteFooter({loggedIn}:{loggedIn:boolean}) {
     <h2 id="footer-support-heading">Support disclaimer</h2>
     <p>Unstuck offers general workplace wellbeing tools, not medical or psychological care. For health concerns, speak with a qualified professional. In immediate danger, contact local emergency services.</p>
     <nav className="footer-legal" aria-label="Legal information">
-     <Link href="/terms">Terms</Link><Link href="/privacy-policy">Privacy</Link><Link href="/cookies">Cookies</Link>
+     <Link href="/terms">Terms</Link><Link href="/privacy-policy">Privacy Policy</Link><Link href="/cookies">Cookie Policy</Link>
     </nav>
    </section>
   </div>

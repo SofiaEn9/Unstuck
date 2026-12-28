@@ -17,6 +17,8 @@ export function ToolSearchDialog() {
  const visible = query.trim() ? results : results.slice(0, 5);
 
  function open() {
+  // Cleared here, not on close, so the results stay still while the box fades out.
+  setQuery("");
   dialog.current?.showModal();
   input.current?.focus();
  }
@@ -26,7 +28,7 @@ export function ToolSearchDialog() {
    <Icon name="search"/>
   </button>
   <dialog ref={dialog} className="tool-search-dialog" aria-labelledby="tool-search-title"
-   onClose={() => { setQuery(""); trigger.current?.focus(); }}
+   onClose={() => trigger.current?.focus()}
    onClick={event => {
     if (event.target !== event.currentTarget) return;
     const rect = event.currentTarget.getBoundingClientRect();
