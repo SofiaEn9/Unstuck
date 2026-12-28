@@ -32,7 +32,13 @@ export default async function RootLayout({
     data: { user },
   } = await supabase.auth.getUser();
 
+  // Fall back to the Google name if the profile cannot be loaded.
+  const { data: profile } = user
+    ? await supabase.from("profiles").select("display_name, roles").eq("id", user.id).maybeSingle()
+    : { data: null };
+
   const rawName =
+    profile?.display_name ??
     user?.user_metadata?.full_name ??
     user?.user_metadata?.name ??
     user?.email?.split("@")[0];
@@ -45,6 +51,7 @@ export default async function RootLayout({
             ? rawName.trim().split(/\s+/)[0] || "Account"
             : "Account",
         email: user.email ?? undefined,
+        isAdmin: profile?.roles?.includes("admin") ?? false,
       }
     : null;
   const subscribed = account?.email ? await getNewsletterSubscription(account.email) : null;

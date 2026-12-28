@@ -1,4 +1,14 @@
 import "server-only";
+import { createClient } from "../lib/supabase/server";
+
+// The role comes from the signed-in user's own profile, which users cannot change.
+export async function isCurrentUserAdmin() {
+ const supabase = await createClient();
+ const { data: { user } } = await supabase.auth.getUser();
+ if (!user) return false;
+ const { data } = await supabase.from("profiles").select("roles").eq("id", user.id).maybeSingle();
+ return data?.roles?.includes("admin") ?? false;
+}
 
 // Temporary local development access. Replace with real authorization before deployment.
 export function localAdminAccess(request: Request) {

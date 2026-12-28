@@ -4,7 +4,7 @@ import Link from "next/link";
 import { useRef, useState } from "react";
 
 export type AccountNavigationProps = {
-  account?: { firstName?: string; name?: string; email?: string } | null;
+  account?: { firstName?: string; name?: string; email?: string; isAdmin?: boolean } | null;
   onLogin?: () => void | Promise<void>;
   onLogout?: () => void;
 };
@@ -38,6 +38,7 @@ export function AccountNavigation({ account, onLogin, onLogout }: AccountNavigat
         {account.email && <span className="account-email">{account.email}</span>}
       </div>
       <Link href="/settings" onClick={() => { if (menu.current) menu.current.open = false; }}>Profile settings</Link>
+      {account.isAdmin && <Link href="/admin/toolkits" onClick={() => { if (menu.current) menu.current.open = false; }}>Admin</Link>}
       <button type="button" disabled={!onLogout} onClick={() => { if (menu.current) menu.current.open = false; onLogout?.(); }}>Log out</button>
     </div>
   </details>;
