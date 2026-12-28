@@ -1,5 +1,6 @@
 import { createServerClient } from "@supabase/ssr";
 import { cookies } from "next/headers";
+import { cache } from "react";
 
 export async function createClient() {
   const cookieStore = await cookies();
@@ -26,3 +27,13 @@ export async function createClient() {
     },
   );
 }
+
+// Who is logged in, for showing pages. The login is verified here on the server,
+// without a request to Supabase each time, and shared by everything on the page.
+// Use auth.getUser() for admin access and for saving, because it also notices
+// a login that was ended elsewhere.
+export const getLogin = cache(async () => {
+  const supabase = await createClient();
+  const { data } = await supabase.auth.getClaims();
+  return data?.claims ?? null;
+});
