@@ -1,4 +1,9 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "../seo";
 import { FocusStudio } from "../focus-studio";
-export const metadata:Metadata={title:"Focus Timer for Work | Unstuck",description:"Make space for focused work with Unstuck’s interactive focus timer and guided activities for a more intentional work session."};
+export const metadata: Metadata = pageMetadata({
+  title: "Focus Timer with Ambient Sounds",
+  description: "Settle into deep work with a simple online focus timer. Choose 15, 25 or 45 minutes and add soft rain, wind or other gentle background sounds.",
+  path: "/focus",
+});
 export default function Page(){return <FocusStudio/>;}

@@ -1,6 +1,8 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
+import { JsonLd } from "../../json-ld";
+import { absoluteUrl, breadcrumbList, pageMetadata, siteName } from "../../seo";
 import { getToolkitContent } from "../../toolkit-content";
 import { Icon } from "../../icons";
 import { toolIcon } from "../../toolkit-model";
@@ -11,7 +13,14 @@ type Props={params:Promise<{slug:string}>};
 export async function generateMetadata({params}:Props):Promise<Metadata>{
  const {tools}=await getToolkitContent();
  const {slug}=await params;const tool=tools.find(t=>t.slug===slug);
- return tool?{title:tool.title+" | Unstuck",description:tool.description}:{title:"Toolkit not found | Unstuck"};
+ if(!tool)return {title:"Toolkit not found | Unstuck"};
+ // Keep the full sentence within the length search results usually show.
+ const detailed=`${tool.description} Includes practical tips, example phrases and a guided ${tool.minutes}-minute exercise.`;
+ return pageMetadata({
+  title:`${tool.title}: Tips & ${tool.minutes}-Minute Exercise`,
+  description:detailed.length<=160?detailed:tool.description,
+  path:"/toolkit/"+tool.slug,
+ });
 }
 export default async function ToolkitPage({params}:Props) {
  const {tools,practiceExamples}=await getToolkitContent();
@@ -19,6 +28,12 @@ export default async function ToolkitPage({params}:Props) {
  if(!tool)notFound();
  const example=practiceExamples[slug];
  return <main className="site-width inner-page toolkit-page">
+  <JsonLd data={breadcrumbList([{name:"Toolkit",path:"/tools"},{name:tool.title,path:"/toolkit/"+tool.slug}])}/>
+  <JsonLd data={{
+   "@context":"https://schema.org","@type":"LearningResource",name:tool.title,description:tool.description,
+   url:absoluteUrl("/toolkit/"+tool.slug),inLanguage:"en",learningResourceType:"Guided exercise",timeRequired:`PT${tool.minutes}M`,
+   isPartOf:{"@type":"WebSite",name:siteName,url:absoluteUrl("/")},
+  }}/>
   <nav className="breadcrumbs" aria-label="Breadcrumb"><Link href="/tools">Toolkit</Link><span aria-hidden="true">/</span><span aria-current="page">{tool.title}</span></nav>
   <section className="center-hero compact-hero"><div className="eyebrow-pill"><Icon name={toolIcon(tool)}/>Workday toolkit</div>
    <h1>{tool.title}</h1><p>{tool.description}</p>

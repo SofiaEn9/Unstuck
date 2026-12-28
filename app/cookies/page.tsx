@@ -1,11 +1,16 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "../seo";
 import Link from "next/link";
 import { LegalPage } from "../legal-page";
 
-export const metadata:Metadata={title:"Cookies and Browser Storage | Unstuck",description:"Learn how Unstuck uses browser storage for saved tools and daily selections, and how to manage your site data."};
+export const metadata: Metadata = pageMetadata({
+  title: "Cookies and Browser Storage",
+  description: "Learn how Unstuck uses browser storage for saved tools and daily selections, and how to manage your site data.",
+  path: "/cookies",
+});
 
 export default function Cookies() {
- return <LegalPage title="Cookies">
+ return <LegalPage title="Cookies" path="/cookies">
   <p className="legal-lead">Unstuck uses browser storage to remember your saved toolkit and checklist.</p>
   <section><h2>Cookies and local storage</h2>
    <p>Cookies are small pieces of data a browser can send to a website with requests. The Unstuck application does not set its own advertising or analytics cookies.</p>

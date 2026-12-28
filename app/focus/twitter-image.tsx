@@ -5,5 +5,5 @@ export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
 export default function Image() {
-  return shareImage("Focus Timer", "Make space for focused work.", "focus");
+  return shareImage("Focus Timer", "Settle into deep work with a simple countdown and ambient sounds.", "focus");
 }

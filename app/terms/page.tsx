@@ -1,11 +1,16 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "../seo";
 import Link from "next/link";
 import { LegalPage } from "../legal-page";
 
-export const metadata:Metadata={title:"Terms of Use | Unstuck",description:"Read the terms for using Unstuck’s workday tools, including guidance on educational activities and saved information."};
+export const metadata: Metadata = pageMetadata({
+  title: "Terms of Use",
+  description: "Read the terms for using Unstuck’s workday tools, including guidance on educational activities and saved information.",
+  path: "/terms",
+});
 
 export default function Terms(){
- return <LegalPage title="Terms">
+ return <LegalPage title="Terms" path="/terms">
   <p className="legal-lead">These terms describe the intended use of Unstuck and its workday tools.</p>
   <section><h2>Using Unstuck</h2>
    <p>Unstuck provides general information, reflection prompts and practical activities for workplace situations. Use the site lawfully and respect other people’s rights.</p>

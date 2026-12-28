@@ -13,15 +13,17 @@ import { NewsletterForm } from "./newsletter-form";
 import { LiveAnnouncements } from "./live-announcements";
 import { getToolkitContent } from "./toolkit-content";
 import { ToolkitProvider } from "./toolkit-context";
+import { homeTitle, siteDescription, siteName, siteUrl } from "./seo";
 import { createClient } from "../lib/supabase/server";
 import { signInWithGoogle, signOut } from "./auth/actions";
 import { ProfileProvider } from "./settings/profile-context";
 import { getNewsletterSubscription } from "./newsletter-store";
 
 export const metadata: Metadata = {
-  title: "Unstuck | Workday Tools for Focus and Communication",
-  description:
-    "Find practical workday tools for focus, communication and wellbeing. Start a check-in or explore short guided exercises with Unstuck.",
+  metadataBase: new URL(siteUrl),
+  applicationName: siteName,
+  title: homeTitle,
+  description: siteDescription,
 };
 export default async function RootLayout({
   children,

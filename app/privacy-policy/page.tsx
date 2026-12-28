@@ -1,11 +1,16 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "../seo";
 import Link from "next/link";
 import { LegalPage } from "../legal-page";
 
-export const metadata:Metadata={title:"Privacy Policy | Unstuck",description:"Read how Unstuck handles saved toolkit preferences, check-in selections and newsletter information, and learn about your choices."};
+export const metadata: Metadata = pageMetadata({
+  title: "Privacy Policy",
+  description: "Read how Unstuck handles saved toolkit preferences, check-in selections and newsletter information, and learn about your choices.",
+  path: "/privacy-policy",
+});
 
 export default function PrivacyPolicy() {
- return <LegalPage title="Privacy Policy">
+ return <LegalPage title="Privacy Policy" path="/privacy-policy">
   <p className="legal-lead">This notice explains how the Unstuck toolkit handles information when you use the site.</p>
   <section><h2>Information you choose to save</h2>
    <p>Your saved toolkits, phrases, intention and daily checklist selections are stored in your browser’s local storage under the key <code>unstuck-kit</code>. They help restore your kit when you return on the same browser and device.</p>

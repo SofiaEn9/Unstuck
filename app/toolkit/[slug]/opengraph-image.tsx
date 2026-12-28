@@ -10,5 +10,10 @@ export default async function Image({ params }: { params: Promise<{ slug: string
   const { tools } = await getToolkitContent();
   const tool = tools.find((item) => item.slug === slug);
   const art = tool?.category === "Communication" ? "communication" : tool?.category === "Planning & delivery" ? "planning" : "wellbeing";
-  return shareImage(tool?.title.slice(0, 72) ?? "Workday Toolkit", tool?.description.slice(0, 145) ?? "Explore practical workday tools with Unstuck.", art);
+  return shareImage(
+    tool?.title ?? "Workday Toolkit",
+    tool?.description ?? "Explore practical workday tools with Unstuck.",
+    art,
+    tool ? `${tool.minutes}-minute guided exercise` : undefined,
+  );
 }

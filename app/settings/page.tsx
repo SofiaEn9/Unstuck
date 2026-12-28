@@ -1,7 +1,13 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "../seo";
 import { ProfileSettings } from "./profile-settings";
 
-export const metadata: Metadata = { title: "Profile Settings | Unstuck", description: "Manage your Unstuck profile and personal settings for your workday toolkit." };
+export const metadata: Metadata = pageMetadata({
+  title: "Profile Settings",
+  description: "Manage your Unstuck profile and personal settings for your workday toolkit.",
+  path: "/settings",
+  index: false,
+});
 
 export default function SettingsPage() {
   return <main className="site-width inner-page">
