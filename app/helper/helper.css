@@ -1,0 +1,22 @@
+.situation-helper{margin-top:24px;padding:clamp(20px,2.5vw,32px)}
+.situation-helper h2{font-size:clamp(22px,2vw,26px)}
+.helper-lead{color:var(--muted);font-size:15px;margin-top:8px}
+.helper-chat{display:flex;flex-direction:column;gap:14px;margin-top:20px}
+.helper-chat:empty{margin:0}
+.helper-message{max-width:88%;padding:12px 16px;border:1px solid var(--line);border-radius:18px;overflow-wrap:anywhere;white-space:pre-wrap}
+.helper-message.from-user{align-self:flex-end;background:var(--primary-light)}
+.helper-message.from-helper{align-self:flex-start;background:#fff}
+.helper-message.support{border-color:var(--primary)}
+.helper-suggestion{border-top:1px solid var(--line);margin-top:12px;padding-top:12px;white-space:normal}
+.helper-suggestion h3{font-size:18px;font-weight:600}
+.helper-suggestion .panel-actions{margin-top:12px}
+.helper-phrase{margin:10px 0 0;padding-left:12px;border-left:3px solid var(--lime)}
+.helper-form{margin-top:20px}
+.helper-form label{display:block;font-weight:600}
+.helper-form textarea{width:100%;border:1px solid var(--line);border-radius:12px;background:#fff;padding:10px 12px;color:var(--ink);font:inherit;margin:8px 0;resize:vertical}
+.helper-form [aria-disabled=true]{opacity:.6;cursor:default}
+.helper-note{font-size:13px;color:var(--muted);margin-bottom:12px}
+.helper-note a{color:var(--primary);text-decoration:underline;text-underline-offset:3px}
+.helper-error{color:#a32335;margin-top:14px}
+.helper-error:empty{margin:0}
+@media(max-width:600px){.helper-message{max-width:100%}}
