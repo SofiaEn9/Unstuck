@@ -16,7 +16,7 @@ import type { SavedItem } from "./kit-store";
 import { getToolkitContent } from "./toolkit-content";
 import { ToolkitProvider } from "./toolkit-context";
 import { homeTitle, siteDescription, siteName, siteUrl } from "./seo";
-import { createClient } from "../lib/supabase/server";
+import { createClient, getLogin } from "../lib/supabase/server";
 import { signInWithGoogle, signOut } from "./auth/actions";
 import { ProfileProvider } from "./settings/profile-context";
 import { getNewsletterSubscription } from "./newsletter-store";
@@ -31,20 +31,16 @@ export default async function RootLayout({
   children,
 }: Readonly<{ children: React.ReactNode }>) {
   const supabase = await createClient();
-  const [
-    { tools },
-    {
-      data: { user },
-    },
-  ] = await Promise.all([getToolkitContent(), supabase.auth.getUser()]);
+  const [{ tools }, user] = await Promise.all([getToolkitContent(), getLogin()]);
 
   // Fall back to the Google name if the profile cannot be loaded.
-  const [{ data: profile }, { data: savedRows }] = user
+  const [{ data: profile }, { data: savedRows }, subscribed] = user
     ? await Promise.all([
-        supabase.from("profiles").select("display_name, roles, save_progress").eq("id", user.id).maybeSingle(),
-        supabase.from("saved_items").select("toolkit_id, kind").eq("user_id", user.id).order("created_at"),
+        supabase.from("profiles").select("display_name, roles, save_progress").eq("id", user.sub).maybeSingle(),
+        supabase.from("saved_items").select("toolkit_id, kind").eq("user_id", user.sub).order("created_at"),
+        user.email ? getNewsletterSubscription(user.email) : null,
       ])
-    : [{ data: null }, { data: null }];
+    : [{ data: null }, { data: null }, null];
   const savedItems: SavedItem[] | null =
     savedRows?.map((row) => ({ toolkitId: row.toolkit_id, kind: row.kind })) ?? null;
 
@@ -65,7 +61,6 @@ export default async function RootLayout({
         isAdmin: profile?.roles?.includes("admin") ?? false,
       }
     : null;
-  const subscribed = account?.email ? await getNewsletterSubscription(account.email) : null;
   return (
     <html lang="en">
       <body suppressHydrationWarning>

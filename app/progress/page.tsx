@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { createClient } from "../../lib/supabase/server";
+import { createClient, getLogin } from "../../lib/supabase/server";
 import { pageMetadata } from "../seo";
 import { DataControls } from "./data-controls";
 import { loadProgress } from "./progress-store";
@@ -16,11 +16,10 @@ export const metadata: Metadata = pageMetadata({
 });
 
 async function readProgress() {
-  const supabase = await createClient();
-  const { data: { user } } = await supabase.auth.getUser();
+  const user = await getLogin();
   if (!user) return null;
   try {
-    return await loadProgress(supabase, user.id);
+    return await loadProgress(await createClient(), user.sub);
   } catch {
     return "error" as const;
   }
