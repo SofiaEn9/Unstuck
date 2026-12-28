@@ -5,7 +5,7 @@ import { LegalPage } from "../legal-page";
 
 export const metadata: Metadata = pageMetadata({
   title: "Privacy Policy",
-  description: "Read how Unstuck handles saved toolkit preferences, saved progress, accounts and newsletter information, and learn about your choices.",
+  description: "Read how Unstuck handles saved toolkit preferences, saved progress, AI helper messages, accounts and newsletter information, and learn about your choices.",
   path: "/privacy-policy",
 });
 
@@ -37,19 +37,26 @@ export default function PrivacyPolicy() {
    <p>Your entries are shown only to you on <Link href="/progress">My Progress</Link>. Other users cannot see them, and they do not appear in the site’s admin pages. People who operate the site’s database could technically access them there.</p>
    <p>On My Progress you can turn saving off, delete single entries or delete all of them. Turning saving off keeps past entries until you delete them. Deleted entries cannot be restored from the app, although database backups, where the operator uses them, may keep a copy for longer.</p>
   </section>
+  <section id="ai-helper"><h2>AI helper</h2>
+   <p>When the AI helper is available, logged-in users aged 18 and over can use it on the <Link href="/check-in">Check-in</Link> page. Using it is optional. It uses Gemini, an AI service from Google, to suggest a toolkit and a phrase to try.</p>
+   <p>When you send a message, Unstuck sends Google that message and the earlier messages in the same conversation. It does not add your name, email address, check-in answers or saved items. If a message clearly mentions self-harm, Unstuck tries to recognize this and show support information without sending that message to Google.</p>
+   <p>Unstuck does not save your conversation, and it disappears from the page when you leave. It asks Google not to store the conversation for later retrieval, but Google may still keep messages for a limited time to check for misuse. Google may also use messages and answers to improve its products, and people may review them.</p>
+   <p>Please leave out names, confidential work information and anything private about you or other people.</p>
+   <p>To apply a daily limit, Unstuck stores the date you last used the helper and how many messages you sent that day. This count is deleted with your account.</p>
+  </section>
   <section><h2>How information is used</h2>
    <p>The app uses your selections to display relevant activities and keep your saved items available. If you save your progress, it uses your entries to show your history, what helps you and the skills you are building. The app does not include advertising trackers.</p>
   </section>
   <section id="analytics"><h2>Visitor statistics</h2>
    <p>The hosted site may use Umami Cloud to count visits and see which pages are useful. When it does, Umami receives the address and title of each page you open, the page that linked you here, your browser, operating system, device type, screen size and language, and your approximate location (country, region and city).</p>
    <p>Umami does not use cookies. It uses your IP address and browser details to work out your approximate location and to create an identifier that groups your page views, and does not keep the IP address in its analytics records. Umami or its providers may record IP addresses in security or operational logs.</p>
-   <p>Unstuck does not send your name, email address, check-in answers, notes or saved items to Umami. Because page addresses are included, Umami can record that a visitor opened a particular toolkit.</p>
+   <p>Unstuck does not send your name, email address, check-in answers, AI helper messages, notes or saved items to Umami. Because page addresses are included, Umami can record that a visitor opened a particular toolkit.</p>
   </section>
   <section><h2>Newsletter subscriptions</h2>
    <p>When you subscribe, Unstuck stores your first name, email address and subscription time on the server to maintain the newsletter list. If you are logged in with the same email address, you can unsubscribe in <Link href="/settings">Profile Settings</Link>. For other removal requests, contact the operator of the hosted site.</p>
   </section>
   <section><h2>Service providers</h2>
-   <p>Unstuck uses Supabase to handle login and store account, saved item, progress and newsletter information, and Google to log you in. The hosted site may also use Umami for <Link href="/privacy-policy#analytics">visitor statistics</Link>. Their own privacy notices explain how they handle information.</p>
+   <p>Unstuck uses Supabase to handle login and store account, saved item, progress and newsletter information, and Google to log you in and to provide the <Link href="/privacy-policy#ai-helper">AI helper</Link>. The hosted site may also use Umami for <Link href="/privacy-policy#analytics">visitor statistics</Link>. Their own privacy notices explain how they handle information.</p>
    <p>When you request a page, the server or hosting provider may process technical information such as your IP address and browser details to deliver and secure the site. Logging and retention depend on the hosting configuration.</p>
   </section>
   <section><h2>Storage and your choices</h2>
