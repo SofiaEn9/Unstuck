@@ -32,11 +32,9 @@ unsubscribe handling before sending campaigns.
 
 ## Subscriber administration
 
-Open `/admin/newsletter` on localhost with `npm run dev`, or use the Newsletter
-admin link in the footer. No password is required during local development.
-The development script binds to `127.0.0.1`. Keep the server local and avoid
-exposing it through a tunnel or proxy. Subscriber API access is disabled in
-production until authentication and authorization are implemented.
+Log in with an account whose `roles` in `public.profiles` include `admin`, then
+open `/admin/newsletter` or choose Admin in the avatar menu. The API checks the
+role on every request, both locally and on the live site.
 
 The admin page uses the same server-side Supabase secret key. Apply the admin
 permissions migration in the Supabase SQL Editor if your project already has

@@ -1,10 +1,10 @@
-import { localAdminAccess, sameOrigin } from "../../../admin-access";
+import { isCurrentUserAdmin, sameOrigin } from "../../../admin-access";
 import { listManagedToolkits, manageToolkit, ToolkitStoreError } from "../../../admin-toolkit-store";
 import { isToolkitIcon, toolkitCategories, type ToolkitDraft } from "../../../toolkit-model";
 
 const headers = { "Cache-Control": "no-store" };
 function reply(body: object, status = 200) { return Response.json(body, { status, headers }); }
-function denied() { return reply({ error: "Toolkit administration is available only on localhost in development." }, 403); }
+function denied() { return reply({ error: "Log in with an admin account to manage toolkits." }, 403); }
 function failure(error: unknown) {
  return error instanceof ToolkitStoreError ? reply({ error: error.message }, error.status) : reply({ error: "Couldn’t manage toolkits." }, 500);
 }
@@ -29,12 +29,12 @@ function parseDraft(value: unknown): ToolkitDraft {
  };
 }
 
-export async function GET(request: Request) {
- if (!localAdminAccess(request)) return denied();
+export async function GET() {
+ if (!(await isCurrentUserAdmin())) return denied();
  try { return reply({ toolkits: await listManagedToolkits() }); } catch (error) { return failure(error); }
 }
 async function mutate(request: Request, action: "create" | "update" | "delete") {
- if (!localAdminAccess(request) || !sameOrigin(request)) return denied();
+ if (!sameOrigin(request) || !(await isCurrentUserAdmin())) return denied();
  let id: string | null = null;
  let tool: ToolkitDraft | undefined;
  try {

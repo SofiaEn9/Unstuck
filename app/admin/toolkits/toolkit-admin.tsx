@@ -92,7 +92,7 @@ export function ToolkitAdmin() {
   <div className="subscriber-heading"><div><div className="eyebrow-pill"><span className="lime-dot"/>Administration</div><h1>Toolkits</h1><p className="muted">Manage the tools and exercises in the public library.</p></div></div>
   {error && <p className="admin-error" role="alert">{error}</p>}
   {notice && <p className="admin-notice" role="status">{notice}</p>}
-  {unavailable ? <p>Toolkit administration is available on localhost in development until authentication is added.</p> : <>
+  {unavailable ? <p>Log in with an admin account to manage toolkits.</p> : <>
    {draft ? <section className="surface toolkit-editor"><h2>{editing ? "Edit toolkit" : "Create toolkit"}</h2>
     <form onSubmit={save}>
      <fieldset><legend>Toolkit details</legend><div className="toolkit-form-grid">

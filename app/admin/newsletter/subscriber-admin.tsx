@@ -87,7 +87,7 @@ export function SubscriberAdmin() {
   {error && <p className="admin-error" role="alert">{error}</p>}
   {notice && <p className="admin-notice" role="status">{notice}</p>}
   {access === "checking" && <p role="status">Loading subscribers…</p>}
-  {access === "unavailable" && <p role="status">Subscriber administration is available on localhost in development until authentication is added.</p>}
+  {access === "unavailable" && <p role="status">Log in with an admin account to manage subscribers.</p>}
   {access === "available" && <>
    <section className="surface admin-list" aria-labelledby="subscriber-list-title">
     <div className="admin-list-heading"><div><h2 id="subscriber-list-title">Subscriber list</h2><p className="muted">{total.toLocaleString()} {total === 1 ? "subscriber" : "subscribers"}</p></div>

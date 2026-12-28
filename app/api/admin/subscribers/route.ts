@@ -1,4 +1,4 @@
-import { localAdminAccess, sameOrigin } from "../../../admin-access";
+import { isCurrentUserAdmin, sameOrigin } from "../../../admin-access";
 import { changeSubscriber, listSubscribers, SubscriberStoreError, type SubscriberFilters } from "../../../admin-subscribers-store";
 
 const noStore = { "Cache-Control": "no-store" };
@@ -7,14 +7,14 @@ function failure(error: unknown) {
  const message = status === 409 ? "A subscriber with that email already exists." : status === 404 ? "Subscriber not found." : "Couldn’t access the subscriber database. Check the server configuration and database permissions.";
  return Response.json({ error: message }, { status, headers: noStore });
 }
-function denied() { return Response.json({ error: "Subscriber administration is available only on localhost in development until authentication is added." }, { status: 403, headers: noStore }); }
+function denied() { return Response.json({ error: "Log in with an admin account to manage subscribers." }, { status: 403, headers: noStore }); }
 function emailValue(value: unknown) {
  const email = typeof value === "string" ? value.trim().toLowerCase() : "";
  return email.length <= 254 && /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) ? email : "";
 }
 
 export async function GET(request: Request) {
- if (!localAdminAccess(request)) return denied();
+ if (!(await isCurrentUserAdmin())) return denied();
  const params = new URL(request.url).searchParams;
  const page = Number(params.get("page") || "1");
  if (!Number.isSafeInteger(page) || page < 1 || page > 1000000) return Response.json({ error: "Invalid page." }, { status: 400 });
@@ -26,7 +26,7 @@ export async function GET(request: Request) {
 
 async function mutate(request: Request, method: "POST" | "PATCH" | "DELETE") {
  if (!sameOrigin(request)) return Response.json({ error: "Forbidden." }, { status: 403 });
- if (!localAdminAccess(request)) return denied();
+ if (!(await isCurrentUserAdmin())) return denied();
  let body: Record<string, unknown>;
  try {
   const parsed: unknown = await request.json();
