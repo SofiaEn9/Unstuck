@@ -1,11 +1,11 @@
 "use client";
 
 import Link from "next/link";
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 
 export type AccountNavigationProps = {
   account?: { firstName?: string; name?: string; email?: string; isAdmin?: boolean } | null;
-  onLogin?: () => void | Promise<void>;
+  onLogin?: () => Promise<string>;
   onLogout?: () => void;
 };
 
@@ -19,10 +19,33 @@ export function AccountNavigation({ account, onLogin, onLogout }: AccountNavigat
     if (!onLogin) return;
     setBusy(true);
     setFailed(false);
-    try { await onLogin(); }
-    catch { setFailed(true); }
-    finally { setBusy(false); }
+    try {
+      // Stay busy after this: the page is about to be replaced by Google's.
+      window.location.assign(await onLogin());
+    } catch {
+      setFailed(true);
+      setBusy(false);
+    }
   }
+
+  const loggedIn = Boolean(account);
+  useEffect(() => {
+    let active = true;
+    // The login callback adds authError when Google login did not complete.
+    queueMicrotask(() => {
+      const url = new URL(window.location.href);
+      if (!active || !url.searchParams.has("authError")) return;
+      url.searchParams.delete("authError");
+      window.history.replaceState(null, "", url);
+      if (loggedIn || !dialog.current) return;
+      setFailed(true);
+      if (!dialog.current.open) dialog.current.showModal();
+    });
+    // Going back from Google can restore this page exactly as it was left.
+    function onPageShow(event: PageTransitionEvent) { if (event.persisted) setBusy(false); }
+    window.addEventListener("pageshow", onPageShow);
+    return () => { active = false; window.removeEventListener("pageshow", onPageShow); };
+  }, [loggedIn]);
 
   if (account) {
     const displayName = account.name?.trim() || account.firstName?.trim() || "Account";
@@ -51,8 +74,8 @@ export function AccountNavigation({ account, onLogin, onLogout }: AccountNavigat
         <button className="account-close" type="button" aria-label="Close login dialog" onClick={() => dialog.current?.close()}>×</button>
         <h2 id="account-dialog-title">Log in to Unstuck</h2>
         <p>Continue with your Google account.</p>
-        <button className="action-primary" type="button" disabled={!onLogin || busy} onClick={startLogin}>{busy ? "Please wait…" : "Continue with Google"}</button>
-        {failed && <p role="alert">Could not start login. Please try again.</p>}
+        <button className="action-primary" type="button" disabled={!onLogin || busy} aria-busy={busy} onClick={startLogin}>{busy ? <><span className="login-spinner" aria-hidden="true"/>Connecting to Google…</> : "Continue with Google"}</button>
+        {failed && <p role="alert">Could not log in. Please try again.</p>}
         {!onLogin && <p className="account-note">Login is not connected yet.</p>}
       </div>
     </dialog>

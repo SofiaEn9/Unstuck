@@ -4,6 +4,8 @@ import { createClient } from "../../lib/supabase/server";
 import { headers } from "next/headers";
 import { redirect } from "next/navigation";
 
+// Returns the Google login address. The browser opens it, so a rejected call
+// always means login could not start.
 export async function signInWithGoogle() {
   const supabase = await createClient();
   const requestHeaders = await headers();
@@ -24,9 +26,11 @@ export async function signInWithGoogle() {
     throw new Error(error.message);
   }
 
-  if (data.url) {
-    redirect(data.url);
+  if (!data.url) {
+    throw new Error("Google login did not return an address.");
   }
+
+  return data.url;
 }
 
 export async function signOut() {

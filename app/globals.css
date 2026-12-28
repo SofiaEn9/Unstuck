@@ -181,4 +181,17 @@ svg{width:20px;height:20px;flex:none}
 .account-dialog-content { display: grid; gap: 14px; padding: 28px; }
 .account-close { position: absolute; top: 12px; right: 14px; border: 0; background: transparent; font-size: 24px; }
 .account-note { color: var(--muted); font-size: .875rem; }
+.login-spinner {
+  display: inline-block;
+  width: 1em;
+  height: 1em;
+  margin-right: 8px;
+  border: 2px solid currentColor;
+  border-right-color: transparent;
+  border-radius: 50%;
+  vertical-align: -.125em;
+  animation: login-spin 700ms linear infinite;
+}
+@keyframes login-spin { to { transform: rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) { .login-spinner { animation-duration: 2.5s; } }
 .account-dialog button:disabled, .account-menu-panel button:disabled { opacity: .55; cursor: not-allowed; }
