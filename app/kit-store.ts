@@ -1,15 +1,19 @@
 "use client";
 import { useSyncExternalStore } from "react";
+import { localDate } from "./progress/progress-model";
 import type { Tool } from "./toolkit-data";
 import { useTools } from "./toolkit-context";
 import { addSavedItems, removeSavedItem } from "./kit-actions";
 
-export const checklist=["Write tomorrow’s top priority","Close unused tabs","Take a comfortable breath"];
+export const checklist=["Write down any loose ends","Close unused tabs","Take a comfortable breath"];
 export type SavedItem={toolkitId:string;kind:"toolkit"|"phrase"};
 type SavedField="saved"|"scripts";
 const kinds:Record<SavedField,SavedItem["kind"]>={saved:"toolkit",scripts:"phrase"};
-type Kit={saved:number[];checked:number[];scripts:number[];intention:string};
-const empty:Kit={saved:[],checked:[],scripts:[],intention:""};
+// The day plan belongs to `day`. `tomorrow` is a note for the next plan, and
+// `planned` is the suggestion carried over from the last one.
+type DayPlan={intention:string;done:boolean;tomorrow:string;planned:string};
+type Kit=DayPlan&{saved:number[];checked:number[];scripts:number[];day:string};
+const empty:Kit={saved:[],checked:[],scripts:[],day:"",intention:"",done:false,tomorrow:"",planned:""};
 const key="unstuck-kit";
 const eventName="unstuck-kit-change";
 // Older browser storage used the original array positions.
@@ -38,16 +42,23 @@ function parse(raw:string,tools:Tool[]):Kit {
  try {
   const data=JSON.parse(raw);
   const valid=(value:unknown,max:number):number[]=>Array.isArray(value)?[...new Set(value.filter((n:unknown):n is number=>typeof n==="number"&&Number.isInteger(n)&&n>=0&&n<max))]:[];
+  const text=(value:unknown)=>typeof value==="string"?value.slice(0,200):"";
   const toolIndices=(value:unknown):number[]=>Array.isArray(value)?[...new Set(value.map((v:unknown)=>{
    const id=typeof v==="number"?legacyIds[v]:v;
    return tools.findIndex(t=>t.id===id);
   }).filter((i:number)=>i>=0))]:[];
-  return {saved:toolIndices(data.saved),checked:valid(data.checked,checklist.length),scripts:toolIndices(data.scripts),intention:typeof data.intention==="string"?data.intention.slice(0,200):""};
+  return {saved:toolIndices(data.saved),checked:valid(data.checked,checklist.length),scripts:toolIndices(data.scripts),day:text(data.day),intention:text(data.intention),done:data.done===true,tomorrow:text(data.tomorrow),planned:text(data.planned)};
  }catch{return empty;}
+}
+// Starts a new plan when the day changes, keeping what is still open as a suggestion.
+function forToday(kit:Kit):Kit {
+ const day=localDate();
+ if(kit.day===day)return kit;
+ return {...kit,day,checked:[],intention:"",done:false,tomorrow:"",planned:kit.tomorrow||(kit.done?"":kit.intention||kit.planned)};
 }
 export function useKit(){
  const tools=useTools();
- const kit=parse(useSyncExternalStore(subscribe,snapshot,serverSnapshot),tools);
+ const kit=forToday(parse(useSyncExternalStore(subscribe,snapshot,serverSnapshot),tools));
  const items=useSyncExternalStore(subscribe,accountSnapshot,noAccount);
  return withAccount(kit,items?JSON.parse(items):null,tools);
 }
@@ -97,7 +108,7 @@ function toggleInAccount(field:SavedField,index:number,tools:Tool[]) {
  if(removing)try{removeFromBrowser([item],tools);}catch{}
  set(!removing);
  const name=`${tools[index].title} ${field==="scripts"?"phrase ":""}`;
- announce(`${name}${removing?"removed from":"saved to"} your kit.`);
+ announce(`${name}${removing?"removed from":"added to"} your saved items.`);
  void (async()=>{
   let ok=false;
   try{ok=(await(removing?removeSavedItem(item):addSavedItems([item]))).ok;}catch{}
@@ -110,20 +121,18 @@ function toggleInAccount(field:SavedField,index:number,tools:Tool[]) {
 export function toggleKit(field:"saved"|"checked"|"scripts",index:number,tools:Tool[]) {
  if(account&&field!=="checked")return toggleInAccount(field,index,tools);
  try {
-  const kit=parse(snapshot(),tools);
+  const kit=forToday(parse(snapshot(),tools));
   const removing=kit[field].includes(index);
   kit[field]=removing?kit[field].filter(n=>n!==index):[...kit[field],index];
   persist(kit,tools);
   window.dispatchEvent(new Event(eventName));
-  if(field!=="checked")announce(`${tools[index].title} ${field==="scripts"?"phrase ":""}${removing?"removed from":"saved to"} your kit.`);
+  if(field!=="checked")announce(`${tools[index].title} ${field==="scripts"?"phrase ":""}${removing?"removed from":"added to"} your saved items.`);
   return true;
- }catch{if(field!=="checked")announce("Couldn’t update your kit. Check browser storage settings.");return false;}
+ }catch{if(field!=="checked")announce("Couldn’t update your saved items. Check browser storage settings.");return false;}
 }
-export function saveIntention(intention:string,tools:Tool[]) {
+export function saveDay(change:Partial<DayPlan>,tools:Tool[]) {
  try {
-  const kit=parse(snapshot(),tools);
-  kit.intention=intention.trim().slice(0,200);
-  persist(kit,tools);
+  persist({...forToday(parse(snapshot(),tools)),...change},tools);
   window.dispatchEvent(new Event(eventName));
   return true;
  }catch{ return false; }

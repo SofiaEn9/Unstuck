@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { FeelingPicker } from "./feeling-picker";
 import { JsonLd } from "./json-ld";
 import { absoluteUrl, hasSiteUrl, homeTitle, siteDescription, siteName } from "./seo";
 import { getToolkitContent } from "./toolkit-content";
@@ -17,13 +18,11 @@ export default async function Home() {
  return <main className="site-width home-page">
   <JsonLd data={{"@context":"https://schema.org","@type":"WebSite",name:siteName,url:absoluteUrl("/"),description:siteDescription,inLanguage:"en"}}/>
   <section className="center-hero home-hero">
-   <div className="eyebrow-pill"><span className="lime-dot"/>Calm workday navigation</div>
    <h1>Find your next step.</h1>
    <p>Get practical tools for focus, stress and communication at work, whatever your day brings.</p>
-   <div className="hero-actions"><Link className="action-primary" href="/check-in">Start a check-in</Link><Link className="action-secondary" href="/tools">Explore all tools</Link></div>
   </section>
+  <FeelingPicker/>
   <section className="library-section" id="tools">
-   <div className="eyebrow-pill"><span className="lime-dot"/>Practical library</div>
    <h2>Featured toolkits</h2>
    <p className="section-lead">A few places to start. Explore the full library for more situations.</p>
    <div className="tool-directory">{featured.map(t=><ToolCard key={t.slug} tool={t}/>)}</div>

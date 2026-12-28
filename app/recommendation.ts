@@ -8,6 +8,12 @@ const related:Partial<Record<ToolId,ToolId[]>>={
  priority:["meeting","help"],help:["confidence","priority"],
  confidence:["feedback","help"],recovery:["feedback","help"]
 };
+// Closest matches first, then the same category, then anything else.
+export function relatedTools(tools:Tool[],tool:Tool,count=3) {
+ const ids=related[tool.id]??[];
+ const rank=(other:Tool)=>ids.includes(other.id)?ids.indexOf(other.id):tool.category&&other.category===tool.category?ids.length:ids.length+1;
+ return tools.filter(other=>other.id!==tool.id).sort((a,b)=>rank(a)-rank(b)).slice(0,count);
+}
 // The order matches the headspace choices in the check-in.
 const headspaceFit:ToolId[][]=[
  ["meeting","priority","confidence"],["priority","reset","meeting"],

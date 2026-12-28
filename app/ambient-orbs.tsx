@@ -5,7 +5,7 @@ function getMode(path:string) {
  if(path==="/check-in")return "check-in";
  if(path==="/focus")return "focus";
  if(path==="/quick-reset")return "reset";
- if(path==="/my-kit"||path==="/daily-rhythm")return "routine";
+ if(path==="/daily-rhythm")return "routine";
  if(path.startsWith("/toolkit/"))return "toolkit";
  return "home";
 }

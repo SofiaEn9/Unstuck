@@ -85,7 +85,7 @@ export default async function RootLayout({
             <div className="site-width newsletter-wrap">
               <NewsletterForm />
             </div>
-            <SiteFooter />
+            <SiteFooter loggedIn={Boolean(account)} />
             <LiveAnnouncements />
           </div>
         </ToolkitProvider>

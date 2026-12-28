@@ -1,8 +1,9 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { JsonLd } from "../json-ld";
 import { absoluteUrl, pageMetadata } from "../seo";
 import { getToolkitContent } from "../toolkit-content";
-import { FocusStudio } from "../focus-studio";
+import { Icon } from "../icons";
 import { ToolDirectory } from "../tool-directory";
 
 export const metadata: Metadata = pageMetadata({
@@ -19,11 +20,10 @@ export default async function ToolsPage(){
    itemListElement:tools.map((tool,index)=>({"@type":"ListItem",position:index+1,name:tool.title,url:absoluteUrl("/toolkit/"+tool.slug)})),
   }}/>
   <section className="center-hero compact-hero">
-   <div className="eyebrow-pill"><span className="lime-dot"/>Practical library</div>
    <h1>Explore workday tools.</h1>
    <p>Choose a situation to find practical tips, ready-to-use phrases and a short guided exercise.</p>
   </section>
-  <FocusStudio embedded/>
   <ToolDirectory/>
+  <Link href="/focus" className="surface mini-card focus-link-card"><span className="round-icon"><Icon name="clock"/></span><span><strong>Need to concentrate?</strong><span className="muted">Open the focus timer with ambient sounds.</span></span><span className="lime-arrow"><Icon name="arrow"/></span></Link>
  </main>;
 }
