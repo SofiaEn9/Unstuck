@@ -5,6 +5,7 @@ import { JsonLd } from "../../json-ld";
 import { absoluteUrl, breadcrumbList, pageMetadata, siteName } from "../../seo";
 import { getToolkitContent } from "../../toolkit-content";
 import { Icon } from "../../icons";
+import { relatedTools } from "../../recommendation";
 import { toolIcon } from "../../toolkit-model";
 import { SaveToolButton } from "../../kit-panel";
 import { GuidedPractice, ScenarioPractice } from "../../practice-interactions";
@@ -42,21 +43,21 @@ export default async function ToolkitPage({params}:Props) {
   </section>
   <div className="detail-layout">
    <div className="detail-main">
-    <section className="surface content-panel"><div className="eyebrow-pill"><span className="lime-dot"/>The basics</div><h2>About this toolkit</h2><p>{tool.overview}</p></section>
-    <section className="surface content-panel"><div className="eyebrow-pill"><span className="lime-dot"/>Practical tips</div><h2>Ways to get started</h2>
-     <ul className="tip-list">{tool.tips.map(t=><li key={t.title}><h3>{t.title}</h3><p>{t.text}</p></li>)}</ul>
-    </section>
-    <ScenarioPractice key={slug} scenario={tool.scenario} alternative={example.alternative} before={example.before} script={tool.script} index={index}/>
-    <section id="exercise" className="surface content-panel"><div className="eyebrow-pill"><span className="lime-dot"/>Try it now</div><h2>{tool.activity}</h2>
+    <section className="surface content-panel"><h2>About this toolkit</h2><p>{tool.overview}</p></section>
+    <section id="exercise" className="surface content-panel"><h2>{tool.activity}</h2>
      <p className="mono"><Icon name="clock"/> {tool.minutes} min</p><GuidedPractice key={slug} toolkitId={tool.id} steps={tool.steps} reflection={example.reflection}/>
      <p className="tool-takeaway"><strong>Key takeaway</strong> {tool.takeaway}</p>
     </section>
-    <section className="surface content-panel"><div className="eyebrow-pill"><span className="lime-dot"/>Take it to work</div><h2>Tried this in a real situation?</h2>
+    <section className="surface content-panel"><h2>Ways to get started</h2>
+     <ul className="tip-list">{tool.tips.map(t=><li key={t.title}><h3>{t.title}</h3><p>{t.text}</p></li>)}</ul>
+    </section>
+    <ScenarioPractice key={slug} scenario={tool.scenario} alternative={example.alternative} before={example.before} script={tool.script} index={index}/>
+    <section className="surface content-panel"><h2>Tried this in a real situation?</h2>
      <p>Skills grow when you use them. Record the moments you put this toolkit into practice.</p>
      <PracticeLog key={slug} toolkitId={tool.id} kind="at_work"/>
     </section>
    </div>
   </div>
-  <section className="library-section"><h2>Other toolkits</h2><div className="two-cards">{tools.filter(t=>t.slug!==slug).map(t=><Link href={"/toolkit/"+t.slug} className="surface mini-card" key={t.slug}><span className="lime-arrow"><Icon name="arrow"/></span><h3>{t.title}</h3><p>{t.description}</p></Link>)}</div></section>
+  <section className="library-section"><h2>Related toolkits</h2><div className="related-cards">{relatedTools(tools,tool).map(t=><Link href={"/toolkit/"+t.slug} className="surface mini-card" key={t.slug}><span className="lime-arrow"><Icon name="arrow"/></span><h3>{t.title}</h3><p>{t.description}</p></Link>)}</div><p className="kit-page-action"><Link className="action-secondary" href="/tools">View all tools</Link></p></section>
  </main>;
 }

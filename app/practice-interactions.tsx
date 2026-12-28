@@ -1,6 +1,6 @@
 "use client";
 import { useState } from "react";
-import { saveIntention, toggleKit, useKit } from "./kit-store";
+import { toggleKit, useKit } from "./kit-store";
 import { SavedLink } from "./tool-card";
 import { useTools } from "./toolkit-context";
 import { PracticeLog } from "./progress/practice-log";
@@ -26,7 +26,7 @@ export function ScriptActions({script,index,showSavedLink=true}:{script:string;i
 export function ScenarioPractice({scenario,alternative,before,script,index}:{scenario:string;alternative:string;before:string;script:string;index:number}) {
  const [choice,setChoice]=useState(0);
  return <section className="surface content-panel">
-  <div className="eyebrow-pill"><span className="lime-dot"/>In practice</div><h2>Explore a situation</h2>
+  <h2>Explore a situation</h2>
   <div className="scenario-switch" role="group" aria-label="Choose a situation">
    {[0,1].map(i=><button key={i} className={"chip"+(choice===i?" selected":"")} aria-pressed={choice===i} onClick={()=>setChoice(i)}>Scenario {i+1}</button>)}
   </div>
@@ -51,22 +51,4 @@ export function GuidedPractice({toolkitId,steps,reflection}:{toolkitId:string;st
   {(done.length>0||note)&&<button className="text-button" onClick={clear}>Reset exercise</button>}
   <PracticeLog toolkitId={toolkitId} kind="exercise" onRestart={clear}/>
  </div>;
-}
-
-export function DailyIntention() {
- const tools=useTools();
- const {intention}=useKit();
- const [draft,setDraft]=useState<string|null>(null);
- const [status,setStatus]=useState("");
- return <section className="surface content-panel intention-panel">
-  <div className="eyebrow-pill"><span className="lime-dot"/>Daily intention</div>
-  <h2>What matters today?</h2><p>Choose one realistic priority to guide your day.</p>
-  <form onSubmit={e=>{e.preventDefault();const saved=saveIntention(draft??intention,tools);if(saved)setDraft(null);setStatus(saved?"Intention updated.":"Couldn’t save your intention. Check browser storage settings.");}}>
-   <label htmlFor="intention">My intention</label>
-   <input id="intention" maxLength={200} value={draft??intention} onChange={e=>{setDraft(e.target.value);setStatus("");}} placeholder="For example, finish the project brief"/>
-   <div className="panel-actions"><button className="action-primary" type="submit">Save intention</button>
-    {intention&&<button className="action-secondary" type="button" onClick={()=>{const saved=saveIntention("",tools);if(saved)setDraft(null);setStatus(saved?"Intention cleared.":"Couldn’t clear your intention. Check browser storage settings.");}}>Clear</button>}</div>
-   <p role="status" className="muted">{status}</p>
-  </form>
- </section>;
 }

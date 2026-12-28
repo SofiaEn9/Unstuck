@@ -23,7 +23,7 @@ export function NewsletterForm(){
  }
  if(pathname==="/settings"||pathname==="/progress"||pathname==="/admin"||pathname.startsWith("/admin/"))return null;
  return <section className="newsletter surface" aria-labelledby="newsletter-title">
-  <div className="newsletter-intro"><div className="eyebrow-pill"><span className="lime-dot"/>Newsletter</div>
+  <div className="newsletter-intro">
    <h2 id="newsletter-title">A little Unstuck in your inbox.</h2>
    <p>Subscribe for practical workday tips and new toolkit updates.</p>
   </div>

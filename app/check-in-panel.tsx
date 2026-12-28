@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useTools } from "./toolkit-context";
 import { Icon, type IconName } from "./icons";
 import { toggleKit, useKit } from "./kit-store";
+import { chosenFeeling, startCheckInWith } from "./check-in-start";
 import { headspaces } from "./headspaces";
 import { recommendTool } from "./recommendation";
 import { SavedLink } from "./tool-card";
@@ -14,32 +15,32 @@ import { SaveProgressStatus, useSaveProgress } from "./progress/save-progress";
 import { useProfileDetails } from "./settings/profile-context";
 
 const timeChoices=[2,5,10];
-type CheckInProps = {mode?:"situation"|"headspace";onReadout?:(value:string)=>void};
-export function CheckInPanel(props: CheckInProps) {
+export function CheckInPanel() {
  const tools=useTools();
- return tools.length ? <CheckInWithTools {...props}/> : <section className="surface check-panel"><h2>No toolkits available</h2><p className="muted">Check back when new toolkits are added.</p></section>;
+ return tools.length ? <CheckInWithTools/> : <section className="surface check-panel"><h2>No toolkits available</h2><p className="muted">Check back when new toolkits are added.</p></section>;
 }
-function CheckInWithTools({mode="situation",onReadout}:CheckInProps) {
+function CheckInWithTools() {
  const tools=useTools();
- const [step,setStep]=useState(0);
+ const [head,setHead]=useState<number|null>(chosenFeeling);
+ const [step,setStep]=useState(head===null?0:1);
  const [situation,setSituation]=useState<number|null>(null);
- const [head,setHead]=useState<number|null>(null);
  const [time,setTime]=useState<number|null>(null);
  const heading=useRef<HTMLHeadingElement>(null);
  const previousStep=useRef(0);
  const stepLabel=useId();
+ // Used once, so coming back later starts a new check-in.
+ useEffect(()=>startCheckInWith(null),[]);
  useEffect(()=>{
   if(previousStep.current!==step){heading.current?.focus();previousStep.current=step;}
  },[step]);
  const {saved}=useKit();
  const progress=useSaveProgress();
  const savesProgress=useProfileDetails()?.saveProgress;
- const first=mode==="headspace"?"head":"situation";
- const kind=step===0?first:step===1?(first==="head"?"situation":"head"):"time";
- const title=kind==="head"?"What best describes your current headspace?":kind==="situation"?"What is in front of you right now?":"How much time do you have?";
+ const kind=step===0?"head":step===1?"situation":"time";
+ const title=kind==="head"?"How are you feeling right now?":kind==="situation"?"What is in front of you right now?":"How much time do you have?";
  const options=kind==="head"?headspaces.map(h=>({label:h.label,hint:h.hint,icon:h.icon})):kind==="situation"?tools.map(t=>({label:t.title,hint:"",icon:toolIcon(t)})):timeChoices.map(n=>({label:n+" minutes",hint:"",icon:"clock" as IconName}));
  function choose(i:number) {
-  if(kind==="head"){setHead(i);onReadout?.(headspaces[i].label);}
+  if(kind==="head")setHead(i);
   else if(kind==="situation")setSituation(i);
   else {setTime(i);record(timeChoices[i]);}
   setStep(s=>s+1);
@@ -49,7 +50,7 @@ function CheckInWithTools({mode="situation",onReadout}:CheckInProps) {
   const entry={headspace:headspaces[head??0].key,situationId:selected.id,recommendedId:result.id,minutes:available,date:localDate()};
   progress.save(()=>saveCheckIn(entry));
  }
- function restart(){progress.reset();setStep(0);setSituation(null);setHead(null);setTime(null);onReadout?.("Not selected yet");}
+ function restart(){progress.reset();setStep(0);setSituation(null);setHead(null);setTime(null);}
  const minutes=timeChoices[time??0];
  const {result,selected,index:toolIndex}=recommendTool(tools,situation??2,head??0,minutes);
  return <section className="surface check-panel">
