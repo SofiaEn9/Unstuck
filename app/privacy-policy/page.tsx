@@ -38,13 +38,18 @@ export default function PrivacyPolicy() {
    <p>On My Progress you can turn saving off, delete single entries or delete all of them. Turning saving off keeps past entries until you delete them. Deleted entries cannot be restored from the app, although database backups, where the operator uses them, may keep a copy for longer.</p>
   </section>
   <section><h2>How information is used</h2>
-   <p>The app uses your selections to display relevant activities and keep your saved items available. If you save your progress, it uses your entries to show your history, what helps you and the skills you are building. The current app does not include advertising trackers or analytics integrations.</p>
+   <p>The app uses your selections to display relevant activities and keep your saved items available. If you save your progress, it uses your entries to show your history, what helps you and the skills you are building. The app does not include advertising trackers.</p>
+  </section>
+  <section id="analytics"><h2>Visitor statistics</h2>
+   <p>The hosted site may use Umami Cloud to count visits and see which pages are useful. When it does, Umami receives the address and title of each page you open, the page that linked you here, your browser, operating system, device type, screen size and language, and your approximate location (country, region and city).</p>
+   <p>Umami does not use cookies. It uses your IP address and browser details to work out your approximate location and to create an identifier that groups your page views, and does not keep the IP address in its analytics records. Umami or its providers may record IP addresses in security or operational logs.</p>
+   <p>Unstuck does not send your name, email address, check-in answers, notes or saved items to Umami. Because page addresses are included, Umami can record that a visitor opened a particular toolkit.</p>
   </section>
   <section><h2>Newsletter subscriptions</h2>
    <p>When you subscribe, Unstuck stores your first name, email address and subscription time on the server to maintain the newsletter list. If you are logged in with the same email address, you can unsubscribe in <Link href="/settings">Profile Settings</Link>. For other removal requests, contact the operator of the hosted site.</p>
   </section>
   <section><h2>Service providers</h2>
-   <p>Unstuck uses Supabase to handle login and store account, saved item, progress and newsletter information, and Google to log you in. Their own privacy notices explain how they handle information.</p>
+   <p>Unstuck uses Supabase to handle login and store account, saved item, progress and newsletter information, and Google to log you in. The hosted site may also use Umami for <Link href="/privacy-policy#analytics">visitor statistics</Link>. Their own privacy notices explain how they handle information.</p>
    <p>When you request a page, the server or hosting provider may process technical information such as your IP address and browser details to deliver and secure the site. Logging and retention depend on the hosting configuration.</p>
   </section>
   <section><h2>Storage and your choices</h2>
