@@ -419,3 +419,21 @@ a.surface:hover{border-color:#aaa1cf;box-shadow:0 12px 32px -15px #3c2f8f40,inse
 }
 /* Quieter disclaimer. 13px is the smallest text size on the site. */
 .footer-support p{font-size:13px;line-height:1.5;margin-top:0}
+/* Loading screen between pages. It sits below the header, which stays usable. */
+.page-loading{
+ position:fixed;inset:0;z-index:15;display:grid;place-content:center;justify-items:center;gap:28px;padding:24px;text-align:center;
+ background:
+  radial-gradient(ellipse 60% 56% at 0% 4%,#8daee93d,transparent 78%),
+  radial-gradient(ellipse 55% 55% at 100% 20%,#f0a77933,transparent 76%),
+  #faf9f8;
+ animation:page-loading-enter .5s ease-out;
+}
+.page-loading p{color:var(--muted);font-size:17px}
+.page-loading-orb{
+ display:grid;place-items:center;width:112px;height:112px;border-radius:50%;
+ background:radial-gradient(circle at 35% 30%,#8daee947,#b3a4e83d 55%,#f0a77938);
+ animation:breathe 6s ease-in-out infinite;
+}
+.page-loading-orb .brand-orb{width:36px;height:36px}
+@keyframes page-loading-enter{from{opacity:0}to{opacity:1}}
+@media(prefers-reduced-motion:reduce){.page-loading-orb{animation:none}}

@@ -12,6 +12,7 @@ import { AmbientOrbs } from "./ambient-orbs";
 import { NewsletterForm } from "./newsletter-form";
 import { LiveAnnouncements } from "./live-announcements";
 import { KitSync } from "./kit-sync";
+import { PageLoading } from "./page-loading";
 import type { SavedItem } from "./kit-store";
 import { getToolkitContent } from "./toolkit-content";
 import { ToolkitProvider } from "./toolkit-context";
@@ -82,6 +83,7 @@ export default async function RootLayout({
             </div>
             <SiteFooter loggedIn={Boolean(account)} />
             <LiveAnnouncements />
+            <PageLoading />
           </div>
         </ToolkitProvider>
         </ProfileProvider>
