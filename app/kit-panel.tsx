@@ -3,6 +3,7 @@ import Link from "next/link";
 import { checklist, toggleKit, useKit } from "./kit-store";
 import { useTools } from "./toolkit-context";
 import { Icon } from "./icons";
+import { SavedLink } from "./tool-card";
 import { ScriptActions } from "./practice-interactions";
 
 export function KitPanel({standalone=false}:{standalone?:boolean}) {
@@ -20,7 +21,7 @@ export function KitPanel({standalone=false}:{standalone?:boolean}) {
 export function SaveToolButton({index}:{index:number}) {
  const tools=useTools();
  const {saved}=useKit();
- return <button className="action-secondary" aria-pressed={saved.includes(index)} onClick={()=>toggleKit("saved",index,tools)}>{saved.includes(index)?"Remove from kit":"Save to my kit"}</button>;
+ return <><button className="action-secondary" aria-pressed={saved.includes(index)} onClick={()=>toggleKit("saved",index,tools)}>{saved.includes(index)?"Remove from saved":"Save this toolkit"}</button>{saved.includes(index)&&<SavedLink className="text-button"/>}</>;
 }
 export function RhythmChecklist() {
  const tools=useTools();

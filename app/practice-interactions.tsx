@@ -1,9 +1,11 @@
 "use client";
 import { useState } from "react";
 import { saveIntention, toggleKit, useKit } from "./kit-store";
+import { SavedLink } from "./tool-card";
 import { useTools } from "./toolkit-context";
+import { PracticeLog } from "./progress/practice-log";
 
-export function ScriptActions({script,index}:{script:string;index:number}) {
+export function ScriptActions({script,index,showSavedLink=true}:{script:string;index:number;showSavedLink?:boolean}) {
  const tools=useTools();
  const {scripts}=useKit();
  const [status,setStatus]=useState("");
@@ -16,6 +18,7 @@ export function ScriptActions({script,index}:{script:string;index:number}) {
  return <div className="script-actions">
   <button className="action-secondary" onClick={copy}>Copy phrase</button>
   <button className="action-secondary" aria-pressed={scripts.includes(index)} onClick={()=>toggleKit("scripts",index,tools)}>{scripts.includes(index)?"Remove saved phrase":"Save phrase"}</button>
+  {showSavedLink&&scripts.includes(index)&&<SavedLink className="text-button"/>}
   <span role="status" className="muted">{status}</span>
  </div>;
 }
@@ -33,9 +36,10 @@ export function ScenarioPractice({scenario,alternative,before,script,index}:{sce
  </section>;
 }
 
-export function GuidedPractice({steps,reflection}:{steps:string[];reflection:string}) {
+export function GuidedPractice({toolkitId,steps,reflection}:{toolkitId:string;steps:string[];reflection:string}) {
  const [done,setDone]=useState<number[]>([]);
  const [note,setNote]=useState("");
+ function clear(){setDone([]);setNote("");}
  return <div className="guided-practice">
   <fieldset><legend className="sr-only">Mark each exercise step complete</legend>
    {steps.map((s,i)=><label key={s}><input type="checkbox" checked={done.includes(i)} onChange={()=>setDone(prev=>prev.includes(i)?prev.filter(n=>n!==i):[...prev,i])}/><span>{s}</span></label>)}
@@ -44,7 +48,8 @@ export function GuidedPractice({steps,reflection}:{steps:string[];reflection:str
   <label className="reflection-label" htmlFor="reflection">Reflect on the exercise</label>
   <p id="reflection-prompt">{reflection}</p>
   <textarea id="reflection" aria-describedby="reflection-prompt" value={note} onChange={e=>setNote(e.target.value)} placeholder="Write a private note for this session" rows={3}/>
-  {(done.length>0||note)&&<button className="text-button" onClick={()=>{setDone([]);setNote("");}}>Reset exercise</button>}
+  {(done.length>0||note)&&<button className="text-button" onClick={clear}>Reset exercise</button>}
+  <PracticeLog toolkitId={toolkitId} kind="exercise" onRestart={clear}/>
  </div>;
 }
 

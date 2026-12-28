@@ -3,8 +3,7 @@ import Link from "next/link";
 import { JsonLd } from "./json-ld";
 import { absoluteUrl, hasSiteUrl, homeTitle, siteDescription, siteName } from "./seo";
 import { getToolkitContent } from "./toolkit-content";
-import { Icon } from "./icons";
-import { toolIcon } from "./toolkit-model";
+import { SavedLink, ToolCard } from "./tool-card";
 
 export const metadata:Metadata={
  ...(hasSiteUrl?{alternates:{canonical:"/"}}:{}),
@@ -27,11 +26,8 @@ export default async function Home() {
    <div className="eyebrow-pill"><span className="lime-dot"/>Practical library</div>
    <h2>Featured toolkits</h2>
    <p className="section-lead">A few places to start. Explore the full library for more situations.</p>
-   <div className="tool-directory">{featured.map(t=><Link href={"/toolkit/"+t.slug} className="surface directory-card" key={t.slug}>
-    <span className="round-icon"><Icon name={toolIcon(t)}/></span><h3>{t.title}</h3><p>{t.description}</p>
-    <span className="directory-meta"><span className="mono">{t.minutes} min</span><span>Explore toolkit <Icon name="arrow"/></span></span>
-   </Link>)}</div>
-   <p className="kit-page-action"><Link className="action-secondary" href="/tools">View all tools</Link></p>
+   <div className="tool-directory">{featured.map(t=><ToolCard key={t.slug} tool={t}/>)}</div>
+   <div className="kit-page-action panel-actions"><Link className="action-secondary" href="/tools">View all tools</Link><SavedLink/></div>
   </section>
  </main>;
 }

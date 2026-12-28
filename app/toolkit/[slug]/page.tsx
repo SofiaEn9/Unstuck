@@ -8,6 +8,7 @@ import { Icon } from "../../icons";
 import { toolIcon } from "../../toolkit-model";
 import { SaveToolButton } from "../../kit-panel";
 import { GuidedPractice, ScenarioPractice } from "../../practice-interactions";
+import { PracticeLog } from "../../progress/practice-log";
 
 type Props={params:Promise<{slug:string}>};
 export async function generateMetadata({params}:Props):Promise<Metadata>{
@@ -47,8 +48,12 @@ export default async function ToolkitPage({params}:Props) {
     </section>
     <ScenarioPractice key={slug} scenario={tool.scenario} alternative={example.alternative} before={example.before} script={tool.script} index={index}/>
     <section id="exercise" className="surface content-panel"><div className="eyebrow-pill"><span className="lime-dot"/>Try it now</div><h2>{tool.activity}</h2>
-     <p className="mono"><Icon name="clock"/> {tool.minutes} min</p><GuidedPractice key={slug} steps={tool.steps} reflection={example.reflection}/>
+     <p className="mono"><Icon name="clock"/> {tool.minutes} min</p><GuidedPractice key={slug} toolkitId={tool.id} steps={tool.steps} reflection={example.reflection}/>
      <p className="tool-takeaway"><strong>Key takeaway</strong> {tool.takeaway}</p>
+    </section>
+    <section className="surface content-panel"><div className="eyebrow-pill"><span className="lime-dot"/>Take it to work</div><h2>Tried this in a real situation?</h2>
+     <p>Skills grow when you use them. Record the moments you put this toolkit into practice.</p>
+     <PracticeLog key={slug} toolkitId={tool.id} kind="at_work"/>
     </section>
    </div>
   </div>

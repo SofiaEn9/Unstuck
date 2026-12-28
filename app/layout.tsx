@@ -11,6 +11,8 @@ import { SiteFooter } from "./site-footer";
 import { AmbientOrbs } from "./ambient-orbs";
 import { NewsletterForm } from "./newsletter-form";
 import { LiveAnnouncements } from "./live-announcements";
+import { KitSync } from "./kit-sync";
+import type { SavedItem } from "./kit-store";
 import { getToolkitContent } from "./toolkit-content";
 import { ToolkitProvider } from "./toolkit-context";
 import { homeTitle, siteDescription, siteName, siteUrl } from "./seo";
@@ -37,9 +39,14 @@ export default async function RootLayout({
   ] = await Promise.all([getToolkitContent(), supabase.auth.getUser()]);
 
   // Fall back to the Google name if the profile cannot be loaded.
-  const { data: profile } = user
-    ? await supabase.from("profiles").select("display_name, roles").eq("id", user.id).maybeSingle()
-    : { data: null };
+  const [{ data: profile }, { data: savedRows }] = user
+    ? await Promise.all([
+        supabase.from("profiles").select("display_name, roles, save_progress").eq("id", user.id).maybeSingle(),
+        supabase.from("saved_items").select("toolkit_id, kind").eq("user_id", user.id).order("created_at"),
+      ])
+    : [{ data: null }, { data: null }];
+  const savedItems: SavedItem[] | null =
+    savedRows?.map((row) => ({ toolkitId: row.toolkit_id, kind: row.kind })) ?? null;
 
   const rawName =
     profile?.display_name ??
@@ -62,8 +69,9 @@ export default async function RootLayout({
   return (
     <html lang="en">
       <body suppressHydrationWarning>
-        <ProfileProvider profile={account ? { ...account, subscribed } : null}>
+        <ProfileProvider profile={account ? { ...account, subscribed, saveProgress: profile?.save_progress ?? false } : null}>
         <ToolkitProvider tools={tools}>
+          <KitSync items={savedItems} />
           <div className="site-shell">
             <AmbientOrbs />
             <SiteHeader

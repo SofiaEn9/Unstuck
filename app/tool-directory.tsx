@@ -1,10 +1,9 @@
 "use client";
 import { useState } from "react";
-import Link from "next/link";
 import type { Tool } from "./toolkit-data";
 import { useTools } from "./toolkit-context";
 import { Icon } from "./icons";
-import { toolIcon } from "./toolkit-model";
+import { SavedLink, ToolCard } from "./tool-card";
 import { searchToolkits } from "./toolkit-search";
 
 const groups=[
@@ -27,11 +26,8 @@ export function ToolDirectory() {
    {["All tools",...groups.map(g=>g.label)].map(label=><button key={label} className={"chip"+(category===label?" selected":"")} aria-pressed={category===label} onClick={()=>setCategory(label)}>{label}</button>)}
   </div>
   <p className="mono" role="status">{visible.length} {visible.length===1?"toolkit":"toolkits"}</p>
+  <p className="saved-link-row"><SavedLink/></p>
   {!visible.length&&<p className="muted">No matching tools. Try another search or category.</p>}
-  <div className="tool-directory">{visible.map(t=><Link key={t.slug} href={"/toolkit/"+t.slug} className="surface directory-card">
-   <span className="round-icon"><Icon name={toolIcon(t)}/></span>
-   <h3>{t.title}</h3><p>{t.description}</p>
-   <span className="directory-meta"><span className="mono">{t.minutes} min</span><span>Explore toolkit <Icon name="arrow"/></span></span>
-  </Link>)}</div>
+  <div className="tool-directory">{visible.map(t=><ToolCard key={t.slug} tool={t}/>)}</div>
  </section>;
 }

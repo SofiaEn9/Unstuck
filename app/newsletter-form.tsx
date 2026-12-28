@@ -21,7 +21,7 @@ export function NewsletterForm(){
    setStatus("error");setMessage(error instanceof TypeError?"Couldn’t connect. Please try again.":error instanceof Error?error.message:"Something went wrong. Please try again.");
   }
  }
- if(pathname==="/settings"||pathname==="/admin"||pathname.startsWith("/admin/"))return null;
+ if(pathname==="/settings"||pathname==="/progress"||pathname==="/admin"||pathname.startsWith("/admin/"))return null;
  return <section className="newsletter surface" aria-labelledby="newsletter-title">
   <div className="newsletter-intro"><div className="eyebrow-pill"><span className="lime-dot"/>Newsletter</div>
    <h2 id="newsletter-title">A little Unstuck in your inbox.</h2>

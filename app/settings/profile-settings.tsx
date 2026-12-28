@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useEffect, useRef, useState, type FormEvent } from "react";
 import { useProfileDetails } from "./profile-context";
 import { unsubscribeFromProfile } from "./newsletter-actions";
@@ -79,6 +80,7 @@ export function ProfileSettings() {
     </label>
     {subscribed === true && <small>Uncheck this box to unsubscribe.</small>}
     {updating && <p role="status">Unsubscribing…</p>}
+    {profile && <p>Saving your progress is {profile.saveProgress ? "on" : "off"}. <Link className="progress-settings-link" href="/progress#your-data">Manage saved progress</Link></p>}
     <p role="status">{newsletterStatus}</p>
     <p role="status">{status}</p>
   </section>;

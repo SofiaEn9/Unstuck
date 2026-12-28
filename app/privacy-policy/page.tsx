@@ -5,29 +5,50 @@ import { LegalPage } from "../legal-page";
 
 export const metadata: Metadata = pageMetadata({
   title: "Privacy Policy",
-  description: "Read how Unstuck handles saved toolkit preferences, check-in selections and newsletter information, and learn about your choices.",
+  description: "Read how Unstuck handles saved toolkit preferences, saved progress, accounts and newsletter information, and learn about your choices.",
   path: "/privacy-policy",
 });
 
 export default function PrivacyPolicy() {
  return <LegalPage title="Privacy Policy" path="/privacy-policy">
   <p className="legal-lead">This notice explains how the Unstuck toolkit handles information when you use the site.</p>
-  <section><h2>Information you choose to save</h2>
-   <p>Your saved toolkits, phrases, intention and daily checklist selections are stored in your browser’s local storage under the key <code>unstuck-kit</code>. They help restore your kit when you return on the same browser and device.</p>
-   <p>Exercise reflections stay in the current page session and are cleared when you leave or reset the exercise.</p>
-   <p>Selections in the mood picker and recommendation questions are used to show suggestions during your visit. The app does not save those answers to local storage or send them to a database.</p>
+  <section><h2>Information kept in your browser</h2>
+   <p>Your intention and daily checklist selections are stored in your browser’s local storage under the key <code>unstuck-kit</code>. If you are not logged in, the toolkits and phrases you save are stored there too. They help restore your kit when you return on the same browser and device.</p>
+   <p>If you choose “Not now” when offered to save your progress, or turn saving off, your browser remembers that choice under the key <code>unstuck-progress-offer</code>.</p>
+   <p>Exercise reflections stay in the current page session and are cleared when you leave or reset the exercise. They are not saved to your account.</p>
+   <p>Check-in answers are used to show suggestions during your visit. They are not saved unless you are logged in and have turned on saving, as described below.</p>
+  </section>
+  <section><h2>Your account</h2>
+   <p>You can use Unstuck without an account. If you log in with Google, Unstuck receives and stores basic profile information from Google, such as your name, email address and profile picture link. Unstuck also stores the name you choose to display, your account role and when your account was created.</p>
+   <p>To ask for your account to be deleted, contact the operator of the hosted site. Deleting your account also deletes your saved items and progress.</p>
+  </section>
+  <section id="saved-items"><h2>Saved toolkits and phrases</h2>
+   <p>When you are logged in, the toolkits and phrases you save are stored in your account with the time you saved them, so you can find them on other devices. Anything you saved in this browser before logging in moves to your account when you log in.</p>
+   <p>You can remove saved items at any time in My Kit or on <Link href="/progress#saved">My Progress</Link>. Other users cannot see them.</p>
+  </section>
+  <section id="saved-progress"><h2>Saved progress</h2>
+   <p>Saving your progress is optional and off until you turn it on. While it is on, Unstuck stores the following in your account:</p>
+   <ul>
+    <li><strong>Check-ins:</strong> your chosen headspace, situation and available time, and the toolkit suggested to you.</li>
+    <li><strong>Practice:</strong> the exercises you finish, the times you say you used a toolkit at work, and your answers to “Did this help?”.</li>
+    <li><strong>Dates:</strong> the day and time each entry was saved.</li>
+   </ul>
+   <p>Your headspace can say something personal about how you are feeling, so please turn saving on only if you are comfortable with this being stored.</p>
+   <p>Your entries are shown only to you on <Link href="/progress">My Progress</Link>. Other users cannot see them, and they do not appear in the site’s admin pages. People who operate the site’s database could technically access them there.</p>
+   <p>On My Progress you can turn saving off, delete single entries or delete all of them. Turning saving off keeps past entries until you delete them. Deleted entries cannot be restored from the app, although database backups, where the operator uses them, may keep a copy for longer.</p>
   </section>
   <section><h2>How information is used</h2>
-   <p>The app uses your selections to display relevant activities and keep your saved kit available. The current app does not include account registration, advertising trackers or analytics integrations.</p>
+   <p>The app uses your selections to display relevant activities and keep your saved kit available. If you save your progress, it uses your entries to show your history, what helps you and the skills you are building. The current app does not include advertising trackers or analytics integrations.</p>
   </section>
   <section><h2>Newsletter subscriptions</h2>
-   <p>When you subscribe, Unstuck stores your first name, email address and subscription time on the server to maintain the newsletter list. For removal requests, contact the operator of the hosted site.</p>
+   <p>When you subscribe, Unstuck stores your first name, email address and subscription time on the server to maintain the newsletter list. If you are logged in with the same email address, you can unsubscribe in <Link href="/settings">Profile Settings</Link>. For other removal requests, contact the operator of the hosted site.</p>
   </section>
-  <section><h2>Hosting</h2>
+  <section><h2>Service providers</h2>
+   <p>Unstuck uses Supabase to handle login and store account, saved item, progress and newsletter information, and Google to log you in. Their own privacy notices explain how they handle information.</p>
    <p>When you request a page, the server or hosting provider may process technical information such as your IP address and browser details to deliver and secure the site. Logging and retention depend on the hosting configuration.</p>
   </section>
   <section><h2>Storage and your choices</h2>
-   <p>Browser storage remains until you remove it or your browser clears it. You can remove individual saved tools in My Saved Kit or clear this site’s data in your browser settings to remove the saved kit and checklist.</p>
+   <p>Browser storage remains until you remove it or your browser clears it. You can remove individual saved tools in My Saved Kit or clear this site’s data in your browser settings to remove what is stored there. This does not delete items or progress saved to your account, which you can remove on My Progress.</p>
    <p>See <Link href="/cookies">Cookies</Link> for details about browser storage and controls.</p>
   </section>
   <section><h2>Questions about privacy</h2>

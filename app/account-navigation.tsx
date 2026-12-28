@@ -60,6 +60,7 @@ export function AccountNavigation({ account, onLogin, onLogout }: AccountNavigat
         <strong>{displayName}</strong>
         {account.email && <span className="account-email">{account.email}</span>}
       </div>
+      <Link href="/progress" onClick={() => { if (menu.current) menu.current.open = false; }}>My progress</Link>
       <Link href="/settings" onClick={() => { if (menu.current) menu.current.open = false; }}>Profile settings</Link>
       {account.isAdmin && <Link href="/admin/toolkits" onClick={() => { if (menu.current) menu.current.open = false; }}>Admin</Link>}
       <button type="button" disabled={!onLogout} onClick={() => { if (menu.current) menu.current.open = false; onLogout?.(); }}>Log out</button>
