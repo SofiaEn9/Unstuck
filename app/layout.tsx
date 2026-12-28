@@ -28,11 +28,13 @@ export const metadata: Metadata = {
 export default async function RootLayout({
   children,
 }: Readonly<{ children: React.ReactNode }>) {
-  const { tools } = await getToolkitContent();
   const supabase = await createClient();
-  const {
-    data: { user },
-  } = await supabase.auth.getUser();
+  const [
+    { tools },
+    {
+      data: { user },
+    },
+  ] = await Promise.all([getToolkitContent(), supabase.auth.getUser()]);
 
   // Fall back to the Google name if the profile cannot be loaded.
   const { data: profile } = user

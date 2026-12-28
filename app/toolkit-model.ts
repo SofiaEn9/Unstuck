@@ -1,3 +1,4 @@
+export const toolkitCacheTag = "toolkit-content";
 export const toolkitIcons = ["feedback", "meeting", "reset", "stress", "conversation", "boundary", "priority", "help", "confidence", "recovery", "compass"] as const;
 export type ToolkitIcon = typeof toolkitIcons[number];
 export const toolkitCategories = ["Communication", "Planning & delivery", "Focus & wellbeing"] as const;

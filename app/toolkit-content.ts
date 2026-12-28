@@ -1,8 +1,10 @@
 import { cache } from "react";
+import { unstable_cache } from "next/cache";
 import { unstable_rethrow } from "next/navigation";
 import type { Tool } from "./toolkit-data";
 import {
   isToolkitIcon,
+  toolkitCacheTag,
   toolkitCategories,
   type ToolkitCategory,
   type ToolkitIcon,
@@ -102,9 +104,18 @@ async function loadToolkitContent() {
   return { tools, practiceExamples };
 }
 
+// Keep one complete copy between visits so pages do not wait for the database.
+// Admin edits clear it right away. Changes made in Supabase itself show up
+// after about five minutes.
+const loadCachedToolkitContent = unstable_cache(
+  loadToolkitContent,
+  [toolkitCacheTag],
+  { tags: [toolkitCacheTag], revalidate: 300 },
+);
+
 export const getToolkitContent = cache(async () => {
   try {
-    return await loadToolkitContent();
+    return await loadCachedToolkitContent();
   } catch (error) {
     if (
       process.env.NODE_ENV !== "development" ||

@@ -1,6 +1,7 @@
+import { revalidateTag } from "next/cache";
 import { isCurrentUserAdmin, sameOrigin } from "../../../admin-access";
 import { listManagedToolkits, manageToolkit, ToolkitStoreError } from "../../../admin-toolkit-store";
-import { isToolkitIcon, toolkitCategories, type ToolkitDraft } from "../../../toolkit-model";
+import { isToolkitIcon, toolkitCacheTag, toolkitCategories, type ToolkitDraft } from "../../../toolkit-model";
 
 const headers = { "Cache-Control": "no-store" };
 function reply(body: object, status = 200) { return Response.json(body, { status, headers }); }
@@ -43,7 +44,12 @@ async function mutate(request: Request, action: "create" | "update" | "delete") 
   if (action !== "create") id = text(body.id, 100);
   if (action !== "delete") tool = parseDraft(body.tool);
  } catch { return reply({ error: "Check all required fields, URL slug, category, icon, steps and tips." }, 400); }
- try { return reply({ id: await manageToolkit(action, id, tool) }); } catch (error) { return failure(error); }
+ try {
+  const savedId = await manageToolkit(action, id, tool);
+  // Show the change on the site from the next visit.
+  revalidateTag(toolkitCacheTag, { expire: 0 });
+  return reply({ id: savedId });
+ } catch (error) { return failure(error); }
 }
 export async function POST(request: Request) { return mutate(request, "create"); }
 export async function PATCH(request: Request) { return mutate(request, "update"); }
