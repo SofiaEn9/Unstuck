@@ -8,6 +8,7 @@ import "./admin-newsletter.css";
 import "./tool-search.css";
 import { SiteHeader } from "./site-header";
 import { SiteFooter } from "./site-footer";
+import { Analytics } from "./analytics";
 import { AmbientOrbs } from "./ambient-orbs";
 import { NewsletterForm } from "./newsletter-form";
 import { LiveAnnouncements } from "./live-announcements";
@@ -87,6 +88,7 @@ export default async function RootLayout({
           </div>
         </ToolkitProvider>
         </ProfileProvider>
+        <Analytics />
       </body>
     </html>
   );
