@@ -6,7 +6,14 @@ import { readCheckInReply, readToDoReply, type CheckInReply, type CheckInRequest
 const model = "gemini-3.5-flash-lite";
 const endpoint = "https://generativelanguage.googleapis.com/v1beta/interactions";
 
-export class HelperBusyError extends Error {}
+// "tomorrow" means the daily limit is used up for everyone.
+export type BusyUntil = "minute" | "tomorrow" | "later";
+export class HelperBusyError extends Error {
+  constructor(readonly until: BusyUntil) { super(`Gemini is busy (try again: ${until}).`); }
+}
+const busyCodes: Record<string, BusyUntil> = {
+  quota_exceeded: "tomorrow", rate_limit_exceeded: "minute", too_many_requests: "minute", service_unavailable: "minute",
+};
 
 const supportRule = `- "support": they mention self-harm, suicide, abuse, violence, threats, harassment, a medical emergency or being unsafe. This matters more than anything else. The website shows its own message.`;
 const sharedRules = `- Do not diagnose, and do not give medical, psychological, legal or financial advice.
@@ -113,10 +120,10 @@ async function askGemini(instructions: string, input: string, schema: Schema, ap
     redirect: "error",
     signal: AbortSignal.timeout(20_000),
   });
-  if (response.status === 429 || response.status === 503) throw new HelperBusyError(`Gemini is busy (${response.status}).`);
   // Only the status and error code are kept, so nothing the person wrote reaches the logs.
   if (!response.ok) {
     const code = await response.json().then(body => body?.error?.code ?? body?.error?.status, () => "");
+    if (response.status === 429 || response.status === 503) throw new HelperBusyError(busyCodes[code] ?? "later");
     throw new Error(`Gemini request failed (${response.status} ${code ?? ""}).`);
   }
   const result: { status?: string; steps?: { type: string; content?: { type: string; text?: string }[] }[] } = await response.json();

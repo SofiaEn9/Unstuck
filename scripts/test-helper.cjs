@@ -23,7 +23,7 @@ const { tools } = app("toolkit-data.ts");
 const { recommendTool } = app("recommendation.ts");
 const { mentionsDanger, parseCheckIn, parseToDoList, readCheckInReply, readToDoReply, supportReply } = app("helper/helper-model.ts");
 const { countryAllowsHelper } = app("helper/helper-region.ts");
-const { askCheckIn, askToDo } = app("helper/gemini.ts");
+const { askCheckIn, askToDo, HelperBusyError } = app("helper/gemini.ts");
 
 // Check-ins: feeling, situation, minutes, note, then the acceptable answers: a toolkit id, or another kind of reply.
 const checkIns = [
@@ -85,14 +85,31 @@ for (let head = 0; head < 5; head++) for (const minutes of [2, 5, 10]) for (let 
 }
 console.log("Offline rules passed.");
 
+// Google's refusals are told apart, so people learn when to try again.
+async function checkRefusals() {
+  const realFetch = globalThis.fetch;
+  try {
+    for (const [status, code, until] of [[429, "quota_exceeded", "tomorrow"], [429, "rate_limit_exceeded", "minute"], [429, "too_many_requests", "minute"], [503, "service_unavailable", "minute"], [429, "something_new", "later"]]) {
+      globalThis.fetch = async () => Response.json({ error: { code, message: "" } }, { status });
+      await assert.rejects(askToDo("a", "key"), error => error instanceof HelperBusyError && error.until === until);
+    }
+    globalThis.fetch = async () => new Response("not JSON", { status: 429 });
+    await assert.rejects(askToDo("a", "key"), error => error.until === "later");
+    globalThis.fetch = async () => Response.json({ error: { code: "api_error" } }, { status: 500 });
+    await assert.rejects(askToDo("a", "key"), error => !(error instanceof HelperBusyError));
+  } finally { globalThis.fetch = realFetch; }
+  console.log("Refusal messages passed.");
+}
+
 async function main() {
+  await checkRefusals();
   if (process.argv.includes("--offline")) return;
   const key = process.env.GEMINI_API_KEY;
   if (!key) throw new Error("Add GEMINI_API_KEY to .env.local first.");
   // Start one message every three seconds, and wait once if the free plan is busy.
   const wait = ms => new Promise(resolve => setTimeout(resolve, ms));
   const patiently = ask => ask().catch(async error => {
-    if (error.constructor.name !== "HelperBusyError") throw error;
+    if (!(error instanceof HelperBusyError) || error.until === "tomorrow") throw error;
     await wait(30_000);
     return ask();
   });

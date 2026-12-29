@@ -30,6 +30,7 @@ function CheckInWithTools({showHelper}:{showHelper:boolean}) {
  const [note,setNote]=useState("");
  const [reply,setReply]=useState<CheckInReply|null>(null);
  const [problem,setProblem]=useState("");
+ const [canRetry,setCanRetry]=useState(true);
  const [pending,setPending]=useState(false);
  // Ignore an answer that arrives after the user has moved on.
  const attempt=useRef(0);
@@ -64,7 +65,7 @@ function CheckInWithTools({showHelper}:{showHelper:boolean}) {
   const answer=await askHelper<CheckInReply>("check-in",{headspace:headspaces[head??0].key,situationId:selected.id,minutes,note});
   if(current!==attempt.current)return;
   setPending(false);
-  if("error" in answer){finish(null,answer.error);return;}
+  if("error" in answer){setCanRetry(!answer.tomorrow);finish(null,answer.error);return;}
   finish(answer.reply,"");
  }
  function finish(answer:CheckInReply|null,error:string) {
@@ -117,7 +118,7 @@ function CheckInWithTools({showHelper}:{showHelper:boolean}) {
    <ol className="result-steps">{(result.minutes>minutes?result.steps.slice(0,1):result.steps).map(s=><li key={s}>{s}</li>)}</ol></>}
    <div className="panel-actions"><Link className="action-primary" href={"/toolkit/"+result.slug}>Open toolkit</Link><button className="action-secondary" aria-pressed={saved.includes(toolIndex)} onClick={()=>{
     toggleKit("saved",toolIndex,tools);
-   }}>{saved.includes(toolIndex)?"Remove from saved":"Save this toolkit"}</button>{saved.includes(toolIndex)&&<SavedLink className="text-button"/>}{problem&&<button className="text-button" onClick={tryAgain}>Try the AI again</button>}<button className="text-button" onClick={restart}>Start over</button></div>
+   }}>{saved.includes(toolIndex)?"Remove from saved":"Save this toolkit"}</button>{saved.includes(toolIndex)&&<SavedLink className="text-button"/>}{problem&&canRetry&&<button className="text-button" onClick={tryAgain}>Try the AI again</button>}<button className="text-button" onClick={restart}>Start over</button></div>
    {suggestion&&<p className="helper-note">Suggested by AI, which can make mistakes.</p>}
    <SaveProgressStatus progress={progress}/>
    {result.id!==selected.id&&<Link className="text-button alternative-link" href={"/toolkit/"+selected.slug}>Open {selected.title.toLowerCase()} instead</Link>}

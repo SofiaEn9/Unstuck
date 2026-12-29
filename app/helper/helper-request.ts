@@ -1,10 +1,17 @@
 import { sameOrigin } from "../admin-access";
 import { createClient } from "../../lib/supabase/server";
-import { HelperBusyError } from "./gemini";
+import { HelperBusyError, type BusyUntil } from "./gemini";
 import { canUseHelper, helperAllowedHere } from "./helper-access";
 import { mentionsDanger, supportReply } from "./helper-model";
 
-const fail = (error: string, status: number) => Response.json({ error }, { status });
+// `tomorrow` tells the page that trying again today will not help.
+const fail = (error: string, status: number, tomorrow = false) => Response.json({ error, tomorrow }, { status });
+
+const busyMessages: Record<BusyUntil, string> = {
+  minute: "Our AI is catching its breath. Please try again in a minute.",
+  tomorrow: "Our AI needs some rest. Please try again tomorrow.",
+  later: "Our AI needs a short rest. Please try again later.",
+};
 
 // The checks every AI feature shares: location, login, a readable message, safety and the daily limit.
 export async function answerWithHelper<T>(request: Request, { parse, written, ask }: {
@@ -23,11 +30,11 @@ export async function answerWithHelper<T>(request: Request, { parse, written, as
     const supabase = await createClient();
     const { data: allowed, error } = await supabase.rpc("use_helper_message");
     if (error) throw new Error(`Could not count the helper message (${error.code}).`);
-    if (!allowed) return fail("You’ve reached today’s AI limit.", 429);
+    if (!allowed) return fail("You’ve used all your AI suggestions for today. They’ll be back tomorrow.", 429, true);
     return Response.json(await ask(input, process.env.GEMINI_API_KEY!));
   } catch (error) {
     console.error("Helper:", error instanceof Error ? error.message : "unknown error");
-    if (error instanceof HelperBusyError) return fail("The AI helper is busy right now.", 503);
+    if (error instanceof HelperBusyError) return fail(busyMessages[error.until], 503, error.until === "tomorrow");
     return fail("The AI helper couldn’t answer.", 502);
   }
 }
