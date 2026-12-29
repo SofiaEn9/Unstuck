@@ -4,6 +4,7 @@ import { notFound } from "next/navigation";
 import { Icon } from "../../icons";
 import { JsonLd } from "../../json-ld";
 import { absoluteUrl, breadcrumbList, pageMetadata, siteName } from "../../seo";
+import { ShareLinks } from "../../share-links";
 import { getToolkitContent } from "../../toolkit-content";
 import { GuideLinks } from "../guide-links";
 import { findGuide, guides, type GuideBlock } from "../guides-content";
@@ -15,7 +16,7 @@ const dateFormat = new Intl.DateTimeFormat("en-US", { dateStyle: "long", timeZon
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const guide = findGuide((await params).slug);
   if (!guide) return { title: "Guide not found | Unstuck" };
-  return pageMetadata({ title: guide.searchTitle, description: guide.description, path: "/guides/" + guide.slug });
+  return pageMetadata({ title: guide.searchTitle, description: guide.description, path: "/guides/" + guide.slug, imageAlt: `Unstuck workday guide: ${guide.title}` });
 }
 
 function Block({ block }: { block: GuideBlock }) {
@@ -66,6 +67,7 @@ export default async function GuidePage({ params }: Props) {
         <ul>{guide.sources.map(source => <li key={source.href}><a href={source.href}>{source.label}</a></li>)}</ul>
       </section>}
     </article>
+    <ShareLinks url={absoluteUrl(path)} title={guide.title} heading="Share this guide"/>
     {toolkits.length > 0 && <section className="library-section"><h2>Toolkits that can help</h2>
       <div className="related-cards">{toolkits.map(tool => <Link href={"/toolkit/" + tool.slug} className="surface mini-card" key={tool.slug}><span className="lime-arrow"><Icon name="arrow"/></span><h3>{tool.title}</h3><p>{tool.description}</p></Link>)}</div>
     </section>}

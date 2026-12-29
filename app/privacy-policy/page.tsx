@@ -62,6 +62,10 @@ export default function PrivacyPolicy() {
    <p>When you play a video, your browser connects to YouTube and Google. They receive technical information such as your IP address, browser details and the address of the Unstuck site, and may collect information about how you use the player. Unstuck uses YouTube’s privacy-enhanced player, but YouTube may still store information in your browser. Google’s <a href="https://policies.google.com/privacy">Privacy Policy</a> explains how it handles information.</p>
    <p>Unstuck does not record which videos you play.</p>
   </section>
+  <section id="sharing"><h2>Sharing pages</h2>
+   <p>Pages include links for sharing on LinkedIn, on WhatsApp or by email. They are ordinary links, so Unstuck does not contact these services until you choose one. The service you choose receives the page’s address, sometimes its title, and technical information such as your IP address and browser details.</p>
+   <p>Only the public page is shared. Your check-in answers, notes, saved items and progress are never included. Unstuck does not record what you share.</p>
+  </section>
   <section><h2>Newsletter subscriptions</h2>
    <p>When you subscribe, Unstuck stores your first name, email address and subscription time on the server to maintain the newsletter list. If you are logged in with the same email address, you can unsubscribe in <Link href="/settings">Profile Settings</Link>. For other removal requests, contact the operator of the hosted site.</p>
   </section>

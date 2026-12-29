@@ -16,7 +16,7 @@ export type Guide = {
   description: string;
   summary: string;
   icon: IconName;
-  art: "focus" | "reset" | "communication" | "planning";
+  art: "focus" | "sound" | "reset" | "communication" | "planning";
   /** Dates are YYYY-MM-DD. Change `updated` when the advice changes. */
   published: string;
   updated: string;
@@ -102,7 +102,7 @@ export const guides: Guide[] = [
     description: "Brown noise is steady and good for covering chatter. Rain feels more natural. Compare the two, see what research shows, and play both for free.",
     summary: "One covers chatter, the other feels more natural. See which suits your workspace.",
     icon: "noise",
-    art: "focus",
+    art: "sound",
     published: "2026-12-29",
     updated: "2026-12-29",
     answer: "Try brown noise if voices or office sounds keep pulling you away, because it’s deep and even. Try rain if a constant hum bothers you and you’d like something more natural. If you already focus well in silence, you may not need either.",

@@ -3,6 +3,7 @@ import { notFound } from "next/navigation";
 import type { Metadata } from "next";
 import { JsonLd } from "../../json-ld";
 import { absoluteUrl, breadcrumbList, pageMetadata, siteName } from "../../seo";
+import { ShareLinks } from "../../share-links";
 import { getToolkitContent } from "../../toolkit-content";
 import { GuideLinks } from "../../guides/guide-links";
 import { guides } from "../../guides/guides-content";
@@ -26,6 +27,7 @@ export async function generateMetadata({params}:Props):Promise<Metadata>{
   title:`${tool.title}: Tips & ${tool.minutes}-Minute Exercise`,
   description:detailed.length<=160?detailed:tool.description,
   path:"/toolkit/"+tool.slug,
+  imageAlt:`Unstuck toolkit: ${tool.title}, a ${tool.minutes}-minute guided exercise`,
  });
 }
 export default async function ToolkitPage({params}:Props) {
@@ -64,6 +66,7 @@ export default async function ToolkitPage({params}:Props) {
     </section>
    </div>
   </div>
+  <ShareLinks url={absoluteUrl("/toolkit/"+tool.slug)} title={tool.title} heading="Share this toolkit"/>
   <section className="library-section"><h2>Related toolkits</h2><div className="related-cards">{relatedTools(tools,tool).map(t=><Link href={"/toolkit/"+t.slug} className="surface mini-card" key={t.slug}><span className="lime-arrow"><Icon name="arrow"/></span><h3>{t.title}</h3><p>{t.description}</p></Link>)}</div><p className="kit-page-action"><Link className="action-secondary" href="/tools">View all tools</Link></p></section>
   <GuideLinks guides={guides.filter(guide=>guide.toolkitIds.includes(tool.id))}/>
  </main>;

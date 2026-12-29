@@ -476,3 +476,7 @@ a.surface:hover{border-color:#aaa1cf;box-shadow:0 12px 32px -15px #3c2f8f40,inse
 .video-length{margin-left:4px;color:var(--muted)}
 .content-panel .video-note{margin-top:12px;font-size:14px}
 .video-note a{color:var(--primary);text-decoration:underline;text-underline-offset:3px}
+.share-links{margin-top:64px;text-align:center}
+.share-links h2{font-size:20px;font-weight:600}
+.share-links ul{list-style:none;margin:14px 0 0;padding:0;display:flex;flex-wrap:wrap;justify-content:center;gap:9px}
+.share-links svg{width:18px;height:18px;flex:none}

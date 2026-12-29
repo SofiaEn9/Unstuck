@@ -4,6 +4,7 @@ import { JsonLd } from "../json-ld";
 import { absoluteUrl, pageMetadata } from "../seo";
 import { getToolkitContent } from "../toolkit-content";
 import { Icon } from "../icons";
+import { ShareLinks } from "../share-links";
 import { ToolDirectory } from "../tool-directory";
 
 export const metadata: Metadata = pageMetadata({
@@ -25,5 +26,6 @@ export default async function ToolsPage(){
   </section>
   <ToolDirectory/>
   <Link href="/focus" className="surface mini-card focus-link-card"><span className="round-icon"><Icon name="clock"/></span><span><strong>Need to concentrate?</strong><span className="muted">Open the focus timer with ambient sounds.</span></span><span className="lime-arrow"><Icon name="arrow"/></span></Link>
+  <ShareLinks url={absoluteUrl("/tools")} title="Practical workday tools" heading="Share these tools"/>
  </main>;
 }

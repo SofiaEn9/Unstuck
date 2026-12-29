@@ -3,6 +3,7 @@ import Link from "next/link";
 import { Icon } from "../icons";
 import { JsonLd } from "../json-ld";
 import { absoluteUrl, pageMetadata } from "../seo";
+import { ShareLinks } from "../share-links";
 import { guides } from "./guides-content";
 
 export const metadata: Metadata = pageMetadata({
@@ -29,5 +30,6 @@ export default function GuidesPage() {
         <span className="directory-meta" aria-hidden="true"><span/><span>Read guide <Icon name="arrow"/></span></span>
       </article>)}
     </div>
+    <ShareLinks url={absoluteUrl("/guides")} title="Guides for your workday" heading="Share these guides"/>
   </main>;
 }

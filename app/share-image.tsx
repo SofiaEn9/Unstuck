@@ -1,8 +1,9 @@
 import { ImageResponse } from "next/og";
+import type { Tool } from "./toolkit-data";
 
 export const shareSize = { width: 1200, height: 630 };
 
-type Art = "home" | "check" | "rhythm" | "focus" | "reset" | "kit" | "tools" | "profile" | "document" | "admin" | "communication" | "planning" | "wellbeing";
+type Art = "home" | "check" | "rhythm" | "focus" | "reset" | "kit" | "tools" | "profile" | "document" | "admin" | "communication" | "planning" | "wellbeing" | "sound" | "steps" | "bell" | "moon" | "evidence";
 
 const drawings: Record<Art, React.ReactNode> = {
   home: <><circle cx="150" cy="150" r="65"/><path d="M150 52v35m0 126v35M52 150h35m126 0h35"/><path d="m150 105 18 45-18 45-18-45z" fill="#9185c5"/></>,
@@ -18,7 +19,20 @@ const drawings: Record<Art, React.ReactNode> = {
   communication: <><path d="M72 86h133q22 0 22 22v62q0 22-22 22h-69l-36 28v-28H72q-15 0-15-20v-65q0-21 15-21z"/><path d="M91 125h99m-99 29h70"/></>,
   planning: <><rect x="80" y="68" width="140" height="164" rx="18"/><path d="m101 113 10 10 19-22m12 13h52m-93 48 10 10 19-22m12 13h52"/></>,
   wellbeing: <><path d="M150 222q-83-49-83-102 0-35 34-40 29-4 49 27 20-31 49-27 34 5 34 40 0 53-83 102z"/><path d="M94 148h36l15-28 20 52 15-24h30"/></>,
+  sound: <path d="M80 130v40m35-70v100m35-130v160m35-125v90m35-65v40"/>,
+  steps: <path d="M66 222h46v-46h46v-46h46V84h32"/>,
+  bell: <><path d="M150 76q-46 0-46 50v36l-20 32h132l-20-32v-36q0-50-46-50zm0 0V60"/><path d="M132 218q18 18 36 0"/></>,
+  moon: <path d="M222 172A78 78 0 1 1 128 78a62 62 0 0 0 94 94z"/>,
+  evidence: <><circle cx="138" cy="138" r="60"/><path d="m182 182 42 42m-112-84 18 18 36-38"/></>,
 };
+
+// Toolkits that would otherwise share the general picture for their category.
+const toolDrawings: Record<string, Art> = { start: "steps", interruptions: "bell", "switch-off": "moon", "self-doubt": "evidence" };
+
+export function toolArt(tool?: Tool): Art {
+  if (tool && Object.hasOwn(toolDrawings, tool.id)) return toolDrawings[tool.id];
+  return tool?.category === "Communication" ? "communication" : tool?.category === "Planning & delivery" ? "planning" : "wellbeing";
+}
 
 // Shortens long text at a word boundary so it always fits the image.
 function shorten(text: string, limit: number) {

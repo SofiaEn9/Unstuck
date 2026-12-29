@@ -1,10 +1,11 @@
 "use client";
 import { CheckInPanel } from "../check-in-panel";
 import { Icon } from "../icons";
+import type { ReactNode } from "react";
 import Link from "next/link";
 import { useTools } from "../toolkit-context";
 
-export function CheckInScreen({showHelper}:{showHelper:boolean}) {
+export function CheckInScreen({showHelper,children}:{showHelper:boolean;children?:ReactNode}) {
  const resetTool=useTools().find(tool=>tool.id==="reset");
  return <main className="site-width inner-page">
   <section className="center-hero compact-hero"><div className="eyebrow-pill"><span className="lime-dot"/>Daily Mood Check-In</div>
@@ -15,5 +16,6 @@ export function CheckInScreen({showHelper}:{showHelper:boolean}) {
    <div className="two-cards">{resetTool&&<Link className="surface mini-card" href={"/toolkit/"+resetTool.slug}><span className="round-icon"><Icon name="reset"/></span><h3>{resetTool.title}</h3><p>{resetTool.description}</p></Link>}
     <Link className="surface mini-card" href="/quick-reset"><span className="round-icon"><Icon name="clock"/></span><h3>Quick Reset Timer</h3><p>Take a short pause with a breathing guide and an optional gentle sound.</p></Link></div>
   </section>
+  {children}
  </main>;
 }

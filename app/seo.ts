@@ -26,12 +26,16 @@ type PageSeo = {
   title: string;
   description: string;
   path: string;
+  /** Describes the share image, for pages whose image file cannot name its own content. */
+  imageAlt?: string;
   /** Set to false for personal pages that should stay out of search results. */
   index?: boolean;
 };
 
-export function pageMetadata({ title, description, path, index = true }: PageSeo): Metadata {
+export function pageMetadata({ title, description, path, imageAlt, index = true }: PageSeo): Metadata {
   const fullTitle = `${title} | ${siteName}`;
+  const image = (file: string) =>
+    imageAlt ? { images: [{ url: `${path}/${file}`, width: 1200, height: 630, alt: imageAlt, type: "image/png" }] } : {};
   return {
     title: fullTitle,
     description,
@@ -44,8 +48,9 @@ export function pageMetadata({ title, description, path, index = true }: PageSeo
       locale: "en_US",
       type: "website",
       ...(hasSiteUrl ? { url: path } : {}),
+      ...image("opengraph-image"),
     },
-    twitter: { card: "summary_large_image", title: fullTitle, description },
+    twitter: { card: "summary_large_image", title: fullTitle, description, ...image("twitter-image") },
   };
 }
 

@@ -4,6 +4,7 @@ import { FeelingPicker } from "./feeling-picker";
 import { JsonLd } from "./json-ld";
 import { absoluteUrl, hasSiteUrl, homeTitle, siteDescription, siteName } from "./seo";
 import { getToolkitContent } from "./toolkit-content";
+import { ShareLinks } from "./share-links";
 import { SavedLink, ToolCard } from "./tool-card";
 
 export const metadata:Metadata={
@@ -28,5 +29,6 @@ export default async function Home() {
    <div className="tool-directory">{featured.map(t=><ToolCard key={t.slug} tool={t}/>)}</div>
    <div className="kit-page-action panel-actions"><Link className="action-secondary" href="/tools">View all tools</Link><SavedLink/></div>
   </section>
+  <ShareLinks url={absoluteUrl("/")} title={homeTitle} heading="Share Unstuck"/>
  </main>;
 }
