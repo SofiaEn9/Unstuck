@@ -57,6 +57,11 @@ export default function PrivacyPolicy() {
    <p>Umami does not use cookies. It uses your IP address and browser details to work out your approximate location and to create an identifier that groups your page views, and does not keep the IP address in its analytics records. Umami or its providers may record IP addresses in security or operational logs.</p>
    <p>Unstuck does not send your name, email address, check-in answers, AI helper messages, notes or saved items to Umami. Because page addresses are included, Umami can record that a visitor opened a particular toolkit.</p>
   </section>
+  <section id="videos"><h2>Videos</h2>
+   <p>Some toolkits include an optional video hosted by YouTube, a Google service. Unstuck does not contact YouTube to show the video until you press “Play video”.</p>
+   <p>When you play a video, your browser connects to YouTube and Google. They receive technical information such as your IP address, browser details and the address of the Unstuck site, and may collect information about how you use the player. Unstuck uses YouTube’s privacy-enhanced player, but YouTube may still store information in your browser. Google’s <a href="https://policies.google.com/privacy">Privacy Policy</a> explains how it handles information.</p>
+   <p>Unstuck does not record which videos you play.</p>
+  </section>
   <section><h2>Newsletter subscriptions</h2>
    <p>When you subscribe, Unstuck stores your first name, email address and subscription time on the server to maintain the newsletter list. If you are logged in with the same email address, you can unsubscribe in <Link href="/settings">Profile Settings</Link>. For other removal requests, contact the operator of the hosted site.</p>
   </section>
@@ -65,7 +70,7 @@ export default function PrivacyPolicy() {
    <p>Unstuck does not receive your full card number and does not link tips to your account. The operator of the hosted site can see payment details in Stripe, such as your name, email address and the amount.</p>
   </section>
   <section><h2>Service providers</h2>
-   <p>Unstuck uses Supabase to handle login and store account, saved item, progress and newsletter information, and Google to log you in and to provide the <Link href="/privacy-policy#ai-helper">AI helper</Link>. The hosted site may also use Umami for <Link href="/privacy-policy#analytics">visitor statistics</Link> and Stripe for <Link href="/privacy-policy#tips">tips</Link>. Their own privacy notices explain how they handle information.</p>
+   <p>Unstuck uses Supabase to handle login and store account, saved item, progress and newsletter information, and Google to log you in and to provide the <Link href="/privacy-policy#ai-helper">AI helper</Link>. The hosted site may also use Umami for <Link href="/privacy-policy#analytics">visitor statistics</Link>, Stripe for <Link href="/privacy-policy#tips">tips</Link> and YouTube for <Link href="/privacy-policy#videos">videos</Link>. Their own privacy notices explain how they handle information.</p>
    <p>When you request a page, the server or hosting provider may process technical information such as your IP address and browser details to deliver and secure the site. Logging and retention depend on the hosting configuration.</p>
   </section>
   <section><h2>Storage and your choices</h2>

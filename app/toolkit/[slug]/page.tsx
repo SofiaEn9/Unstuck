@@ -9,6 +9,8 @@ import { guides } from "../../guides/guides-content";
 import { Icon } from "../../icons";
 import { relatedTools } from "../../recommendation";
 import { toolIcon } from "../../toolkit-model";
+import { toolkitVideos } from "../../toolkit-videos";
+import { VideoEmbed } from "../../video-embed";
 import { SaveToolButton } from "../../kit-panel";
 import { GuidedPractice, ScenarioPractice } from "../../practice-interactions";
 import { PracticeLog } from "../../progress/practice-log";
@@ -31,6 +33,7 @@ export default async function ToolkitPage({params}:Props) {
  const {slug}=await params;const index=tools.findIndex(t=>t.slug===slug);const tool=tools[index];
  if(!tool)notFound();
  const example=practiceExamples[slug];
+ const video=toolkitVideos[tool.id];
  return <main className="site-width inner-page toolkit-page">
   <JsonLd data={breadcrumbList([{name:"Toolkit",path:"/tools"},{name:tool.title,path:"/toolkit/"+tool.slug}])}/>
   <JsonLd data={{
@@ -50,6 +53,7 @@ export default async function ToolkitPage({params}:Props) {
      <p className="mono"><Icon name="clock"/> {tool.minutes} min</p><GuidedPractice key={slug} toolkitId={tool.id} steps={tool.steps} reflection={example.reflection}/>
      <p className="tool-takeaway"><strong>Key takeaway</strong> {tool.takeaway}</p>
     </section>
+    {video&&<VideoEmbed key={video.youtubeId} video={video}/>}
     <section className="surface content-panel"><h2>Ways to get started</h2>
      <ul className="tip-list">{tool.tips.map(t=><li key={t.title}><h3>{t.title}</h3><p>{t.text}</p></li>)}</ul>
     </section>

@@ -26,6 +26,7 @@ export default function Cookies() {
    <p>You can remove saved tools on <Link href="/progress#saved">My Progress</Link>. To clear all saved selections, use your browser’s site settings to clear data for the Unstuck site. Clearing site data also logs you out and may remove other data associated with the site. It does not delete items or progress saved to your account, which you can remove on <Link href="/progress">My Progress</Link>.</p>
   </section>
   <section><h2>Other services</h2>
+   <p>Some toolkits include an optional YouTube video. If you press “Play video”, YouTube may store cookies or similar data in your browser. The video player is not loaded before then. See <Link href="/privacy-policy#videos">Videos</Link> in the Privacy Policy.</p>
    <p>Hosting providers may use their own technologies. Check the relevant provider’s notices for details.</p>
    <p>For more information, read the <Link href="/privacy-policy">Privacy Policy</Link>.</p>
   </section>
