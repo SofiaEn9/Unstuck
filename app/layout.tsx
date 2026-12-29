@@ -28,6 +28,8 @@ export const metadata: Metadata = {
   applicationName: siteName,
   title: homeTitle,
   description: siteDescription,
+  // Proves to Google Search Console who owns the site. Keep it, or access is lost.
+  verification: { google: "KODfn63s7a-PzAKRhwl8VjLV6gXjsJKMdq8AwdqWrrA" },
 };
 export default async function RootLayout({
   children,
