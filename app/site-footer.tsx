@@ -1,12 +1,20 @@
 import Link from "next/link";
+import { getCoffeeLink } from "./coffee-link";
+import { Icon } from "./icons";
 import { navigationLinks, progressLink } from "./navigation";
 
 export function SiteFooter({loggedIn}:{loggedIn:boolean}) {
+ const coffeeLink=getCoffeeLink();
  return <footer className="site-footer">
   <div className="footer-content">
    <div className="footer-brand">
     <Link href="/" className="logo-pill" aria-label="Unstuck home"><span className="brand-orb"/>unstuck</Link>
     <p>Practical tools and gentle guidance for navigating your workday.</p>
+    {coffeeLink&&<div className="footer-coffee">
+     <p>Finding Unstuck helpful? Tips are optional and always appreciated.</p>
+     {/* A new tab keeps an exercise or focus session in progress. */}
+     <a className="action-secondary" href={coffeeLink} target="_blank" rel="noopener noreferrer" aria-label="Buy me a coffee (opens in a new tab)"><Icon name="coffee"/>Buy me a coffee</a>
+    </div>}
    </div>
    <nav className="footer-explore" aria-label="Explore">
     <h2>Explore</h2>

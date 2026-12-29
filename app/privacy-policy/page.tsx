@@ -60,8 +60,12 @@ export default function PrivacyPolicy() {
   <section><h2>Newsletter subscriptions</h2>
    <p>When you subscribe, Unstuck stores your first name, email address and subscription time on the server to maintain the newsletter list. If you are logged in with the same email address, you can unsubscribe in <Link href="/settings">Profile Settings</Link>. For other removal requests, contact the operator of the hosted site.</p>
   </section>
+  <section id="tips"><h2>Tips</h2>
+   <p>The hosted site may show a “Buy me a coffee” button. Tipping is optional. The button opens a payment page run by Stripe, which collects the details needed to take your payment, such as your email address and card details.</p>
+   <p>Unstuck does not receive your full card number and does not link tips to your account. The operator of the hosted site can see payment details in Stripe, such as your name, email address and the amount.</p>
+  </section>
   <section><h2>Service providers</h2>
-   <p>Unstuck uses Supabase to handle login and store account, saved item, progress and newsletter information, and Google to log you in and to provide the <Link href="/privacy-policy#ai-helper">AI helper</Link>. The hosted site may also use Umami for <Link href="/privacy-policy#analytics">visitor statistics</Link>. Their own privacy notices explain how they handle information.</p>
+   <p>Unstuck uses Supabase to handle login and store account, saved item, progress and newsletter information, and Google to log you in and to provide the <Link href="/privacy-policy#ai-helper">AI helper</Link>. The hosted site may also use Umami for <Link href="/privacy-policy#analytics">visitor statistics</Link> and Stripe for <Link href="/privacy-policy#tips">tips</Link>. Their own privacy notices explain how they handle information.</p>
    <p>When you request a page, the server or hosting provider may process technical information such as your IP address and browser details to deliver and secure the site. Logging and retention depend on the hosting configuration.</p>
   </section>
   <section><h2>Storage and your choices</h2>
