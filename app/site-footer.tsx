@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { getCoffeeLink } from "./coffee-link";
+import { getCoffeeLink, isTestLink } from "./coffee-link";
 import { Icon } from "./icons";
 import { navigationLinks, progressLink } from "./navigation";
 
@@ -14,6 +14,7 @@ export function SiteFooter({loggedIn}:{loggedIn:boolean}) {
      <p>Finding Unstuck helpful? Tips are optional and always appreciated.</p>
      {/* A new tab keeps an exercise or focus session in progress. */}
      <a className="action-secondary" href={coffeeLink} target="_blank" rel="noopener noreferrer" aria-label="Buy me a coffee (opens in a new tab)"><Icon name="coffee"/>Buy me a coffee</a>
+     {isTestLink(coffeeLink)&&<p className="coffee-demo"><strong>Workshop demo:</strong> no real payments. Please don’t enter your own card. Use test card 4242 4242 4242 4242, any future date and any CVC.</p>}
     </div>}
    </div>
    <nav className="footer-explore" aria-label="Explore">
