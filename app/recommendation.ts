@@ -2,11 +2,14 @@ import type { Tool } from "./toolkit-data";
 
 type ToolId=Tool["id"];
 const related:Partial<Record<ToolId,ToolId[]>>={
- feedback:["conversation","confidence"],meeting:["priority","confidence"],
- reset:["stress","priority"],stress:["reset","boundary"],
- conversation:["feedback","boundary"],boundary:["conversation","stress"],
- priority:["meeting","help"],help:["confidence","priority"],
- confidence:["feedback","help"],recovery:["feedback","help"]
+ feedback:["conversation","confidence","self-doubt"],meeting:["priority","confidence"],
+ reset:["stress","priority"],stress:["reset","boundary","switch-off"],
+ conversation:["feedback","boundary","give-feedback"],boundary:["conversation","stress","interruptions"],
+ priority:["start","meeting","help"],help:["confidence","priority"],
+ confidence:["self-doubt","feedback","help"],recovery:["feedback","help","self-doubt"],
+ start:["priority","help"],interruptions:["boundary","priority"],
+ "switch-off":["stress","boundary"],"self-doubt":["confidence","feedback"],
+ "give-feedback":["conversation","feedback"]
 };
 // Closest matches first, then the same category, then anything else.
 export function relatedTools(tools:Tool[],tool:Tool,count=3) {
@@ -16,9 +19,9 @@ export function relatedTools(tools:Tool[],tool:Tool,count=3) {
 }
 // The order matches the headspace choices in the check-in.
 const headspaceFit:ToolId[][]=[
- ["meeting","priority","confidence"],["priority","reset","meeting"],
- ["reset","stress","conversation"],["reset","boundary","help"],
- ["priority","help","reset"]
+ ["meeting","priority","confidence"],["priority","interruptions","reset","meeting"],
+ ["reset","stress","conversation"],["reset","boundary","help","self-doubt","switch-off"],
+ ["start","help","reset"]
 ];
 
 export function recommendTool(tools:Tool[],situation:number,head:number,minutes:number) {
