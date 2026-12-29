@@ -440,3 +440,27 @@ a.surface:hover{border-color:#aaa1cf;box-shadow:0 12px 32px -15px #3c2f8f40,inse
 .page-loading-orb .brand-orb{width:36px;height:36px}
 @keyframes page-loading-enter{from{opacity:0}to{opacity:1}}
 @media(prefers-reduced-motion:reduce){.page-loading-orb{animation:none}}
+
+/* Guides */
+.detail-layout>*{min-width:0}
+.guide-card-title{font-size:20px;font-weight:600}
+.guide-answer>p{font-size:18px;color:var(--ink)}
+.guide-answer .panel-actions,.guide-section .panel-actions{margin-top:18px}
+.guide-section>p+p,.guide-section>*+p{margin-top:12px}
+.guide-section>h2+p{margin-top:0}
+.guide-section>p+.guide-table{margin-top:16px}
+.guide-steps{margin:12px 0 0;padding-left:24px;display:grid;gap:10px;color:var(--muted)}
+.guide-steps li{padding-left:4px}
+.guide-steps li::marker{color:var(--primary);font-weight:600}
+.guide-table{position:relative;overflow-x:auto;margin-top:12px}
+.guide-table table{width:100%;min-width:480px;border-collapse:collapse;text-align:left;font-size:15px}
+.guide-table th,.guide-table td{padding:12px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+.guide-table thead th{background:var(--soft);font-weight:600}
+.guide-table thead td{background:var(--soft)}
+.guide-table tbody th{font-weight:600}
+.guide-table tbody td{color:var(--muted)}
+.guide-table tbody tr:last-child>*{border-bottom:0}
+.guide-sources{font-size:14px;color:var(--muted);padding-inline:clamp(20px,2.5vw,32px)}
+.guide-sources h2{font-size:17px;font-weight:600}
+.guide-sources ul{margin:8px 0 0;padding-left:20px}
+.guide-sources a{text-decoration:underline;text-underline-offset:3px}

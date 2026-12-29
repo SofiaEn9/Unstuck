@@ -19,6 +19,7 @@ export function SiteFooter({loggedIn}:{loggedIn:boolean}) {
    <nav className="footer-explore" aria-label="Explore">
     <h2>Explore</h2>
     {navigationLinks.filter(link=>link.href!=="/").map(link=><Link key={link.href} href={link.href}>{link.label}</Link>)}
+    <Link href="/guides">Guides</Link>
     {loggedIn&&<Link href={progressLink.href}>{progressLink.label}</Link>}
     {loggedIn&&<Link href="/settings">Settings</Link>}
    </nav>

@@ -1,4 +1,5 @@
 import type { MetadataRoute } from "next";
+import { guides } from "./guides/guides-content";
 import { absoluteUrl } from "./seo";
 import { getToolkitContent } from "./toolkit-content";
 
@@ -8,6 +9,7 @@ export const dynamic = "force-dynamic";
 const publicPages = [
   "/",
   "/tools",
+  "/guides",
   "/check-in",
   "/focus",
   "/quick-reset",
@@ -19,7 +21,13 @@ const publicPages = [
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const { tools } = await getToolkitContent();
-  return [...publicPages, ...tools.map((tool) => `/toolkit/${tool.slug}`)].map((path) => ({
-    url: absoluteUrl(path),
-  }));
+  return [
+    ...[...publicPages, ...tools.map((tool) => `/toolkit/${tool.slug}`)].map((path) => ({
+      url: absoluteUrl(path),
+    })),
+    ...guides.map((guide) => ({
+      url: absoluteUrl(`/guides/${guide.slug}`),
+      lastModified: guide.updated,
+    })),
+  ];
 }

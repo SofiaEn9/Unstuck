@@ -1,5 +1,5 @@
 "use client";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, type ReactNode } from "react";
 import Link from "next/link";
 import { chime, sounds, startSound, type PlayingSound } from "./ambient-sounds";
 import { Icon } from "./icons";
@@ -20,7 +20,7 @@ const modes={
  },
 };
 function currentTime(){return Date.now();}
-export function FocusStudio({resetMode=false}:{resetMode?:boolean}) {
+export function FocusStudio({resetMode=false,children}:{resetMode?:boolean;children?:ReactNode}) {
  const mode=resetMode?modes.reset:modes.focus;
  const tools=useTools();
  const meetingTool=tools.find(tool=>tool.id==="meeting");
@@ -104,5 +104,6 @@ export function FocusStudio({resetMode=false}:{resetMode?:boolean}) {
    <div className="two-cards">{meetingTool&&<Link href={"/toolkit/"+meetingTool.slug} className="surface mini-card"><span className="lime-arrow"><Icon name="arrow"/></span><h3>{meetingTool.title}</h3><p>{meetingTool.description}</p></Link>}
    {resetTool&&<Link href={"/toolkit/"+resetTool.slug} className="surface mini-card"><span className="lime-arrow"><Icon name="arrow"/></span><h3>{resetTool.title}</h3><p>{resetTool.description}</p></Link>}</div>
   </section>
+  {children}
  </main>;
 }

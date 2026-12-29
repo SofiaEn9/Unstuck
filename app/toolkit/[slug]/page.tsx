@@ -4,6 +4,8 @@ import type { Metadata } from "next";
 import { JsonLd } from "../../json-ld";
 import { absoluteUrl, breadcrumbList, pageMetadata, siteName } from "../../seo";
 import { getToolkitContent } from "../../toolkit-content";
+import { GuideLinks } from "../../guides/guide-links";
+import { guides } from "../../guides/guides-content";
 import { Icon } from "../../icons";
 import { relatedTools } from "../../recommendation";
 import { toolIcon } from "../../toolkit-model";
@@ -59,5 +61,6 @@ export default async function ToolkitPage({params}:Props) {
    </div>
   </div>
   <section className="library-section"><h2>Related toolkits</h2><div className="related-cards">{relatedTools(tools,tool).map(t=><Link href={"/toolkit/"+t.slug} className="surface mini-card" key={t.slug}><span className="lime-arrow"><Icon name="arrow"/></span><h3>{t.title}</h3><p>{t.description}</p></Link>)}</div><p className="kit-page-action"><Link className="action-secondary" href="/tools">View all tools</Link></p></section>
+  <GuideLinks guides={guides.filter(guide=>guide.toolkitIds.includes(tool.id))}/>
  </main>;
 }
