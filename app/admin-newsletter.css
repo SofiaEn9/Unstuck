@@ -46,3 +46,7 @@
 .toolkit-editor fieldset>.action-secondary{justify-self:start}
 .admin-list> .action-secondary{margin-top:16px}
 @media(max-width:650px){.toolkit-form-grid{grid-template-columns:1fr}}
+.admin-table-wrap .feedback-table td{vertical-align:top;overflow-wrap:normal}
+.feedback-table td a{text-decoration:underline;text-underline-offset:3px}
+.feedback-message{white-space:pre-wrap;min-width:220px;overflow-wrap:anywhere}
+@media(max-width:600px){.admin-table-wrap table.feedback-table{min-width:820px}}

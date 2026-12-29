@@ -480,3 +480,16 @@ a.surface:hover{border-color:#aaa1cf;box-shadow:0 12px 32px -15px #3c2f8f40,inse
 .share-links h2{font-size:20px;font-weight:600}
 .share-links ul{list-style:none;margin:14px 0 0;padding:0;display:flex;flex-wrap:wrap;justify-content:center;gap:9px}
 .share-links svg{width:18px;height:18px;flex:none}
+.toolkit-feedback{margin-top:28px;text-align:center}
+.feedback-dialog{width:min(480px,calc(100% - 32px));text-align:left}
+.feedback-dialog form{display:grid;gap:14px}
+.feedback-dialog form>label{display:grid;gap:5px;font-size:14px;font-weight:600}
+.feedback-dialog fieldset{border:0;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px 18px}
+.feedback-dialog legend{padding:0 0 6px;font-size:14px;font-weight:600}
+.feedback-dialog fieldset label{display:flex;align-items:center;gap:7px;font-size:14px}
+.feedback-dialog textarea,.feedback-dialog input[type=email]{font:inherit;font-weight:400;width:100%;min-height:42px;border:1px solid var(--line);border-radius:12px;background:#fff;color:var(--ink);padding:9px 12px}
+.feedback-dialog textarea{resize:vertical}
+.feedback-dialog .account-note a{text-decoration:underline;text-underline-offset:3px}
+.feedback-dialog .action-primary{justify-self:start}
+.feedback-dialog [role=status]:empty{display:none}
+.feedback-error{color:#a32335;font-size:14px}
