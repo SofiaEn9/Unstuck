@@ -16,7 +16,7 @@ export default function PrivacyPolicy() {
    <p>Your Daily Rhythm plan, including your priorities and checklist selections, is stored in your browser’s local storage under the key <code>unstuck-kit</code>. If you are not logged in, the toolkits and phrases you save are stored there too. They help restore your saved items when you return on the same browser and device.</p>
    <p>If you choose “Not now” when offered to save your progress, or turn saving off, your browser remembers that choice under the key <code>unstuck-progress-offer</code>.</p>
    <p>Exercise reflections stay in the current page session and are cleared when you leave or reset the exercise. They are not saved to your account.</p>
-   <p>Check-in answers are used to show suggestions during your visit. They are not saved unless you are logged in and have turned on saving, as described below.</p>
+   <p>Check-in answers are used to show suggestions during your visit. They are not saved unless you are logged in and have turned on saving, and they are not sent to an AI service unless you ask for an AI suggestion. Both are described below.</p>
   </section>
   <section><h2>Your account</h2>
    <p>You can use Unstuck without an account. If you log in with Google, Unstuck receives and stores basic profile information from Google, such as your name, email address and profile picture link. Unstuck also stores the name you choose to display, your account role and when your account was created.</p>
@@ -38,11 +38,16 @@ export default function PrivacyPolicy() {
    <p>On My Progress you can turn saving off, delete single entries or delete all of them. Turning saving off keeps past entries until you delete them. Deleted entries cannot be restored from the app, although database backups, where the operator uses them, may keep a copy for longer.</p>
   </section>
   <section id="ai-helper"><h2>AI helper</h2>
-   <p>When the AI helper is available, logged-in users aged 18 and over can use it on the <Link href="/check-in">Check-in</Link> page. Using it is optional. It uses Gemini, an AI service from Google, to suggest a toolkit and a phrase to try.</p>
-   <p>When you send a message, Unstuck sends Google that message and the earlier messages in the same conversation. It does not add your name, email address, check-in answers or saved items. If a message clearly mentions self-harm, Unstuck tries to recognize this and show support information without sending that message to Google.</p>
-   <p>Unstuck does not save your conversation, and it disappears from the page when you leave. It asks Google not to store the conversation for later retrieval, but Google may still keep messages for a limited time to check for misuse. Google may also use messages and answers to improve its products, and people may review them.</p>
+   <p>When the AI helper is available, logged-in users aged 18 and over can use it in two places. Using it is optional, and nothing is sent until you press its button. It uses Gemini, an AI service from Google.</p>
+   <ul>
+    <li><strong><Link href="/check-in">Check-in</Link>:</strong> suggests a toolkit, a first step and a phrase to try. Unstuck sends Google your chosen feeling, situation and available time, and your note if you write one.</li>
+    <li><strong><Link href="/daily-rhythm">Daily Rhythm</Link>:</strong> suggests one priority from your to-do list. Unstuck sends Google the list you write.</li>
+   </ul>
+   <p>The AI helper is not available in the European Economic Area, the UK or Switzerland. To check this, the site uses the country its hosting provider works out from your IP address. Unstuck does not save this country or send it to Google. If the country cannot be worked out, the AI helper stays off.</p>
+   <p>Unstuck does not add your name, email address, saved items or saved progress. If what you write clearly mentions self-harm, Unstuck tries to recognize this and show support information without sending it to Google.</p>
+   <p>Unstuck does not save your note, your list or the AI’s wording, and they disappear from the page when you leave. If you have turned on saved progress, your check-in is saved with the toolkit the AI suggested. If you save a suggested priority, it is kept in your browser with your Daily Rhythm plan. Unstuck asks Google not to store what you send for later retrieval, but Google may still keep it for a limited time to check for misuse. Google may also use what you send and the answers to improve its products, and people may review them.</p>
    <p>Please leave out names, confidential work information and anything private about you or other people.</p>
-   <p>To apply a daily limit, Unstuck stores the date you last used the helper and how many messages you sent that day. This count is deleted with your account.</p>
+   <p>To apply a daily limit, Unstuck stores the date you last used the helper and how many times you used it that day, counting both places together. This count is deleted with your account.</p>
   </section>
   <section><h2>How information is used</h2>
    <p>The app uses your selections to display relevant activities and keep your saved items available. If you save your progress, it uses your entries to show your history, what helps you and the skills you are building. The app does not include advertising trackers.</p>

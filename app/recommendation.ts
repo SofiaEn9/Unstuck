@@ -25,8 +25,10 @@ export function recommendTool(tools:Tool[],situation:number,head:number,minutes:
  const selected=tools[situation]??tools.find(t=>t.id==="reset")??tools[0];
  const preferred=headspaceFit[head]??[];
  const candidates=[selected,...(related[selected.id]??[]).flatMap(id=>tools.filter(t=>t.id===id))];
+ // A related toolkit that suits the feeling can outrank the chosen situation, as
+ // long as it does not cost the user a toolkit that fits their time.
  const score=(tool:Tool)=>
-  (tool.id===selected.id?6:2)+(preferred.includes(tool.id)?4:0)+(tool.minutes<=minutes?3:0);
+  (tool.id===selected.id?6:2)+(preferred.includes(tool.id)?5:0)+(tool.minutes<=minutes?3:0);
  const result=candidates.reduce((best,tool)=>score(tool)>score(best)?tool:best,selected);
  return {result,selected,index:tools.indexOf(result),selectedIndex:tools.indexOf(selected)};
 }

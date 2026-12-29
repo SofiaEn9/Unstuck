@@ -4,13 +4,14 @@ import Link from "next/link";
 import { Icon, type IconName } from "../icons";
 import { checklist, saveDay, toggleKit, useKit } from "../kit-store";
 import { useTools } from "../toolkit-context";
+import { UntangleList } from "../helper/untangle-list";
 
 type Part="morning"|"midday"|"close";
 const never=()=>()=>{};
 function partOfDay():Part{const hour=new Date().getHours();return hour<12?"morning":hour<16?"midday":"close";}
 const problem="Couldn’t save this. Check your browser storage settings.";
 
-export function DayPlan() {
+export function DayPlan({showHelper}:{showHelper:boolean}) {
  const tools=useTools();
  const {intention,planned,done,tomorrow,checked}=useKit();
  // The server does not know the user's time, so "Now" appears in the browser.
@@ -31,6 +32,7 @@ export function DayPlan() {
      {planned&&<div className="day-suggestion"><p><span className="muted">Carried over from last time</span><strong>{planned}</strong></p><button type="button" className="action-secondary" onClick={()=>save({intention:planned,planned:""},"Priority saved for today.")}>Use this</button></div>}
      <NoteForm id="intention" label="My priority today" placeholder="For example, finish the project brief" button="Save priority" onSave={value=>save({intention:value,planned:""},"Priority saved for today.")}/>
     </>}
+    {showHelper&&<UntangleList intention={intention} onUse={value=>save({intention:value,planned:"",done:false},"Priority saved for today.")}/>}
    </Step>
    <Step now={now==="midday"} icon="sun" time="Midday" title="Check your course" complete={done}>
     {intention?<label className="day-done"><input type="checkbox" checked={done} onChange={()=>save({done:!done},done?"Priority marked as not done yet.":"Nice work. Priority done.")}/><span>{done?"Priority done. Nice work.":"I’ve finished my priority"}</span></label>:<p>Once you’ve chosen a priority, you can mark it as done here.</p>}

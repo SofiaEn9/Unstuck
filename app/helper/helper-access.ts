@@ -1,11 +1,17 @@
+import { headers } from "next/headers";
 import { createClient, getLogin } from "../../lib/supabase/server";
+import { countryAllowsHelper, countryHeader } from "./helper-region";
 
 // The helper is for logged-in users, and is off when there is no Gemini key.
 const helperIsOn = () => Boolean(process.env.GEMINI_API_KEY);
 
-// For showing the helper on the page.
+export async function helperAllowedHere() {
+  return countryAllowsHelper((await headers()).get(countryHeader), process.env.NODE_ENV === "development");
+}
+
+// For showing the AI features on a page.
 export async function canSeeHelper() {
-  return helperIsOn() && Boolean(await getLogin());
+  return helperIsOn() && await helperAllowedHere() && Boolean(await getLogin());
 }
 
 // For answering a message. This also notices a login that was ended elsewhere.
