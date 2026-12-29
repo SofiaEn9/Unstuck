@@ -161,7 +161,6 @@ input[type=checkbox],input[type=range]{accent-color:var(--primary)}
 .footer-brand p,.footer-support p{font-size:14px;color:var(--muted);margin-top:10px;max-width:520px}
 .footer-coffee{margin-top:18px}
 .footer-coffee .action-secondary{margin-top:10px}
-.footer-brand .coffee-demo{font-size:13px;line-height:1.5;max-width:380px}
 .footer-coffee svg{width:18px;height:18px;flex:none}
 .footer-content nav a:hover{text-decoration:underline;text-underline-offset:3px}
 @media(max-width:900px){

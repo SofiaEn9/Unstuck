@@ -6,8 +6,3 @@ export function getCoffeeLink() {
   const url = new URL(value);
   return url.origin === "https://buy.stripe.com" && url.pathname !== "/" ? url.toString() : null;
 }
-
-// Stripe test links cannot take real payments, so the footer labels them as a demo.
-export function isTestLink(link: string) {
-  return new URL(link).pathname.startsWith("/test_");
-}
