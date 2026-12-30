@@ -7,6 +7,7 @@ import { feedbackPerPage, listFeedback } from "../../feedback-store";
 import { getToolkitContent } from "../../toolkit-content";
 import { AdminNavigation } from "../admin-navigation";
 import { FeedbackActions } from "./feedback-actions";
+import { reportError } from "../../../lib/report-error";
 
 export const metadata: Metadata = { title: "Feedback Administration | Unstuck", description: "Read toolkit feedback in the administration workspace.", robots: { index: false, follow: false } };
 
@@ -21,7 +22,7 @@ function pageLink(page: number, filters: Filters) {
 
 async function FeedbackList({ page, filters }: { page: number; filters: Filters }) {
  const result = await Promise.all([listFeedback(page, filters), getToolkitContent()]).catch((error: unknown) => {
-  console.error("Could not load feedback:", error instanceof Error ? error.message : error);
+  reportError("Could not load feedback", error);
   return null;
  });
  if (!result) return <p className="admin-error" role="alert">Couldn’t load feedback. Please try again.</p>;

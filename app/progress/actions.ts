@@ -3,6 +3,7 @@
 import { revalidatePath } from "next/cache";
 import { createClient } from "../../lib/supabase/server";
 import type { CheckInEntry, EntryType, Helped, PracticeEntry, SaveResult } from "./progress-model";
+import { reportError } from "../../lib/report-error";
 
 // The database also limits every action to the user's own entries, accepts only
 // known values, and refuses new entries while saving is off.
@@ -17,9 +18,12 @@ async function write(run: (supabase: Client, userId: string) => PromiseLike<Writ
     const { data, error } = await run(supabase, user.id);
     // 42501 is a refused entry, which here means saving is off.
     if (error?.code === "42501") return { ok: false, reason: "off" };
-    if (error || !data?.length) return { ok: false, reason: "error" };
+    // Only the code is reported, because the full message can include the entry.
+    if (error) throw new Error(`Database error ${error.code}.`);
+    if (!data?.length) return { ok: false, reason: "error" };
     return { ok: true, id: data[0].id };
-  } catch {
+  } catch (error) {
+    reportError("Could not change saved progress", error);
     return { ok: false, reason: "error" };
   }
 }
@@ -50,8 +54,11 @@ export async function deleteAllProgress(): Promise<{ ok: boolean }> {
     ]);
     // Refresh even after a failure, because one of the two may have been deleted.
     revalidatePath("/progress");
-    return { ok: results.every(result => !result.error) };
-  } catch {
+    const failed = results.find(result => result.error);
+    if (failed) throw new Error(`Database error ${failed.error?.code}.`);
+    return { ok: true };
+  } catch (error) {
+    reportError("Could not delete saved progress", error);
     return { ok: false };
   }
 }

@@ -1,6 +1,7 @@
 import { sameOrigin } from "../../admin-access";
 import { requestNewsletterSubscription } from "../../newsletter-store";
 import { visitorAddress, withinLimit } from "../../rate-limit";
+import { reportError } from "../../../lib/report-error";
 
 // The name appears in the welcome email, so links and markup are not accepted.
 const unsafeName=/[<>{}[\]\\/@:\x00-\x1f\x7f]|\.[a-z]{2,}/i;
@@ -25,7 +26,7 @@ export async function POST(request:Request){
   return Response.json({ok:true});
  }catch(error){
   if(error instanceof SyntaxError)return Response.json({error:"Invalid form data."},{status:400});
-  console.error("Newsletter signup failed:",error instanceof Error?error.message:error);
+  reportError("Newsletter signup failed",error);
   return Response.json({error:"We couldn’t save your subscription. Please try again."},{status:500});
  }
 }

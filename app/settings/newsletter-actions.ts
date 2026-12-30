@@ -3,6 +3,7 @@
 import { revalidatePath } from "next/cache";
 import { createClient } from "../../lib/supabase/server";
 import { unsubscribeFromNewsletter } from "../newsletter-store";
+import { reportError } from "../../lib/report-error";
 
 export async function unsubscribeFromProfile() {
  try {
@@ -12,7 +13,8 @@ export async function unsubscribeFromProfile() {
   await unsubscribeFromNewsletter(user.email);
   revalidatePath("/", "layout");
   return { ok: true, message: "You have been unsubscribed from the newsletter." };
- } catch {
+ } catch (error) {
+  reportError("Could not unsubscribe", error);
   return { ok: false, message: "Could not unsubscribe. Please try again." };
  }
 }

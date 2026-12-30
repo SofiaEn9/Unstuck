@@ -57,6 +57,11 @@ export default function PrivacyPolicy() {
    <p>Umami does not use cookies. It uses your IP address and browser details to work out your approximate location and to create an identifier that groups your page views, and does not keep the IP address in its analytics records. Umami or its providers may record IP addresses in security or operational logs.</p>
    <p>Unstuck does not send your name, email address, check-in answers, AI helper messages, notes or saved items to Umami. Because page addresses are included, Umami can record that a visitor opened a particular toolkit.</p>
   </section>
+  <section id="error-reports"><h2>Error reports</h2>
+   <p>The hosted site may use Sentry to find and fix problems. When something goes wrong, Sentry receives a technical description of the error, the page address without anything after a “?”, the pages and requests that led to it, and your browser type and version. Nothing is sent while the site works normally.</p>
+   <p>Unstuck does not add your name, email address, check-in answers, AI helper messages, notes, feedback or saved items to these reports, and does not record your screen. Because page addresses are included, a report can show that a visitor opened a particular toolkit.</p>
+   <p>Your browser sends reports directly to Sentry, so Sentry receives your IP address to accept the connection. Unstuck asks Sentry not to add it to the report.</p>
+  </section>
   <section id="videos"><h2>Videos</h2>
    <p>Some toolkits include an optional video hosted by YouTube, a Google service. Unstuck does not contact YouTube to show the video until you press “Play video”.</p>
    <p>When you play a video, your browser connects to YouTube and Google. They receive technical information such as your IP address, browser details and the address of the Unstuck site, and may collect information about how you use the player. Unstuck uses YouTube’s privacy-enhanced player, but YouTube may still store information in your browser. Google’s <a href="https://policies.google.com/privacy">Privacy Policy</a> explains how it handles information.</p>
@@ -79,7 +84,7 @@ export default function PrivacyPolicy() {
    <p>Unstuck does not receive your full card number and does not link tips to your account. The operator of the hosted site can see payment details in Stripe, such as your name, email address and the amount.</p>
   </section>
   <section><h2>Service providers</h2>
-   <p>Unstuck uses Resend to send newsletter emails, Supabase to handle login and store account, saved item, progress, feedback and newsletter information, and Google to log you in and to provide the <Link href="/privacy-policy#ai-helper">AI helper</Link>. The hosted site may also use Umami for <Link href="/privacy-policy#analytics">visitor statistics</Link>, Stripe for <Link href="/privacy-policy#tips">tips</Link> and YouTube for <Link href="/privacy-policy#videos">videos</Link>. Their own privacy notices explain how they handle information.</p>
+   <p>Unstuck uses Resend to send newsletter emails, Supabase to handle login and store account, saved item, progress, feedback and newsletter information, and Google to log you in and to provide the <Link href="/privacy-policy#ai-helper">AI helper</Link>. The hosted site may also use Umami for <Link href="/privacy-policy#analytics">visitor statistics</Link>, Sentry for <Link href="/privacy-policy#error-reports">error reports</Link>, Stripe for <Link href="/privacy-policy#tips">tips</Link> and YouTube for <Link href="/privacy-policy#videos">videos</Link>. Their own privacy notices explain how they handle information.</p>
    <p>When you request a page, the server or hosting provider may process technical information such as your IP address and browser details to deliver and secure the site. Logging and retention depend on the hosting configuration.</p>
    <p>To prevent abuse, the newsletter and feedback forms count recent requests using a scrambled version of your IP address and, for the newsletter, your email address. Old counts are deleted when later requests are processed.</p>
   </section>

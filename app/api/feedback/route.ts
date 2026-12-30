@@ -3,6 +3,7 @@ import { isFeedbackKind, messageLimit } from "../../feedback-model";
 import { addFeedback } from "../../feedback-store";
 import { visitorAddress, withinLimit } from "../../rate-limit";
 import { getToolkitContent } from "../../toolkit-content";
+import { reportError } from "../../../lib/report-error";
 
 function invalid(error: string) { return Response.json({ error }, { status: 400 }); }
 
@@ -32,7 +33,7 @@ export async function POST(request: Request) {
   await addFeedback({ toolkit_id: tool.id, toolkit_title: tool.title, kind: body.kind, message, email: email || null });
   return Response.json({ ok: true });
  } catch (error) {
-  console.error("Could not save feedback:", error instanceof Error ? error.message : error);
+  reportError("Could not save feedback", error);
   return Response.json({ error: "We couldn’t send your feedback. Please try again." }, { status: 500 });
  }
 }

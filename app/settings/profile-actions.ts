@@ -2,6 +2,7 @@
 
 import { revalidatePath } from "next/cache";
 import { createClient } from "../../lib/supabase/server";
+import { reportError } from "../../lib/report-error";
 
 export async function updateDisplayName(value: string) {
   const displayName = typeof value === "string" ? value.trim() : "";
@@ -18,10 +19,13 @@ export async function updateDisplayName(value: string) {
       .update({ display_name: displayName })
       .eq("id", user.id)
       .select("id");
-    if (error || !data?.length) return { ok: false, message: "Could not save your name. Please try again." };
+    // Only the code is reported, because the full message can include the name.
+    if (error) throw new Error(`Database error ${error.code}.`);
+    if (!data?.length) return { ok: false, message: "Could not save your name. Please try again." };
     revalidatePath("/", "layout");
     return { ok: true, message: "Name saved to your profile." };
-  } catch {
+  } catch (error) {
+    reportError("Could not save a display name", error);
     return { ok: false, message: "Could not save your name. Please try again." };
   }
 }

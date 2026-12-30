@@ -7,6 +7,7 @@ import { ProgressView } from "./progress-view";
 import { SavedPanel } from "./saved-panel";
 import { TurnOnProgress } from "./turn-on-progress";
 import "./progress.css";
+import { reportError } from "../../lib/report-error";
 
 export const metadata: Metadata = pageMetadata({
   title: "My Progress",
@@ -20,7 +21,8 @@ async function readProgress() {
   if (!user) return null;
   try {
     return await loadProgress(await createClient(), user.sub);
-  } catch {
+  } catch (error) {
+    reportError("Could not load saved progress", error);
     return "error" as const;
   }
 }

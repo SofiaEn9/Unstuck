@@ -1,9 +1,11 @@
 import { isCurrentUserAdmin, sameOrigin } from "../../../admin-access";
 import { changeSubscriber, listSubscribers, SubscriberStoreError, type SubscriberFilters } from "../../../admin-subscribers-store";
+import { reportError } from "../../../../lib/report-error";
 
 const noStore = { "Cache-Control": "no-store" };
 function failure(error: unknown) {
  const status = error instanceof SubscriberStoreError ? error.status : 500;
+ if (status >= 500) reportError("Could not manage subscribers", error);
  const message = status === 409 ? "A subscriber with that email already exists." : status === 404 ? "Subscriber not found." : "Couldn’t access the subscriber database. Check the server configuration and database permissions.";
  return Response.json({ error: message }, { status, headers: noStore });
 }
