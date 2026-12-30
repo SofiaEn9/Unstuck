@@ -1,4 +1,5 @@
 import { createServerClient } from "@supabase/ssr";
+import { cookieOptions } from "./cookie-options";
 import { cookies } from "next/headers";
 import { cache } from "react";
 
@@ -9,6 +10,7 @@ export async function createClient() {
     process.env.NEXT_PUBLIC_SUPABASE_URL!,
     process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY!,
     {
+      cookieOptions,
       cookies: {
         getAll() {
           return cookieStore.getAll();

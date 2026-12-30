@@ -67,7 +67,7 @@ export default function PrivacyPolicy() {
    <p>Only the public page is shared. Your check-in answers, notes, saved items and progress are never included. Unstuck does not record what you share.</p>
   </section>
   <section><h2>Newsletter subscriptions</h2>
-   <p>When you subscribe, Unstuck stores your first name, email address and subscription time on the server to maintain the newsletter list. If you are logged in with the same email address, you can unsubscribe in <Link href="/settings">Profile Settings</Link>. For other removal requests, contact the operator of the hosted site.</p>
+   <p>When you subscribe, Unstuck stores your first name, email address and subscription time on the server to maintain the newsletter list. You are added only after you confirm through a link sent to your address. Unconfirmed signups expire after 24 hours and are deleted when later signups are processed. If you are logged in with the same email address, you can unsubscribe in <Link href="/settings">Profile Settings</Link>. For other removal requests, contact the operator of the hosted site.</p>
   </section>
   <section id="feedback"><h2>Toolkit feedback</h2>
    <p>You can send feedback from a toolkit page without an account. Unstuck stores the toolkit, the type of feedback, your message, the time you sent it and your email address if you give one. Your name and account are not added, even if you are logged in.</p>
@@ -79,8 +79,9 @@ export default function PrivacyPolicy() {
    <p>Unstuck does not receive your full card number and does not link tips to your account. The operator of the hosted site can see payment details in Stripe, such as your name, email address and the amount.</p>
   </section>
   <section><h2>Service providers</h2>
-   <p>Unstuck uses Supabase to handle login and store account, saved item, progress, feedback and newsletter information, and Google to log you in and to provide the <Link href="/privacy-policy#ai-helper">AI helper</Link>. The hosted site may also use Umami for <Link href="/privacy-policy#analytics">visitor statistics</Link>, Stripe for <Link href="/privacy-policy#tips">tips</Link> and YouTube for <Link href="/privacy-policy#videos">videos</Link>. Their own privacy notices explain how they handle information.</p>
+   <p>Unstuck uses Resend to send newsletter emails, Supabase to handle login and store account, saved item, progress, feedback and newsletter information, and Google to log you in and to provide the <Link href="/privacy-policy#ai-helper">AI helper</Link>. The hosted site may also use Umami for <Link href="/privacy-policy#analytics">visitor statistics</Link>, Stripe for <Link href="/privacy-policy#tips">tips</Link> and YouTube for <Link href="/privacy-policy#videos">videos</Link>. Their own privacy notices explain how they handle information.</p>
    <p>When you request a page, the server or hosting provider may process technical information such as your IP address and browser details to deliver and secure the site. Logging and retention depend on the hosting configuration.</p>
+   <p>To prevent abuse, the newsletter and feedback forms count recent requests using a scrambled version of your IP address and, for the newsletter, your email address. Old counts are deleted when later requests are processed.</p>
   </section>
   <section><h2>Storage and your choices</h2>
    <p>Browser storage remains until you remove it or your browser clears it. You can remove individual saved tools on <Link href="/progress#saved">My Progress</Link> or clear this site’s data in your browser settings to remove what is stored there. This does not delete items or progress saved to your account, which you can remove on My Progress.</p>

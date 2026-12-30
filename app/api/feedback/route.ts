@@ -1,6 +1,7 @@
 import { sameOrigin } from "../../admin-access";
 import { isFeedbackKind, messageLimit } from "../../feedback-model";
 import { addFeedback } from "../../feedback-store";
+import { visitorAddress, withinLimit } from "../../rate-limit";
 import { getToolkitContent } from "../../toolkit-content";
 
 function invalid(error: string) { return Response.json({ error }, { status: 400 }); }
@@ -27,6 +28,7 @@ export async function POST(request: Request) {
   const { tools } = await getToolkitContent();
   const tool = tools.find(item => item.id === body.toolkitId);
   if (!tool) return invalid("This toolkit is no longer available.");
+  if (!(await withinLimit("feedback-visitor", visitorAddress(request)))) return Response.json({ error: "Too many messages. Please try again later." }, { status: 429 });
   await addFeedback({ toolkit_id: tool.id, toolkit_title: tool.title, kind: body.kind, message, email: email || null });
   return Response.json({ ok: true });
  } catch (error) {

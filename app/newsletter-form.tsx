@@ -16,12 +16,12 @@ export function NewsletterForm(){
    const response=await fetch("/api/newsletter",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({firstName:data.get("firstName"),email:data.get("email")})});
    const result=await response.json();
    if(!response.ok)throw new Error(result.error||"Something went wrong. Please try again.");
-   setStatus("success");setMessage("You’re subscribed. Thanks for joining the Unstuck newsletter!");form.reset();
+   setStatus("success");setMessage("Check your inbox and open the link to confirm your subscription.");form.reset();
   }catch(error){
    setStatus("error");setMessage(error instanceof TypeError?"Couldn’t connect. Please try again.":error instanceof Error?error.message:"Something went wrong. Please try again.");
   }
  }
- if(pathname==="/settings"||pathname==="/progress"||pathname==="/admin"||pathname.startsWith("/admin/"))return null;
+ if(pathname==="/newsletter/confirm"||pathname==="/settings"||pathname==="/progress"||pathname==="/admin"||pathname.startsWith("/admin/"))return null;
  return <section className="newsletter surface" aria-labelledby="newsletter-title">
   <div className="newsletter-intro">
    <h2 id="newsletter-title">A little Unstuck in your inbox.</h2>
