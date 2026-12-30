@@ -1,7 +1,7 @@
 # Supabase newsletter setup
 
-The newsletter form submits to the Next.js server route, which writes to
-`public.newsletter_subscribers` through the Supabase Data API. Duplicate email
+The newsletter form submits to the Next.js server route, which stores a pending
+signup through the Supabase Data API and emails a confirmation link. Duplicate email
 addresses leave the original subscription unchanged. The table has Row Level
 Security enabled and no access for anonymous or authenticated browser clients.
 
@@ -19,6 +19,19 @@ Security enabled and no access for anonymous or authenticated browser clients.
 
 For deployment, set the same two variables in the hosting provider's server
 environment. The secret key has elevated project access. Rotate it if exposed.
+
+## Confirmation emails and limits
+
+New signups get an email with a link that works for 24 hours. They join
+`newsletter_subscribers`, and get the welcome email, only after confirming.
+Before deploying this version:
+
+1. Run `supabase/migrations/20261230180000_newsletter_confirmation_and_rate_limits.sql`.
+2. Set `RESEND_API_KEY` in the hosting provider's server environment. Set
+   `NEXT_PUBLIC_SITE_URL` too if the site is not on Vercel.
+
+The newsletter and feedback forms stop working if the migration is missing.
+Limits are in `app/rate-limit.ts`.
 
 ## Existing data
 
