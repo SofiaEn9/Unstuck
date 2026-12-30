@@ -14,3 +14,5 @@
 
 No test contacts the real Supabase project, Resend, Google or Gemini.
 Needs Node.js 22.22.2 or later in version 22, or 24.15 or later.
+
+GitHub runs all of these on every pull request (`.github/workflows/tests.yml`).
