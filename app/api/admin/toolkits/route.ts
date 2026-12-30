@@ -2,11 +2,13 @@ import { revalidateTag } from "next/cache";
 import { isCurrentUserAdmin, sameOrigin } from "../../../admin-access";
 import { listManagedToolkits, manageToolkit, ToolkitStoreError } from "../../../admin-toolkit-store";
 import { isToolkitIcon, toolkitCacheTag, toolkitCategories, type ToolkitDraft } from "../../../toolkit-model";
+import { reportError } from "../../../../lib/report-error";
 
 const headers = { "Cache-Control": "no-store" };
 function reply(body: object, status = 200) { return Response.json(body, { status, headers }); }
 function denied() { return reply({ error: "Log in with an admin account to manage toolkits." }, 403); }
 function failure(error: unknown) {
+ if (!(error instanceof ToolkitStoreError) || error.status >= 500) reportError("Could not manage toolkits", error);
  return error instanceof ToolkitStoreError ? reply({ error: error.message }, error.status) : reply({ error: "Couldn’t manage toolkits." }, 500);
 }
 function text(value: unknown, max = 10000) {

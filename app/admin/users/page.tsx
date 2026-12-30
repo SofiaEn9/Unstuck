@@ -4,6 +4,7 @@ import Link from "next/link";
 import { isCurrentUserAdmin } from "../../admin-access";
 import { listUsers, usersPerPage } from "../../admin-users-store";
 import { AdminNavigation } from "../admin-navigation";
+import { reportError } from "../../../lib/report-error";
 
 export const metadata: Metadata = { title: "User Administration | Unstuck", description: "View Unstuck user accounts in the administration workspace.", robots: { index: false, follow: false } };
 
@@ -18,7 +19,7 @@ function pageLink(page: number, query: string) {
 
 async function UserList({ page, query }: { page: number; query: string }) {
  const result = await listUsers(page, query).catch((error: unknown) => {
-  console.error("Could not load users:", error instanceof Error ? error.message : error);
+  reportError("Could not load users", error);
   return null;
  });
  if (!result) return <p className="admin-error" role="alert">Couldn’t load users. Please try again.</p>;

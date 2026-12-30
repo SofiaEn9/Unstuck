@@ -3,6 +3,7 @@ import { createClient } from "../../lib/supabase/server";
 import { HelperBusyError, type BusyUntil } from "./gemini";
 import { canUseHelper, helperAllowedHere } from "./helper-access";
 import { mentionsDanger, supportReply } from "./helper-model";
+import { reportError } from "../../lib/report-error";
 
 // `tomorrow` tells the page that trying again today will not help.
 const fail = (error: string, status: number, tomorrow = false) => Response.json({ error, tomorrow }, { status });
@@ -33,8 +34,12 @@ export async function answerWithHelper<T>(request: Request, { parse, written, as
     if (!allowed) return fail("You’ve used all your AI suggestions for today. They’ll be back tomorrow.", 429, true);
     return Response.json(await ask(input, process.env.GEMINI_API_KEY!));
   } catch (error) {
-    console.error("Helper:", error instanceof Error ? error.message : "unknown error");
-    if (error instanceof HelperBusyError) return fail(busyMessages[error.until], 503, error.until === "tomorrow");
+    if (error instanceof HelperBusyError) {
+      // Expected on Gemini's limits, so it is logged but not reported.
+      console.error("Helper:", error.message);
+      return fail(busyMessages[error.until], 503, error.until === "tomorrow");
+    }
+    reportError("Helper", error);
     return fail("The AI helper couldn’t answer.", 502);
   }
 }

@@ -1,3 +1,4 @@
+import { withSentryConfig } from '@sentry/nextjs/config';
 import type { NextConfig } from 'next';
 
 const nextConfig: NextConfig = {
@@ -17,4 +18,11 @@ const nextConfig: NextConfig = {
   redirects: async () => [{ source: '/my-kit', destination: '/progress#saved', permanent: false }],
 };
 
-export default nextConfig;
+// With SENTRY_AUTH_TOKEN, SENTRY_ORG and SENTRY_PROJECT set, each build uploads its
+// source maps, so errors show the original code. The maps are not published on the site.
+export default withSentryConfig(nextConfig, {
+  silent: !process.env.CI,
+  telemetry: false,
+  routeManifestInjection: false,
+  bundleSizeOptimizations: { excludeTracing: true },
+});

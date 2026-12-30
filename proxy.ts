@@ -1,5 +1,9 @@
 import { type NextRequest } from "next/server";
+import { sentryDsn } from "@/lib/sentry-options";
 import { updateSession } from "@/lib/supabase/proxy";
+
+// Where browsers send error reports.
+const sentryOrigin = sentryDsn ? ` ${new URL(sentryDsn).origin}` : "";
 
 function contentSecurityPolicy(nonce: string) {
   const development = process.env.NODE_ENV === "development";
@@ -11,8 +15,8 @@ function contentSecurityPolicy(nonce: string) {
     "style-src 'self' 'unsafe-inline'",
     "img-src 'self' data: blob:",
     "font-src 'self' data:",
-    // Umami visitor statistics.
-    `connect-src 'self' https://cloud.umami.is https://gateway.umami.is${development ? " ws:" : ""}`,
+    // Umami visitor statistics and Sentry error reports.
+    `connect-src 'self' https://cloud.umami.is https://gateway.umami.is${sentryOrigin}${development ? " ws:" : ""}`,
     "frame-src https://www.youtube-nocookie.com",
     "object-src 'none'",
     "base-uri 'self'",

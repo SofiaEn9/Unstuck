@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
 import { createClient } from "../../../lib/supabase/server";
+import { reportError } from "../../../lib/report-error";
 
 export async function GET(request: Request) {
   const { searchParams, origin } = new URL(request.url);
@@ -28,7 +29,7 @@ export async function GET(request: Request) {
   const { error } = await supabase.auth.exchangeCodeForSession(code);
 
   if (error) {
-    console.error("Supabase OAuth exchange error:", error.message);
+    reportError("Could not complete a login", error);
     return NextResponse.redirect(`${origin}/?authError=callback`);
   }
 
