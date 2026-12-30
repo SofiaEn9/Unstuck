@@ -60,7 +60,7 @@ export default function PrivacyPolicy() {
   <section id="error-reports"><h2>Error reports</h2>
    <p>The hosted site may use Sentry to find and fix problems. When something goes wrong, Sentry receives a technical description of the error, the page address without anything after a “?”, the pages and requests that led to it, and your browser type and version. Nothing is sent while the site works normally.</p>
    <p>Unstuck does not add your name, email address, check-in answers, AI helper messages, notes, feedback or saved items to these reports, and does not record your screen. Because page addresses are included, a report can show that a visitor opened a particular toolkit.</p>
-   <p>Your browser sends reports directly to Sentry, so Sentry receives your IP address to accept the connection. Unstuck asks Sentry not to add it to the report.</p>
+   <p>Your browser sends reports directly to Sentry, so Sentry receives your IP address to accept the connection. Unstuck asks Sentry not to add it to the report. Sentry uses it to work out your approximate location (country, region and city), which is included in the report.</p>
   </section>
   <section id="videos"><h2>Videos</h2>
    <p>Some toolkits include an optional video hosted by YouTube, a Google service. Unstuck does not contact YouTube to show the video until you press “Play video”.</p>
